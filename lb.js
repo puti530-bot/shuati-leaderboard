@@ -48,12 +48,11 @@ function gate(mode, msg) {
     (mode === 'wait' ? '<p>' + (msg || '連線中…') + '</p></div>' :
     '<div class="gtab"><button type="button" id="g-li" class="' + (reg ? '' : 'on') + '">登入</button><button type="button" id="g-rg" class="' + (reg ? 'on' : '') + '">第一次來？註冊</button></div>' +
     '<input id="g-em" type="email" inputmode="email" placeholder="email" autocomplete="username">' +
-    (reg ? '<input id="g-nick" maxlength="12" placeholder="排行榜暱稱（不要用真名）" autocomplete="nickname"><select id="g-gr" style="width:100%;font-size:18px;padding:11px;border-radius:12px;border:1px solid #ccc;margin:6px 0;background:#fff"><option value="">選你的年級</option>' + [1, 2, 3, 4, 5, 6].map(i => '<option value="' + i + '">' + GRN[i] + '</option>').join('') + '</select>' : '') +
-    '<input id="g-pw" type="password" placeholder="密碼（至少 6 個字）" autocomplete="' + (reg ? 'new-password' : 'current-password') + '">' +
-    (reg ? '<input id="g-pw2" type="password" placeholder="再打一次密碼" autocomplete="new-password">' : '') +
+    (reg ? '<input id="g-nick" maxlength="12" placeholder="排行榜暱稱（不要用真名）" autocomplete="nickname">' : '') +
+    '<input id="g-pw" type="password" placeholder="密碼（至少 6 個字）" autocomplete="' + (reg ? 'new-password' : 'current-password') + '"><label style="display:block;text-align:left;font-size:14px;color:#555"><input type="checkbox" id="g-show" style="width:auto;margin:0 6px 0 2px">顯示密碼</label>' +
     '<p class="gerr" id="g-err">' + esc(msg || '') + '</p><button type="button" class="go" id="g-go">' + (reg ? '註冊並開始' : '登入') + '</button>' +
     (reg ? '' : '<button type="button" class="glink" id="g-fg">忘記密碼？</button>') +
-    '<p class="ghint">' + (reg ? '排行榜上只會顯示暱稱，不會顯示 email。<br>暱稱取好就不能改，取一個好記的，例如「閃電小虎」。' : '換手機、換電腦，用同一組 email 和密碼登入，進度都在。') + '</p></div>');
+    '<p class="ghint">' + (reg ? '只要 3 樣：email、密碼、暱稱。<br>排行榜上只顯示暱稱，不會顯示 email。' : '換手機、換電腦，用同一組 email 和密碼登入，進度都在。') + '</p></div>');
   if (mode === 'wait') return;
   $('g-li').onclick = () => gate('in'); $('g-rg').onclick = () => gate('reg');
   const em = () => $('g-em').value.trim();
@@ -66,7 +65,7 @@ function gate(mode, msg) {
     const e1 = em(), pw = $('g-pw').value, er = $('g-err'), bt = $('g-go'); er.className = 'gerr';
     if (!/^\S+@\S+\.\S+$/.test(e1)) { er.textContent = 'email 格式不對'; return }
     let nick = '';
-    if (reg) { nick = normNick($('g-nick').value); const e = nickOK(nick); if (e) { er.textContent = e; return } if (!$('g-gr').value) { er.textContent = '請選年級'; return } if (pw.length < 6) { er.textContent = '密碼至少要 6 個字'; return } if (pw !== $('g-pw2').value) { er.textContent = '兩次密碼不一樣'; return } }
+    if (reg) { nick = normNick($('g-nick').value); const e = nickOK(nick); if (e) { er.textContent = e; return } if (pw.length < 6) { er.textContent = '密碼至少要 6 個字'; return } }
     else if (!pw) { er.textContent = '請輸入密碼'; return }
     bt.disabled = true; bt.textContent = '處理中…'; er.textContent = '';
     try {
@@ -74,7 +73,7 @@ function gate(mode, msg) {
       if (reg) {
         const key = nick.toLowerCase();
         if ((await F.getDoc(F.doc(db, 'nicks', key))).exists()) throw { code: 'nick-taken' };
-        pendNick = nick; pendGrade = +$('g-gr').value;
+        pendNick = nick;
         regP = (async () => {
           const c = await U.createUserWithEmailAndPassword(auth, e1, pw);
           try { await F.setDoc(F.doc(db, 'nicks', key), { uid: c.user.uid }); await F.setDoc(F.doc(db, 'users', c.user.uid), { nick, save: '', saved: 0, t: F.serverTimestamp() }) }
@@ -85,8 +84,9 @@ function gate(mode, msg) {
       else await U.signInWithEmailAndPassword(auth, e1, pw)
     } catch (e) { bt.disabled = false; bt.textContent = reg ? '註冊並開始' : '登入'; er.textContent = errTxt(e) }
   };
+  $('g-show').onchange = e => { $('g-pw').type = e.target.checked ? 'text' : 'password' };
   $('g-go').onclick = go;
-  g.querySelectorAll('input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') go() });
+  g.querySelectorAll('input:not([type=checkbox])').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') go() });
   $('g-em').focus()
 }
 function ungate() { const g = $('gate'); if (g) g.remove() }
