@@ -106,6 +106,15 @@ async function loadCloud(user) {
   } else if (locFree) { loc.g.uid = me }          // 第一次登入：這台裝置原本的進度歸這個帳號
   else if (!locMine) { L.setState({ saved: 0, attempts: [], g: { uid: me } }) }
   L.state.g.nick = myNick;
+  if (pendNick && !L.state.g.gift) {   // 新學員註冊禮：12/22～12/26 聖誕活動 30 張＋3000 金幣，之後 15 張＋1500 金幣
+    const d = new Date(), xmas = d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() >= 22 && d.getDate() <= 26;
+    const gift = xmas ? { tk: 30, coin: 3000, x: 1 } : { tk: 15, coin: 1500 };
+    const g = L.state.g; g.gift = gift; g.tk = (g.tk || 0) + gift.tk; g.coin = (g.coin || 0) + gift.coin;
+    L.setState(L.state);
+    const showGift = () => modal('<h3>' + (gift.x ? '🎄 聖誕節新學員禮物' : '🎁 新學員見面禮') + '</h3><p style="font-size:18px">歡迎 <b>' + esc(myNick) + '</b>！送你<br>🎟️ <b>' + gift.tk + '</b> 張抽獎券＋🪙 <b>' + gift.coin + '</b> 金幣</p><p class="hint">到「寵物」頁用抽獎券抽寵物吧！' + (gift.x ? '<br>（12/22～12/26 聖誕活動限定加倍）' : '') + '</p>');
+    let k = 0; const iv = setInterval(() => { if (++k > 600) { clearInterval(iv); return } if (L.state.g.grade && $('modal').hidden) { clearInterval(iv); showGift() } }, 500)
+  }
+  pendNick = '';
   if (pendGrade && !L.state.g.grade) { L.state.g.grade = pendGrade; L.setState(L.state) } pendGrade = 0;
   window.__lbCloud = 1; ready = true;
   const s = $('svwarn'); if (s) s.hidden = true;
