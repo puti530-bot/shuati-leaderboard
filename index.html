@@ -334,7 +334,7 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
 
 <section id="v-record" hidden>
 <div class="card prof" style="margin-top:4px"><div class="lvnum" id="m-lv"></div><div><h3 id="m-title"></h3><div class="xp"><i id="m-xp"></i></div><div class="hint" id="m-xpt" style="margin:0"></div><div class="chips" id="m-chips"></div></div></div>
-<h2>🎯 弱點分析（最近 30 天）</h2>
+<h2>🎯 加強分析（最近 30 天）</h2>
 <div id="r-weak"></div>
 <h2>徽章</h2>
 <div class="badges" id="m-badges"></div>
@@ -10095,7 +10095,7 @@ function colDraw(k){
   function close(){if(!done)return;st.remove();document.removeEventListener('keydown',kd)}
   st.onclick=close;function kd(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();close()}}document.addEventListener('keydown',kd);
 }
-const STONE={s2:{n:'💎 進化石',p:250,d:'第一型態 → 第二型態要 1 份、第二型態 → 最終型態要 2 份'},ch:{n:'🧿 保護符',p:300,d:'+7 以上強化失敗時不會爆，只掉 1 級'}},STN={N:1,R:1,SR:2,SSR:3};
+const STONE={s2:{n:'💎 進化石',p:250,d:'第一型態 → 第二型態要 1 份、第二型態 → 最終型態要 2 份'},ch:{n:'🧿 保護符',p:300,d:'+7 以上強化失敗時不會碎，只掉 1 級'}},STN={N:1,R:1,SR:2,SSR:3};
 const EQK={atk:['⚔️','勇氣之劍',v=>'這隻寵物戰鬥力 +'+v+'%'],crit:['💥','暴擊手環',v=>'隊伍暴擊率 +'+v+'%'],shield:['🛡️','守護之盾',v=>'隊伍護盾 +'+v+' 次'],wing:['🪽','天使之翼',v=>'這隻寵物血量 +'+v+'%']},EQV={atk:[10,20,30,40,55,75,100,130],crit:[6,10,15,20,25,30,35,40],shield:[1,2,3,3,4,5,6,7],wing:[8,15,22,30,40,52,66,85]},EQP=[250,600,1500],EQR=['普通','精良','稀有','史詩','傳說','神話','遠古','創世'],ROM=EQR,EQC=['#8a8f98','#3aa35b','#2f7fd8','#8a4fd8','#e08a1e','#e0457b','#1aa6a6','#c9a227'],UPP=40,UPMAX=10,RPMAX=3,
 MAT={ore:['🔩','鐵礦'],mg:['💠','魔晶'],sc:['🌟','星核']},RCP={2:{ore:10,mg:2,c:300},3:{ore:20,mg:6,c:800},4:{ore:30,mg:15,c:2000},5:{ore:40,mg:26,sc:2,c:4000},6:{ore:60,mg:40,sc:5,c:7000},7:{ore:80,mg:55,sc:11,c:12000}};
 function eqVal(e){if(!e)return 0;const b=EQV[e.k][e.t]||0,pl=e.pl||0;return e.k==='shield'?b+Math.floor(pl/5):Math.round(b*(1+pl*.1))}
@@ -10109,16 +10109,16 @@ function newEq(k,t){return{id:Date.now().toString(36)+Math.floor(Math.random()*1
 const UPR={7:.8,8:.65,9:.5,10:.35};function upRate(e){return UPR[(e.pl||0)+1]||1}
 async function upEq(id){const I=inv(),g=state.g,e=I.eq.find(x=>x.id===id);if(!e)return;if((e.pl||0)>=UPMAX){setStatus('已經強化到 +'+UPMAX+' 了');return}if(I.up<1){modal('<h3>🔨 強化石不夠</h3><p>商店 '+UPP+' 金幣一顆，打贏 BOSS 也會掉。</p>');return}
   const r=upRate(e),nx=(e.pl||0)+1;
-  if(r<1&&!await uiConfirm('⚠️ 強化到 +'+nx+' 有風險！\n成功率 '+Math.round(r*100)+'%，'+((I.ch||0)>0?'失敗會自動用 1 張 🧿 保護符（你有 '+I.ch+' 張）：裝備不會爆，只掉 1 級。':'失敗的話這件「'+eqName(e)+'」會爆掉消失！（商店有 🧿 保護符可以防爆）')+'\n確定要強化嗎？'))return;
+  if(r<1&&!await uiConfirm('⚠️ 強化到 +'+nx+' 有風險！\n成功率 '+Math.round(r*100)+'%，'+((I.ch||0)>0?'失敗會自動用 1 張 🧿 保護符（你有 '+I.ch+' 張）：裝備不會碎，只掉 1 級。':'失敗的話這件「'+eqName(e)+'」會碎掉消失！（商店有 🧿 保護符可以防碎）')+'\n確定要強化嗎？'))return;
   I.up--;
   if(Math.random()<r){e.pl=nx;save();try{tone(880,0,.08,'square',.1);tone(1320,.08,.12,'triangle',.12)}catch(x){}renderPets();
     if(r<1)modal('<h3>✨ 強化成功！</h3><div class="pop">'+eqImgE(e)+'</div><p><b>'+eqName(e)+'</b></p><p>'+eqDesc(e)+'</p>'+(nx===7?'<p class="ok-t">裝備開始發光了！</p>':nx===UPMAX?'<p class="ok-t">強化到頂，閃閃發亮！</p>':''));else setStatus('強化成功！'+eqName(e)+'：'+eqDesc(e));return}
-  if((I.ch||0)>0){I.ch--;e.pl=Math.max(0,(e.pl||0)-1);save();try{tone(330,0,.2,'triangle',.12)}catch(x){}renderPets();modal('<h3>🧿 保護符救了你的裝備！</h3><div class="pop">'+eqImgE(e)+'</div><p>強化失敗，但保護符擋住了爆炸，「'+eqName(e)+'」只掉 1 級。</p><p class="hint">剩下 '+I.ch+' 張保護符。</p>');return}
+  if((I.ch||0)>0){I.ch--;e.pl=Math.max(0,(e.pl||0)-1);save();try{tone(330,0,.2,'triangle',.12)}catch(x){}renderPets();modal('<h3>🧿 保護符救了你的裝備！</h3><div class="pop">'+eqImgE(e)+'</div><p>強化失敗，但保護符擋住了破碎，「'+eqName(e)+'」只掉 1 級。</p><p class="hint">剩下 '+I.ch+' 張保護符。</p>');return}
   const nm=eqName(e);I.eq=I.eq.filter(x=>x!==e);g.pets.forEach(p=>{const m=eqMap(p);for(const k in m)if(m[k]===e.id)delete m[k]});save();try{tone(220,0,.25,'sawtooth',.15);tone(110,.2,.4,'sawtooth',.15)}catch(x){}renderPets();
-  modal('<h3>💥 強化失敗，裝備爆掉了…</h3><div class="pop" style="font-size:64px">💥</div><p>「'+nm+'」碎掉了。</p><p class="hint">+1～+6 一定成功；+7 以後越來越難：+7 80%、+8 65%、+9 50%、+10 35%。</p>')}
+  modal('<h3>💥 強化沒成功，裝備碎掉了…</h3><div class="pop" style="font-size:64px">💥</div><p>「'+nm+'」碎掉了。</p><p class="hint">+1～+6 一定成功；+7 以後越來越難：+7 80%、+8 65%、+9 50%、+10 35%。</p>')}
 function craftEq(k,t){const I=inv(),g=state.g,r=RCP[t];const lack=Object.keys(r).filter(x=>x==='c'?g.coin<r.c:(I[x]||0)<r[x]);if(lack.length){modal('<h3>材料不夠</h3><p>打造 '+EQR[t]+' '+EQK[k][1]+' 需要：'+rcpTxt(r)+'</p><p class="hint">鐵礦、魔晶、星核都是打贏 BOSS 掉的；過關的 BOSS 每天可以重打 '+RPMAX+' 次刷材料。</p>');return}
   Object.keys(r).forEach(x=>{if(x==='c')g.coin-=r.c;else I[x]-=r[x]});const e=newEq(k,t);I.eq=I.eq.concat(e);save();renderPets();try{sfxBurst();if(t>=3)sfxFan(t>=4?'SSR':'SR')}catch(x){}
-  modal('<h3>⚒️ 打造成功！</h3><div class="pop">'+eqImg(k,t)+'</div><p style="font-size:20px">'+eqTag(t)+' <b>'+EQK[k][1]+'</b></p><p>'+eqDesc(e)+'</p><p class="hint">到寵物詳細資料把它穿上；用強化石強化，+6 以內一定成功，+7 起有爆裝風險。</p>')}
+  modal('<h3>⚒️ 打造成功！</h3><div class="pop">'+eqImg(k,t)+'</div><p style="font-size:20px">'+eqTag(t)+' <b>'+EQK[k][1]+'</b></p><p>'+eqDesc(e)+'</p><p class="hint">到寵物詳細資料把它穿上；用強化石強化，+6 以內一定成功，+7 起有碎裝風險。</p>')}
 function rcpTxt(r){return Object.keys(r).map(x=>x==='c'?'🪙 '+r.c:MAT[x][0]+' '+MAT[x][1]+' ×'+r[x]).join('＋')}
 function inv(){const g=state.g;g.coin=g.coin||0;g.inv=Object.assign({s1:0,s2:0,ch:0,eq:[],up:0,ore:0,mg:0,sc:0},g.inv||{});const I=g.inv;if(I.dr){I.mg+=I.dr}if(I.gd){I.sc+=I.gd}delete I.dr;delete I.gd;if(!I.sv2){I.s2=(I.s2||0)*2+(I.s1||0);I.s1=0;I.sv2=1}return I}
 const SLOTS=['atk','crit','shield','wing'],SLOTN={atk:'武器',crit:'手環',shield:'盾牌',wing:'翅膀'};
@@ -10150,11 +10150,11 @@ function renderShop(){const g=state.g,I=inv();
   const item=(k,ic,nm,pr,ds,n)=>'<div class="shi"><div style="font-size:28px">'+ic+'</div><b>'+nm+'</b><div class="hint" style="margin:0">'+ds+'</div><button type="button" data-buy="'+k+'"'+(n?' data-n="'+n+'"':'')+(g.coin<pr||(k==='tk'&&g.tkd===ymd(new Date()))?' disabled':'')+'>🪙 '+pr+'</button></div>';
   let h='<div class="chips"><span class="chip">'+itImg('coin','🪙','itc')+' 金幣 <b>'+g.coin+'</b></span><span class="chip">'+itImg('food','🍎','itc')+' 飼料 <b>'+g.food+'</b></span><span class="chip">'+itImg('s2','💎','itc')+' 進化石 <b>'+I.s2+'</b></span><span class="chip">🧿 保護符 <b>'+(I.ch||0)+'</b></span><span class="chip">🎒 裝備 <b>'+I.eq.length+'</b> 件</span></div><div class="shop">'+
    item('tk',itImg('ticket','🎟️'),'抽獎券 ×1',tkPrice(),g.tkd===ymd(new Date())?'今天已經買過（每天限 1 張）':'等於 10 回基礎考 100 分，每天限買 1 張')+item('food',itImg('food','🍎'),'飼料 ×1',FOODP,'餵寵物升級')+item('food',itImg('food','🍎'),'飼料 ×10',FOODP*10,'餵寵物升級',10)+
-   item('s2',itImg('s2','💎'),'進化石',STONE.s2.p,'寵物進化用：第一→第二型態 1 份、第二→最終型態 2 份（稀有度越高份數越多）')+item('ch','<span style="font-size:34px">🧿</span>','保護符',STONE.ch.p,'強化 +7 以上失敗時自動使用：裝備不爆，只掉 1 級｜有 '+(I.ch||0)+' 張');
-  for(const k of Object.keys(EQK))for(let t=0;t<2;t++)h+=item(k+'-'+t,eqImg(k,t),EQR[t]+' '+EQK[k][1],EQP[t],EQK[k][2](EQV[k][t])+'（稀有以上要到鐵匠鋪打造）');h+=item('up',itImg('up','🔨'),'強化石',UPP,'裝備強化 +1（最高 +'+UPMAX+'，+7 起可能爆裝）｜有 '+I.up+' 顆');
+   item('s2',itImg('s2','💎'),'進化石',STONE.s2.p,'寵物進化用：第一→第二型態 1 份、第二→最終型態 2 份（稀有度越高份數越多）')+item('ch','<span style="font-size:34px">🧿</span>','保護符',STONE.ch.p,'強化 +7 以上失敗時自動使用：裝備不碎，只掉 1 級｜有 '+(I.ch||0)+' 張');
+  for(const k of Object.keys(EQK))for(let t=0;t<2;t++)h+=item(k+'-'+t,eqImg(k,t),EQR[t]+' '+EQK[k][1],EQP[t],EQK[k][2](EQV[k][t])+'（稀有以上要到鐵匠鋪打造）');h+=item('up',itImg('up','🔨'),'強化石',UPP,'裝備強化 +1（最高 +'+UPMAX+'，+7 起可能碎裝）｜有 '+I.up+' 顆');
   h+='</div><h3 style="margin:16px 0 4px">⚒️ 鐵匠鋪</h3><div class="chips">'+Object.keys(MAT).map(k=>'<span class="chip">'+matImg(k)+' '+MAT[k][1]+' <b>'+(I[k]||0)+'</b></span>').join('')+'<span class="chip">'+itImg('up','🔨','itc')+' 強化石 <b>'+I.up+'</b></span></div><p class="hint" style="margin:4px 0">材料是打贏 BOSS 掉的（關卡越高掉越多；🌟 星核第 6 關起才有）。過關的 BOSS 每天可以重打 '+RPMAX+' 次刷材料。</p><div class="shop">';
   for(const t of [2,3,4,5,6,7])for(const k of Object.keys(EQK)){const r=RCP[t],ok=Object.keys(r).every(x=>x==='c'?g.coin>=r.c:(I[x]||0)>=r[x]);h+='<div class="shi" style="border-color:'+EQC[t]+'"><div style="font-size:28px">'+eqImg(k,t)+'</div><b>'+eqTag(t)+' '+EQK[k][1]+'</b><div class="hint" style="margin:0">'+EQK[k][2](EQV[k][t])+'<br>'+rcpTxt(r)+'</div><button type="button" data-craft="'+k+'-'+t+'"'+(ok?'':' disabled')+'>⚒️ 打造</button></div>'}
-  h+='</div><h3 style="margin:16px 0 4px">🔨 強化我的裝備</h3><p class="hint" style="margin:0">每顆強化石 +1，最高 +'+UPMAX+'。<b>+1～+6 一定成功；強化到 +7 以上有機率失敗，失敗裝備會爆掉！</b>（+7 80%、+8 65%、+9 50%、+10 35%）<b>強化到 +7 以上裝備會一閃一閃發光</b>，+10 閃閃發亮。劍和手環每 +1 多 10%（+10 是 2 倍）；盾在 +5、+10 各多 1 次護盾。</p>';
+  h+='</div><h3 style="margin:16px 0 4px">🔨 強化我的裝備</h3><p class="hint" style="margin:0">每顆強化石 +1，最高 +'+UPMAX+'。<b>+1～+6 一定成功；強化到 +7 以上有機率失敗，失敗裝備會碎掉！</b>（+7 80%、+8 65%、+9 50%、+10 35%）<b>強化到 +7 以上裝備會一閃一閃發光</b>，+10 閃閃發亮。劍和手環每 +1 多 10%（+10 是 2 倍）；盾在 +5、+10 各多 1 次護盾。</p>';
   h+=I.eq.length?'<div class="tbl"><table><tbody>'+I.eq.slice().sort((a,b)=>b.t-a.t||(b.pl||0)-(a.pl||0)).map(e=>{const w=wornBy(e.id);return '<tr><td>'+eqImgE(e)+'</td><td>'+eqTag(e.t)+' <b'+((e.pl||0)>=7?' class="eqn" style="--gc:'+EQC[e.t]+'"':'')+'>'+EQK[e.k][1]+(e.pl?' +'+e.pl:'')+'</b><div class="hint" style="margin:0">'+eqDesc(e)+(w?'・'+esc(petName(w))+' 穿著':'')+'</div></td><td><button type="button" data-up="'+e.id+'"'+((e.pl||0)>=UPMAX||I.up<1?' disabled':'')+'>'+((e.pl||0)>=UPMAX?'已滿':'🔨 +1'+(upRate(e)<1?'（'+Math.round(upRate(e)*100)+'%）':''))+'</button></td></tr>'}).join('')+'</tbody></table></div>':'<p class="hint">還沒有裝備。</p>';
   $('shop').innerHTML=h;$('shop').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy,+(b.dataset.n||1)));
   $('shop').querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>{const [k,t]=b.dataset.craft.split('-');craftEq(k,+t)});
@@ -10660,7 +10660,7 @@ function renderRecord(){
   $('r-list').innerHTML=A.length?A.slice().reverse().slice(0,50).map(a=>'<tr><td class="n">'+fmtD(a.t)+'</td><td>'+(UN[a.u]||a.u)+'</td><td>'+(a.lv==='retry'?'錯題再練':LN[a.lv])+'</td><td class="n">'+a.s+'（'+a.r+'/'+a.n+'）</td><td>'+(a.w.length?esc([...new Set(a.w)].join('、')):'—')+'</td></tr>').join(''):'<tr><td colspan="5" class="hint">還沒有測驗紀錄，去「測驗」做第一次吧。</td></tr>';
 }
 
-/* ---------- 弱點分析 ---------- */
+/* ---------- 加強分析 ---------- */
 function tagUnit(tag){const gr=curGr();for(const sj of subjsOf(gr))for(const u of unitsOf(sj,gr))if((G[u.id]||[]).some(g=>g.tag===tag))return u.id;return null}
 function weakList(){const gr=curGr(),since=Date.now()-30*864e5,D={},Wr={},S={};
   state.attempts.filter(a=>new Date(a.t).getTime()>=since&&(a.gr||4)===gr).forEach(a=>{
@@ -10671,16 +10671,16 @@ function weakList(){const gr=curGr(),since=Date.now()-30*864e5,D={},Wr={},S={};
   Object.keys(D).forEach(k=>{const u=k.slice(0,k.indexOf('|')),sj=subjOfUnit(u);if(!sj)return;S[sj]=S[sj]||{d:0,w:0};S[sj].d+=D[k];S[sj].w+=Wr[k]||0});
   return{list:out,subj:S}}
 function renderWeak(){const el=$('r-weak');if(!el)return;const {list,subj}=weakList();
-  if(!list.length){el.innerHTML='<p class="hint">最近 30 天還沒有錯題紀錄。做幾次測驗後，這裡會自動找出你的弱點題型。</p>';return}
+  if(!list.length){el.innerHTML='<p class="hint">最近 30 天還沒有錯題紀錄。做幾次測驗後，這裡會自動找出你需要加強的題型。</p>';return}
   const chips=Object.keys(subj).map(sj=>{const x=subj[sj],r=x.d?Math.round(x.w/x.d*100):0;return '<span class="tag" style="margin:2px">'+SUBJ[sj]+'：錯誤率 '+r+'%（'+x.w+'/'+x.d+'）</span>'}).join('');
   const top=list.slice(0,10);
   el.innerHTML='<div class="card" style="padding:12px"><div style="margin-bottom:8px">'+chips+'</div>'+
   '<p class="hint" style="margin:0 0 8px">依「錯的次數 × 錯誤率」排序，越上面越需要加強。點「複習」會出這個題型的題目（基礎到競賽都有），每題都有解說。</p>'+
-  '<button type="button" id="wk-all" class="pri">🎯 一鍵複習前 '+Math.min(5,top.length)+' 大弱點（約 '+Math.min(15,Math.min(5,top.length)*3)+' 題）</button></div>'+
+  '<button type="button" id="wk-all" class="pri">🎯 一鍵複習前 '+Math.min(5,top.length)+' 個加強重點（約 '+Math.min(15,Math.min(5,top.length)*3)+' 題）</button></div>'+
   '<div class="tbl"><table><thead><tr><th>科目・單元</th><th>題型</th><th>錯／做</th><th>錯誤率</th><th></th></tr></thead><tbody>'+
   top.map((x,i)=>{const r=Math.round(x.r*100);return '<tr><td>'+SUBJ[x.sj]+'・'+esc(UN[x.u]||x.u)+'</td><td>'+esc(x.tag)+'</td><td class="n">'+x.w+'／'+x.d+'</td><td class="n"><b style="color:'+(r>=50?'#dc2626':r>=30?'#d97706':'#16a34a')+'">'+r+'%</b></td><td><button type="button" data-wk="'+i+'">複習</button></td></tr>'}).join('')+'</tbody></table></div>';
-  $('wk-all').onclick=()=>weakReview(top.slice(0,5),'弱點複習：前 '+Math.min(5,top.length)+' 大弱點');
-  el.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{const x=top[+b.dataset.wk];weakReview([x],'弱點複習：'+x.tag)})}
+  $('wk-all').onclick=()=>weakReview(top.slice(0,5),'加強複習：前 '+Math.min(5,top.length)+' 個加強重點');
+  el.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{const x=top[+b.dataset.wk];weakReview([x],'加強複習：'+x.tag)})}
 function weakReview(items,label){const per=items.length===1?8:3,gens=[];
   items.forEach(x=>{const pool=G[x.u].filter(g=>g.tag===x.tag);if(!pool.length)return;pool.forEach(g=>{if(!g.u)g.u=x.u});const vary=g=>{try{return g.f().q!==g.f().q||g.f().q!==g.f().q}catch(e){return false}};const out=[];const sorted=pool.slice().sort((a,b)=>a.lv-b.lv);if(sorted.some(vary)){for(let i=0;i<per;i++)out.push(sorted[Math.min(sorted.length-1,Math.floor(i*sorted.length/per))])}else{out.push(...shuf(sorted).slice(0,per));const lv=Math.max(...sorted.map(g=>g.lv));const more=shuf(G[x.u].filter(g=>!sorted.includes(g)&&Math.abs(g.lv-lv)<=1));more.sort((a,b)=>Math.abs(a.lv-lv)-Math.abs(b.lv-lv));while(out.length<per&&more.length){const g=more.shift();if(!g.u)g.u=x.u;out.push(g)}}gens.push(...out)});
   if(!gens.length)return;
@@ -10713,12 +10713,12 @@ function saveWarn(){const el=$('svwarn');if(!el)return;if(window.__lbCloud){el.h
   if(h)$('svw-go').onclick=showBackup}
 const NEWS_V=9,NEWS=[
  ['🖨️','測驗可以印成 A4 考卷＋題庫變多','① 選好單元後按「🖨️ 印成 A4 考卷」，會排成正式考卷：有姓名、日期、得分欄，數學題附算式格、兩欄排版，最後一頁是給家長的解答。可以直接列印，或按「下載考卷檔」存起來。② 小一到小六數學每個單元都補到約 25 種題型（基礎、進階、競賽都有），選哪個單元就只考那個單元。'],
- ['🧹','遊戲變簡單了','① 材料只剩 🔩鐵礦、💠魔晶、🌟星核 三種（舊的龍鱗換成魔晶、神之碎片換成星核）。② 成長石和進化石合成一種「💎 進化石」：第一→第二型態 1 份、第二→最終型態 2 份（舊石頭自動換好）。③ 拿掉飽食度和健身房，改成每隻寵物每天最多吃 12 個飼料。④ 首頁多了「⭐ 今天要做的 3 件事」和「💰 怎麼賺」表，其他設定收進下面。⑤ 商店新增「🧿 保護符」：+7 以上強化失敗不爆，只掉 1 級。'],
+ ['🧹','遊戲變簡單了','① 材料只剩 🔩鐵礦、💠魔晶、🌟星核 三種（舊的龍鱗換成魔晶、神之碎片換成星核）。② 成長石和進化石合成一種「💎 進化石」：第一→第二型態 1 份、第二→最終型態 2 份（舊石頭自動換好）。③ 拿掉飽食度和健身房，改成每隻寵物每天最多吃 12 個飼料。④ 首頁多了「⭐ 今天要做的 3 件事」和「💰 怎麼賺」表，其他設定收進下面。⑤ 商店新增「🧿 保護符」：+7 以上強化失敗不碎，只掉 1 級。'],
  ['🪽','新裝備：翅膀＋紙娃娃換裝','每隻寵物現在有 4 個裝備格：⚔️ 武器、💥 手環、🛡️ 盾牌、🪽 翅膀，可以同時穿滿。穿上的裝備會直接畫在寵物身上：背後展開會拍動的翅膀，左邊武器、右邊盾牌、腳邊手環，在寵物頁、出戰隊伍和戰鬥中都看得到。翅膀讓這隻寵物血量增加（普通 +8% 到創世 +85%），一樣可以強化，+7 起一閃一閃發光。商店和鐵匠鋪都有賣。'],
- ['🎯','弱點分析＋弱點複習','「成長」頁最上面新增弱點分析：自動統計最近 30 天每個題型做了幾題、錯幾題、錯誤率多少，越需要加強的排越前面。每個弱點都有「複習」按鈕，也可以一鍵複習前 5 大弱點，題目從基礎到競賽都有，附解說。'],
+ ['🎯','加強分析＋加強複習','「成長」頁最上面新增加強分析：自動統計最近 30 天每個題型做了幾題、錯幾題、錯誤率多少，越需要加強的排越前面。每個加強重點都有「複習」按鈕，也可以一鍵複習前 5 個加強重點，題目從基礎到競賽都有，附解說。'],
  ['🧠','競賽題全面升級（小一～小六）','六個年級的競賽題重新整理：太短、只考背誦或套公式的題目降成進階題；新增約 120 種數學多步驟情境題型（數字每次不同）和約 230 題國英自社（生活）情境題，例如實驗判讀、閱讀推論、生活情境判斷。每題都有 ①②③ 分步解說，小一、小二都有注音。'],
  ['⚔️','戰鬥更單純：拿掉技能卡','出戰的 3 隻寵物開場全部上場，BOSS 也一開場就帶滿 3 隻小弟；每回合直接攻擊，只有大招要答競賽題。技能卡移除，買過的技能卡自動退回金幣。BOSS 血量也一起調整。'],
- ['⚒️','裝備大改版：稀有度、強化、打造','裝備分成 普通／精良／稀有／史詩／傳說／神話／遠古／創世 八種稀有度，一路對應到第 10 關。打贏 BOSS 會掉 🔩鐵礦、💠魔晶、🐉龍鱗、🌟星核、🔱神之碎片和 🔨強化石，到寵物頁的「鐵匠鋪」打造稀有以上的裝備。強化石每顆 +1，最高 +10；+7 起可能爆裝，+7 以上裝備會一閃一閃發光！過關的 BOSS 可以重複刷（每天 3 次），只掉材料。BOSS 也同步變強了。'],
+ ['⚒️','裝備大改版：稀有度、強化、打造','裝備分成 普通／精良／稀有／史詩／傳說／神話／遠古／創世 八種稀有度，一路對應到第 10 關。打贏 BOSS 會掉 🔩鐵礦、💠魔晶、🐉龍鱗、🌟星核、🔱神之碎片和 🔨強化石，到寵物頁的「鐵匠鋪」打造稀有以上的裝備。強化石每顆 +1，最高 +10；+7 起可能碎裝，+7 以上裝備會一閃一閃發光！過關的 BOSS 可以重複刷（每天 3 次），只掉材料。BOSS 也同步變強了。'],
  ['⚡','戰鬥節奏加快','一般回合不用答題，直接出牌攻擊！只有「大招」要答競賽題：BOSS 蓄力時答對能閃避反擊；我方放絕招前答對才會發動。現在每個型態的寵物都有絕招，進化越高威力越大（40%／70%／100%＋特效）。'],
  ['🃏','卡牌對決上線','闖關改成卡牌戰鬥。寵物是怪獸卡，還有法術卡、陷阱卡。BOSS 會召喚小弟，記得先清場！'],
  ['🛒','商店新增技能卡','雷霆一擊、反擊鏡、清場風暴、護盾陣、強攻符、治癒泉，可以用金幣買，也可能從寶箱開到。每種最多帶 2 張，牌組最多 6 張。'],

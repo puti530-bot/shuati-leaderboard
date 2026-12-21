@@ -42,3 +42,20 @@ nav a .ni{display:none}
   .qtext{font-size:21px}
 }
 @media (min-width:641px){ nav a .ni{display:none} }
+
+/* 作答畫面 */
+.qhead{font-size:15px}
+.qtext{line-height:1.55}
+.ans input[type=text],.ans input:not([type]),.ans input[type=number],.ans input[inputmode]{width:100%;font-size:24px;min-height:58px;padding:10px 14px;border-radius:16px}
+.opts button{font-size:20px;min-height:62px;line-height:1.35;padding:10px 12px;border-radius:16px;box-shadow:0 2px 0 var(--line)}
+.opts button[aria-pressed=true]{background:var(--skybg);box-shadow:none}
+@media (max-width:640px){
+  .opts{grid-template-columns:1fr 1fr}
+  .opts button{font-size:19px}
+  #q-run>.row:last-child{position:sticky;bottom:78px;z-index:5;background:linear-gradient(rgba(255,255,255,0),#fff 28%);margin:10px -22px -22px!important;padding:18px 22px;border-radius:0 0 var(--r) var(--r)}
+  #q-run>.row:last-child .pri{flex:1;font-size:18px;min-height:54px}
+  #status{display:none}
+  /* 寵物／闖關：卡片之間留白、按鈕好按 */
+  #v-pet .card,#v-boss .card,#v-record .card{padding:18px}
+  #v-pet h2,#v-boss h2,#v-record h2{margin:22px 0 10px}
+}
