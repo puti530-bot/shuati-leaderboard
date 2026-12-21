@@ -44,7 +44,7 @@ function gate(mode, msg) {
   let g = $('gate');
   if (!g) { const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); g = document.createElement('div'); g.id = 'gate'; document.body.appendChild(g) }
   const reg = mode === 'reg';
-  g.innerHTML = '<div class="gbox"><div style="font-size:42px">📚</div><h2 style="margin:4px 0">刷題養成計畫</h2>' +
+  g.innerHTML = '<div class="gbox"><div style="font-size:42px">📚</div><h2 style="margin:4px 0">刷題冒險島</h2>' +
     (mode === 'wait' ? '<p>' + (msg || '連線中…') + '</p></div>' :
     '<div class="gtab"><button type="button" id="g-li" class="' + (reg ? '' : 'on') + '">登入</button><button type="button" id="g-rg" class="' + (reg ? 'on' : '') + '">第一次來？註冊</button></div>' +
     '<input id="g-em" type="email" inputmode="email" placeholder="email" autocomplete="username">' +
