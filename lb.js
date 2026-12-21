@@ -17,29 +17,29 @@ function weekN() {
 }
 const BAD = ['幹', '靠北', '白癡', '白痴', '智障', '去死', '婊', '雞掰', '機掰', 'fuck', 'shit', 'bitch', 'sex'];
 function normNick(s) { return (s || '').normalize('NFKC').trim() }
-function nickOK(s) { if (s.length < 2 || s.length > 12) return '暱稱要 2～12 個字'; const l = s.toLowerCase(); if (BAD.some(b => l.includes(b))) return '這個暱稱不太適合，換一個吧'; if (/[<>@\s]/.test(s)) return '暱稱不能有空白、< > @'; return '' }
-async function nickEmail(nick) {
-  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(normNick(nick).toLowerCase()));
-  return 'u' + [...new Uint8Array(h)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('') + '@shuati.app'
-}
+function nickOK(s) { if (s.length < 2 || s.length > 12) return '暱稱要 2～12 個字'; const l = s.toLowerCase(); if (BAD.some(b => l.includes(b))) return '這個暱稱不太適合，換一個吧'; if (/[<>@\/\s.]/.test(s)) return '暱稱不能有空白和 < > @ / .'; return '' }
 const ERR = {
-  'auth/email-already-in-use': '這個暱稱已經有人用了，換一個吧',
-  'auth/invalid-credential': '暱稱或密碼不對', 'auth/wrong-password': '暱稱或密碼不對', 'auth/user-not-found': '找不到這個暱稱，要先註冊喔',
+  'nick-taken': '這個暱稱已經有人用了，換一個吧',
+  'auth/email-already-in-use': '這個 email 已經註冊過了，請直接登入',
+  'auth/invalid-email': 'email 格式不對', 'auth/missing-email': '請先輸入 email',
+  'auth/invalid-credential': 'email 或密碼不對', 'auth/wrong-password': 'email 或密碼不對', 'auth/user-not-found': '這個 email 還沒註冊',
   'auth/weak-password': '密碼至少要 6 個字', 'auth/too-many-requests': '試太多次了，休息幾分鐘再試',
   'auth/network-request-failed': '連不上網路，檢查一下網路再試'
 };
 const errTxt = e => ERR[e && e.code] || ('發生問題：' + ((e && (e.code || e.message)) || e));
+let regP = null, pendGrade = 0;
 
 /* ---------- firebase ---------- */
 async function init() {
   if (fb) return fb;
   const [A, U, F] = await Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-auth.js'), import(B + 'firebase-firestore.js')]);
   const app = A.initializeApp(window.LB_CFG), auth = U.getAuth(app), db = F.getFirestore(app);
+  try { auth.languageCode = 'zh-TW' } catch (e) { }
   fb = { U, F, auth, db }; return fb
 }
 
 /* ---------- login gate ---------- */
-const CSS = '#gate{position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#fff7e6,#e8f4ff);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}#gate .gbox{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:22px;max-width:380px;width:100%;text-align:center}#gate input{width:100%;box-sizing:border-box;font-size:18px;padding:11px;border-radius:12px;border:1px solid #ccc;margin:6px 0}#gate .gtab{display:flex;gap:6px;margin:12px 0}#gate .gtab button{flex:1;padding:10px;border-radius:999px;border:1px solid #ccc;background:#fff;font-size:16px}#gate .gtab button.on{background:#3a8dde;color:#fff;border-color:#3a8dde}#gate .go{width:100%;margin-top:8px;padding:12px;font-size:18px;border-radius:999px;border:0;background:#f39c12;color:#fff;font-weight:700}#gate .gerr{color:#c0392b;min-height:1.3em;margin:6px 0 0}#gate .ghint{color:#777;font-size:13px;line-height:1.5}';
+const CSS = '#gate{position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#fff7e6,#e8f4ff);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}#gate .gbox{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:22px;max-width:380px;width:100%;text-align:center}#gate input{width:100%;box-sizing:border-box;font-size:18px;padding:11px;border-radius:12px;border:1px solid #ccc;margin:6px 0}#gate .gtab{display:flex;gap:6px;margin:12px 0}#gate .gtab button{flex:1;padding:10px;border-radius:999px;border:1px solid #ccc;background:#fff;font-size:16px}#gate .gtab button.on{background:#3a8dde;color:#fff;border-color:#3a8dde}#gate .go{width:100%;margin-top:8px;padding:12px;font-size:18px;border-radius:999px;border:0;background:#f39c12;color:#fff;font-weight:700}#gate .gerr{color:#c0392b;min-height:1.3em;margin:6px 0 0}#gate .gok{color:#1e8449}#gate .ghint{color:#777;font-size:13px;line-height:1.5}#gate .glink{background:none;border:0;color:#3a8dde;text-decoration:underline;font-size:14px;margin-top:8px}';
 function gate(mode, msg) {
   let g = $('gate');
   if (!g) { const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); g = document.createElement('div'); g.id = 'gate'; document.body.appendChild(g) }
@@ -47,26 +47,47 @@ function gate(mode, msg) {
   g.innerHTML = '<div class="gbox"><div style="font-size:42px">📚</div><h2 style="margin:4px 0">刷題養成計畫</h2>' +
     (mode === 'wait' ? '<p>' + (msg || '連線中…') + '</p></div>' :
     '<div class="gtab"><button type="button" id="g-li" class="' + (reg ? '' : 'on') + '">登入</button><button type="button" id="g-rg" class="' + (reg ? 'on' : '') + '">第一次來？註冊</button></div>' +
-    '<input id="g-nick" maxlength="12" placeholder="暱稱（不要用真名）" autocomplete="username"><input id="g-pw" type="password" placeholder="密碼（至少 6 個字）" autocomplete="' + (reg ? 'new-password' : 'current-password') + '">' +
+    '<input id="g-em" type="email" inputmode="email" placeholder="email" autocomplete="username">' +
+    (reg ? '<input id="g-nick" maxlength="12" placeholder="排行榜暱稱（不要用真名）" autocomplete="nickname"><select id="g-gr" style="width:100%;font-size:18px;padding:11px;border-radius:12px;border:1px solid #ccc;margin:6px 0;background:#fff"><option value="">選你的年級</option>' + [1, 2, 3, 4, 5, 6].map(i => '<option value="' + i + '">' + GRN[i] + '</option>').join('') + '</select>' : '') +
+    '<input id="g-pw" type="password" placeholder="密碼（至少 6 個字）" autocomplete="' + (reg ? 'new-password' : 'current-password') + '">' +
     (reg ? '<input id="g-pw2" type="password" placeholder="再打一次密碼" autocomplete="new-password">' : '') +
     '<p class="gerr" id="g-err">' + esc(msg || '') + '</p><button type="button" class="go" id="g-go">' + (reg ? '註冊並開始' : '登入') + '</button>' +
-    '<p class="ghint">' + (reg ? '暱稱會出現在排行榜上，取一個好記的，例如「閃電小虎」。<br>密碼請記下來或請爸媽幫你記。' : '換手機、換電腦，用同一組暱稱和密碼登入，進度都在。<br>忘記密碼請找爸媽幫忙。') + '</p></div>');
+    (reg ? '' : '<button type="button" class="glink" id="g-fg">忘記密碼？</button>') +
+    '<p class="ghint">' + (reg ? '排行榜上只會顯示暱稱，不會顯示 email。<br>暱稱取好就不能改，取一個好記的，例如「閃電小虎」。' : '換手機、換電腦，用同一組 email 和密碼登入，進度都在。') + '</p></div>');
   if (mode === 'wait') return;
   $('g-li').onclick = () => gate('in'); $('g-rg').onclick = () => gate('reg');
+  const em = () => $('g-em').value.trim();
+  if (!reg) $('g-fg').onclick = async () => {
+    const er = $('g-err'); if (!/^\S+@\S+\.\S+$/.test(em())) { er.className = 'gerr'; er.textContent = '先在上面輸入註冊時的 email，再按「忘記密碼」'; return }
+    try { const { U, auth } = await init(); await U.sendPasswordResetEmail(auth, em()); er.className = 'gerr gok'; er.textContent = '已寄出重設密碼的信到 ' + em() + '，去信箱點連結（也看一下垃圾信件匣）' }
+    catch (e) { er.className = 'gerr'; er.textContent = errTxt(e) }
+  };
   const go = async () => {
-    const nick = normNick($('g-nick').value), pw = $('g-pw').value, er = $('g-err'), bt = $('g-go');
-    if (reg) { const e = nickOK(nick); if (e) { er.textContent = e; return } if (pw.length < 6) { er.textContent = '密碼至少要 6 個字'; return } if (pw !== $('g-pw2').value) { er.textContent = '兩次密碼不一樣'; return } }
-    else if (!nick || !pw) { er.textContent = '請輸入暱稱和密碼'; return }
+    const e1 = em(), pw = $('g-pw').value, er = $('g-err'), bt = $('g-go'); er.className = 'gerr';
+    if (!/^\S+@\S+\.\S+$/.test(e1)) { er.textContent = 'email 格式不對'; return }
+    let nick = '';
+    if (reg) { nick = normNick($('g-nick').value); const e = nickOK(nick); if (e) { er.textContent = e; return } if (!$('g-gr').value) { er.textContent = '請選年級'; return } if (pw.length < 6) { er.textContent = '密碼至少要 6 個字'; return } if (pw !== $('g-pw2').value) { er.textContent = '兩次密碼不一樣'; return } }
+    else if (!pw) { er.textContent = '請輸入密碼'; return }
     bt.disabled = true; bt.textContent = '處理中…'; er.textContent = '';
     try {
-      const { U, F, auth, db } = await init(), em = await nickEmail(nick); pendNick = nick;
-      if (reg) { const c = await U.createUserWithEmailAndPassword(auth, em, pw); await F.setDoc(F.doc(db, 'users', c.user.uid), { nick, save: '', saved: 0, t: F.serverTimestamp() }) }
-      else await U.signInWithEmailAndPassword(auth, em, pw)
+      const { U, F, auth, db } = await init();
+      if (reg) {
+        const key = nick.toLowerCase();
+        if ((await F.getDoc(F.doc(db, 'nicks', key))).exists()) throw { code: 'nick-taken' };
+        pendNick = nick; pendGrade = +$('g-gr').value;
+        regP = (async () => {
+          const c = await U.createUserWithEmailAndPassword(auth, e1, pw);
+          try { await F.setDoc(F.doc(db, 'nicks', key), { uid: c.user.uid }); await F.setDoc(F.doc(db, 'users', c.user.uid), { nick, save: '', saved: 0, t: F.serverTimestamp() }) }
+          catch (x) { await U.deleteUser(c.user).catch(() => { }); throw (x && x.code === 'permission-denied') ? { code: 'nick-taken' } : x }
+        })();
+        try { await regP } finally { regP = null }
+      }
+      else await U.signInWithEmailAndPassword(auth, e1, pw)
     } catch (e) { bt.disabled = false; bt.textContent = reg ? '註冊並開始' : '登入'; er.textContent = errTxt(e) }
   };
   $('g-go').onclick = go;
   g.querySelectorAll('input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') go() });
-  $('g-nick').focus()
+  $('g-em').focus()
 }
 function ungate() { const g = $('gate'); if (g) g.remove() }
 
@@ -84,6 +105,7 @@ async function loadCloud(user) {
   } else if (locFree) { loc.g.uid = me }          // 第一次登入：這台裝置原本的進度歸這個帳號
   else if (!locMine) { L.setState({ saved: 0, attempts: [], g: { uid: me } }) }
   L.state.g.nick = myNick;
+  if (pendGrade && !L.state.g.grade) { L.state.g.grade = pendGrade; L.setState(L.state) } pendGrade = 0;
   window.__lbCloud = 1; ready = true;
   const s = $('svwarn'); if (s) s.hidden = true;
   await upload(true)
@@ -152,7 +174,8 @@ if (window.LB_CFG && window.LB_CFG.apiKey) {
   gate('wait');
   init().then(({ U, auth }) => {
     U.onAuthStateChanged(auth, async user => {
-      if (!user) { ready = false; $('acct-open').hidden = true; gate('in'); return }
+      if (!user) { ready = false; if ($('g-go')) return; $('acct-open').hidden = true; gate('in'); return }
+      if (regP) { try { await regP } catch (e) { return } }
       gate('wait', '讀取你的進度…');
       try { await loadCloud(user); $('acct-open').hidden = false; $('acct-open').textContent = '👤 ' + myNick; ungate(); setTimeout(() => pushLb().catch(() => { }), 3000) }
       catch (e) { console.warn('LBERR', e && e.stack || e); gate('in', '讀取進度失敗：' + errTxt(e) + '，請重新登入') ; U.signOut(auth).catch(() => { }) }

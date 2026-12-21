@@ -2,6 +2,16 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // 暱稱登記：誰都能查有沒有被用走；只能替自己登記一次，不能改、不能刪
+    match /nicks/{key} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && key.size() >= 2 && key.size() <= 12 && key == key.lower();
+      allow update, delete: if false;
+    }
+
     // 每個帳號的進度：只有本人能讀、能寫
     match /users/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
@@ -10,6 +20,7 @@ service cloud.firestore {
         && request.resource.data.nick is string
         && request.resource.data.nick.size() >= 2 && request.resource.data.nick.size() <= 12
         && (resource == null || request.resource.data.nick == resource.data.nick)
+        && get(/databases/$(database)/documents/nicks/$(request.resource.data.nick.lower())).data.uid == uid
         && request.resource.data.save is string && request.resource.data.save.size() < 1000000
         && request.resource.data.saved is number
         && request.resource.data.t == request.time;
