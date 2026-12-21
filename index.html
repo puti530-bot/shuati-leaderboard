@@ -9696,7 +9696,7 @@ function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'
 function dayDiff(a,b){const p=s=>{const[x,y,z]=s.split('-').map(Number);return new Date(x,y-1,z)};return Math.round((p(b)-p(a))/864e5)}
 const TITLES=[[1,'刷題新手'],[3,'用功小學徒'],[5,'知識小偵探'],[8,'解題小高手'],[11,'全科小博士'],[15,'資優挑戰者'],[20,'未來學霸'],[25,'頂尖學霸']];
 function levelOf(xp){let lv=1,need=100,rem=xp;while(rem>=need){rem-=need;lv++;need=100+(lv-1)*50}let title=TITLES[0][1];TITLES.forEach(([l,t])=>{if(lv>=l)title=t});return{lv,rem,need,title}}
-const RB={'1':50,'2':53,mix:55,retry:25},FOODP=12,FEEDCAP=12;
+const RB={'1':50,'2':53,mix:55,retry:25},FOODP=24,FEEDCAP=12;
 function roundsToday(){const g=state.g,d=ymd(new Date());return g.rdd===d?(g.rdn||0):0}
 function reward(qz,s,lvKey){const per={1:5,2:7,3:10};let xp=qz.qs.reduce((a,q)=>a+(qz.wrong.includes(q)?0:per[q.lv]),0);if(lvKey==='retry')xp=Math.round(xp/2);
  const full=lvKey==='retry'?qz.qs.length:(qz.full||qCount(qz.u,lvKey==='retry'?'1':lvKey));const frac=Math.min(1,qz.qs.length/full);
@@ -10095,8 +10095,8 @@ function colDraw(k){
   function close(){if(!done)return;st.remove();document.removeEventListener('keydown',kd)}
   st.onclick=close;function kd(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();close()}}document.addEventListener('keydown',kd);
 }
-const STONE={s2:{n:'💎 進化石',p:250,d:'第一型態 → 第二型態要 1 份、第二型態 → 最終型態要 2 份'},ch:{n:'🧿 保護符',p:300,d:'+7 以上強化失敗時不會碎，只掉 1 級'}},STN={N:1,R:1,SR:2,SSR:3};
-const EQK={atk:['⚔️','勇氣之劍',v=>'這隻寵物戰鬥力 +'+v+'%'],crit:['💥','暴擊手環',v=>'隊伍暴擊率 +'+v+'%'],shield:['🛡️','守護之盾',v=>'隊伍護盾 +'+v+' 次'],wing:['🪽','天使之翼',v=>'這隻寵物血量 +'+v+'%']},EQV={atk:[10,20,30,40,55,75,100,130],crit:[6,10,15,20,25,30,35,40],shield:[1,2,3,3,4,5,6,7],wing:[8,15,22,30,40,52,66,85]},EQP=[250,600,1500],EQR=['普通','精良','稀有','史詩','傳說','神話','遠古','創世'],ROM=EQR,EQC=['#8a8f98','#3aa35b','#2f7fd8','#8a4fd8','#e08a1e','#e0457b','#1aa6a6','#c9a227'],UPP=40,UPMAX=10,RPMAX=3,
+const STONE={s2:{n:'💎 進化石',p:500,d:'第一型態 → 第二型態要 1 份、第二型態 → 最終型態要 2 份'},ch:{n:'🧿 保護符',p:600,d:'+7 以上強化失敗時不會碎，只掉 1 級'}},STN={N:1,R:1,SR:2,SSR:3};
+const EQK={atk:['⚔️','勇氣之劍',v=>'這隻寵物戰鬥力 +'+v+'%'],crit:['💥','暴擊手環',v=>'隊伍暴擊率 +'+v+'%'],shield:['🛡️','守護之盾',v=>'隊伍護盾 +'+v+' 次'],wing:['🪽','天使之翼',v=>'這隻寵物血量 +'+v+'%']},EQV={atk:[10,20,30,40,55,75,100,130],crit:[6,10,15,20,25,30,35,40],shield:[1,2,3,3,4,5,6,7],wing:[8,15,22,30,40,52,66,85]},EQP=[500,1200,3000],EQR=['普通','精良','稀有','史詩','傳說','神話','遠古','創世'],ROM=EQR,EQC=['#8a8f98','#3aa35b','#2f7fd8','#8a4fd8','#e08a1e','#e0457b','#1aa6a6','#c9a227'],UPP=80,UPMAX=10,RPMAX=3,
 MAT={ore:['🔩','鐵礦'],mg:['💠','魔晶'],sc:['🌟','星核']},RCP={2:{ore:10,mg:2,c:300},3:{ore:20,mg:6,c:800},4:{ore:30,mg:15,c:2000},5:{ore:40,mg:26,sc:2,c:4000},6:{ore:60,mg:40,sc:5,c:7000},7:{ore:80,mg:55,sc:11,c:12000}};
 function eqVal(e){if(!e)return 0;const b=EQV[e.k][e.t]||0,pl=e.pl||0;return e.k==='shield'?b+Math.floor(pl/5):Math.round(b*(1+pl*.1))}
 function eqImgE(e){const im=eqImg(e.k,e.t),pl=e.pl||0;if(pl<7)return im;const tw=n=>[1,2,3,4,5].slice(0,n).map(i=>'<i class="tw t'+i+'">✦</i>').join('');return '<span class="eqg l'+Math.min(pl,10)+(pl>=UPMAX?' max':'')+'" style="--gc:'+EQC[e.t]+'">'+(pl>=9?'<i class="rg"></i>':'')+im+(pl>=10?'<i class="sw"></i>':'')+tw(pl>=10?5:pl>=8?3:2)+'</span>'}
@@ -10454,12 +10454,12 @@ async function redeem(id){
 }
 /* ---------- 卡牌對決（原創規則）---------- */
 const SKC={
- pow:{n:'強攻符',ty:'spell',ic:'💪',p:150,d:'這回合我方場上寵物攻擊力 +60%'},
- heal:{n:'治癒泉',ty:'spell',ic:'💚',p:150,d:'場上寵物和生命值各回復 30%'},
- sweep:{n:'清場風暴',ty:'spell',ic:'🌪️',p:300,d:'把 BOSS 場上的小弟全部打倒'},
- bolt:{n:'雷霆一擊',ty:'spell',ic:'⚡',p:400,d:'直接打 BOSS：傷害＝隊伍總戰鬥力'},
- guard:{n:'護盾陣',ty:'trap',ic:'🛡️',p:200,d:'蓋在場上：擋下敵方下一次攻擊'},
- mirror:{n:'反擊鏡',ty:'trap',ic:'🪞',p:300,d:'蓋在場上：敵方下一次攻擊無效，並反彈 2 倍傷害'}};
+ pow:{n:'強攻符',ty:'spell',ic:'💪',p:300,d:'這回合我方場上寵物攻擊力 +60%'},
+ heal:{n:'治癒泉',ty:'spell',ic:'💚',p:300,d:'場上寵物和生命值各回復 30%'},
+ sweep:{n:'清場風暴',ty:'spell',ic:'🌪️',p:600,d:'把 BOSS 場上的小弟全部打倒'},
+ bolt:{n:'雷霆一擊',ty:'spell',ic:'⚡',p:800,d:'直接打 BOSS：傷害＝隊伍總戰鬥力'},
+ guard:{n:'護盾陣',ty:'trap',ic:'🛡️',p:400,d:'蓋在場上：擋下敵方下一次攻擊'},
+ mirror:{n:'反擊鏡',ty:'trap',ic:'🪞',p:600,d:'蓋在場上：敵方下一次攻擊無效，並反彈 2 倍傷害'}};
 const CB={minMax:3,hpf:1.1,start:1,turns:12,lpf:.5,minHp:.4,minAtk:.02,hit:.07,chg:.35,ctr:1.2,pow:1.6,deckMax:6,copy:2};
 function cardRefund(){const g=state.g;if(!g||g.cardRf)return 0;g.cardRf=1;let c=0;const D={pow:1,heal:1,guard:1};if(g.cards&&typeof g.cards==='object')for(const k in g.cards)if(SKC[k])c+=Math.max(0,(g.cards[k]||0)-(D[k]||0))*SKC[k].p;g.cards={};if(c){g.coin=(g.coin||0)+c;save();setTimeout(()=>modal('<h3>🃏 技能卡退款</h3><p>戰鬥改得更單純，技能卡拿掉了。你買過的技能卡已經全部退回 <b>'+c.toLocaleString()+' 金幣</b>！</p>'),800)}return c}
 function cardsOf(){const g=state.g;if(!g.cards||typeof g.cards!=='object')g.cards={pow:1,heal:1,guard:1};return g.cards}
