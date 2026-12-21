@@ -117,6 +117,7 @@ async function loadCloud(user) {
   pendNick = '';
   if (pendGrade && !L.state.g.grade) { L.state.g.grade = pendGrade; L.setState(L.state) } pendGrade = 0;
   window.__lbCloud = 1; ready = true;
+  { const st = $('status'); if (st) st.textContent = '已登入：' + myNick + '・進度會自動存到雲端' }
   const s = $('svwarn'); if (s) s.hidden = true;
   await upload(true)
 }

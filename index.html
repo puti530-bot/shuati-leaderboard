@@ -10733,7 +10733,7 @@ $('gr-change').onclick=()=>gradePicker(false);boot();
 function resolveWho(w){setTimeout(saveWarn,50);if(who===w&&curMode===w&&resolveWho.done)return;resolveWho.done=1;who=w;try{localStorage.setItem('math4-who',w)}catch(e){}
   if(w==='vis'){try{localStorage.removeItem(LK)}catch(e){}}
   if(curMode!==w){curMode=w;quiz=null;$('q-run').hidden=true;if($('q-setup'))$('q-setup').hidden=false;state=w==='own'?loadOwn():loadVis();normState();$('modal').hidden=true}
-  boot();setStatus(w==='own'?(art?'成績會存進這個頁面本身，換手機或電腦打開都看得到。':'成績先存在這台裝置的瀏覽器。'):'你的進度從零開始，只存在這台裝置的瀏覽器。')}
+  boot();setStatus(w==='own'?(art?'成績會存進這個頁面本身，換手機或電腦打開都看得到。':'成績先存在這台裝置的瀏覽器。'):'進度會自動存到你的帳號（雲端），換手機或電腦登入都找得到。')}
 if(window.claude&&window.claude.use){const tm=setTimeout(()=>{if(!resolveWho.done)resolveWho(who||'vis')},10000);
   window.claude.use('user').then(async u=>{let e=false;try{e=u?(await u.canEdit())===true:false}catch(x){}clearTimeout(tm);resolveWho(e?'own':'vis')}).catch(()=>{clearTimeout(tm);resolveWho('vis')})}
 else resolveWho('vis');
