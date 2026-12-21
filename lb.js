@@ -178,6 +178,7 @@ function showAcct() {
   }
 }
 window.showRank = showRank; window.showMove = showMove;
+{ const hm = $('home-more'); if (hm) hm.querySelector('summary').addEventListener('click', async e => { if (hm.open) return; e.preventDefault(); if (await L.parentOK('開啟家長區')) hm.open = true }) }
 $('lb-open').onclick = showRank; $('mv-open').onclick = showMove; $('acct-open').onclick = showAcct;
 
 /* ---------- start ---------- */
