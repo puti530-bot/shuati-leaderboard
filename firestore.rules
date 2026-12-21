@@ -4,7 +4,7 @@ service cloud.firestore {
 
     // 管理員（家長）：把管理頁顯示的「管理員代碼」放進下面的清單
     function isAdmin() {
-      return request.auth != null && request.auth.uid in ['ADMIN_UID'];
+      return request.auth != null && request.auth.uid in ['eaG1a6P6mBUpb5U98dyF1fsNSwi2'];
     }
     match /{document=**} {
       allow read, write: if isAdmin();
