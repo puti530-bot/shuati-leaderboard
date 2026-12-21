@@ -9617,7 +9617,7 @@ function makeQuiz(u,lv,gens,nFix){
 }
 const QTIME=2400,QMAX=25;
 function qSec(q,gr){if(subjOfUnit(q.g&&q.g.u||'')==='math'||(!q.opts&&q.t!=='txt'))return [0,60,90,150][q.lv]||90;const len=String(q.q).replace(/<[^>]+>/g,'').length+(q.opts||[]).join('').length;return (q.t==='txt'?45:25)+(q.lv===3?15:0)+len/(2+gr*0.6)}
-function startQuiz(gens,label){
+function startQuiz(gens,label){if(window.__needLogin&&window.__needLogin('做測驗'))return;
   quiz=makeQuiz(selU,selL,gens);quiz.label=label||'';
   $('q-setup').hidden=true;$('q-done').hidden=true;$('q-run').hidden=false;showQ();
 }
@@ -10133,7 +10133,7 @@ function petDoll(p,size,mood){const sp=SPM[p.sp],st=stageOf(p);const m=eqMap(p),
 function eqName(e){return EQK[e.k][0]+' '+EQR[e.t]+' '+EQK[e.k][1]+(e.pl?' +'+e.pl:'')}
 function eqDesc(e){return EQK[e.k][2](eqVal(e))}
 function rawStage(p){return thr(p).filter(v=>p.gp>=v).length}
-function buy(k,n){const g=state.g,I=inv();n=n||1;let cost,ok;
+function buy(k,n){if(window.__needLogin&&window.__needLogin('買東西'))return;const g=state.g,I=inv();n=n||1;let cost,ok;
   if(k==='tk'){if(tkBought()>=TKMAX){modal('<h3>今天買滿了</h3><p>抽獎券每天最多買 '+TKMAX+' 張，明天再來！想要更多就挑戰「競賽」吧。</p>');return}cost=tkPrice()}else if(k==='food'){cost=FOODP*n}else if(STONE[k]){cost=STONE[k].p}else if(k==='up'){cost=UPP}else if(k.startsWith('c-')){cost=SKC[k.slice(2)].p}else{const [kk,t]=k.split('-');cost=EQP[+t]}
   if(g.coin<cost){modal('<h3>金幣不夠</h3><p>需要 '+cost+' 金幣，你有 '+g.coin+' 金幣。</p><p class="hint">「基礎」「進階」「混合」測驗考 90 分以上就有金幣（100 分全額）。</p>');return}
   g.coin-=cost;if(k==='tk'){g.tk=Math.round(((+g.tk||0)+1)*100)/100;g.tkn=tkBought()+1;g.tkd=ymd(new Date())}else if(k==='food')g.food+=n;else if(STONE[k])I[k]++;else if(k==='up')I.up++;else if(k.startsWith('c-')){const C=cardsOf(),ck=k.slice(2);C[ck]=(C[ck]||0)+1}else{const [kk,t]=k.split('-');I.eq=I.eq.concat(newEq(kk,t))}

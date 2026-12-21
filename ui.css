@@ -59,3 +59,7 @@ nav a .ni{display:none}
   #v-pet .card,#v-boss .card,#v-record .card{padding:18px}
   #v-pet h2,#v-boss h2,#v-record h2{margin:22px 0 10px}
 }
+
+/* 右上角登入／帳號按鈕 */
+#acct-top{min-height:40px;padding:6px 14px;font-size:14px;border-radius:999px;box-shadow:var(--shadow);margin-left:auto}
+@media (max-width:640px){header{flex-wrap:wrap;align-items:center}#acct-top{order:2}}

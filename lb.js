@@ -4,7 +4,7 @@
    排行榜：lb_{週一日期}_{年級}/{uid} = {nick, grade, n, t}，n = 本週答對題數 */
 const L = window.__LB, $ = L.el, esc = L.esc, modal = L.modal, curGr = L.curGr, GRN = L.GRN, showBackup = L.showBackup;
 const V = '10.12.2', B = 'https://www.gstatic.com/firebasejs/' + V + '/';
-let pendNick = '', fb = null, me = null, myNick = '', ready = false, lastLb = null, lastUp = 0, upT = null, lbT = null;
+let authKnown = false, pendNick = '', fb = null, me = null, myNick = '', ready = false, lastLb = null, lastUp = 0, upT = null, lbT = null;
 
 /* ---------- helpers ---------- */
 function monday(d = new Date()) { const m = new Date(d); m.setHours(0, 0, 0, 0); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m }
@@ -52,9 +52,9 @@ function gate(mode, msg) {
     '<input id="g-pw" type="password" placeholder="密碼（至少 6 個字）" autocomplete="' + (reg ? 'new-password' : 'current-password') + '"><label style="display:block;text-align:left;font-size:14px;color:#555"><input type="checkbox" id="g-show" style="width:auto;margin:0 6px 0 2px">顯示密碼</label>' +
     '<p class="gerr" id="g-err">' + esc(msg || '') + '</p><button type="button" class="go" id="g-go">' + (reg ? '註冊並開始' : '登入') + '</button>' +
     (reg ? '' : '<button type="button" class="glink" id="g-fg">忘記密碼？</button>') +
-    '<p class="ghint">' + (reg ? '只要 3 樣：email、密碼、暱稱。<br>排行榜上只顯示暱稱，不會顯示 email。' : '換手機、換電腦，用同一組 email 和密碼登入，進度都在。') + '</p></div>');
+    '<button type="button" class="glink" id="g-x">先逛逛，晚點再登入</button><p class="ghint">' + (reg ? '只要 3 樣：email、密碼、暱稱。<br>排行榜上只顯示暱稱，不會顯示 email。' : '換手機、換電腦，用同一組 email 和密碼登入，進度都在。') + '</p></div>');
   if (mode === 'wait') return;
-  $('g-li').onclick = () => gate('in'); $('g-rg').onclick = () => gate('reg');
+  $('g-li').onclick = () => gate('in'); $('g-rg').onclick = () => gate('reg'); $('g-x').onclick = ungate;
   const em = () => $('g-em').value.trim();
   if (!reg) $('g-fg').onclick = async () => {
     const er = $('g-err'); if (!/^\S+@\S+\.\S+$/.test(em())) { er.className = 'gerr'; er.textContent = '先在上面輸入註冊時的 email，再按「忘記密碼」'; return }
@@ -149,7 +149,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 async function showRank() {
   const g = L.state.g;
   if (!g.grade) { modal('<h3>🏆 排行榜</h3><p>先選好年級再來看排行榜喔！</p>'); return }
-  if (!ready) { modal('<h3>🏆 排行榜</h3><p>排行榜還在準備中，過幾天再來看！</p>'); return }
+  if (!ready) { if (window.LB_CFG && window.LB_CFG.apiKey) { gate('in', '要先登入或註冊才能看排行榜喔'); return } modal('<h3>🏆 排行榜</h3><p>排行榜還在準備中，過幾天再來看！</p>'); return }
   const gn = GRN[g.grade] || ('小' + g.grade), n = weekN();
   modal('<h3>🏆 ' + gn + '・本週答對題數</h3><p class="hint">每週一 0 點重新開始。你是 <b>' + esc(myNick) + '</b>，本週答對 <b>' + n + '</b> 題</p><div id="lb-list"><p>讀取中…</p></div>');
   try {
@@ -183,15 +183,27 @@ window.showRank = showRank; window.showMove = showMove;
 $('lb-open').onclick = showRank; $('mv-open').onclick = showMove; $('acct-open').onclick = showAcct;
 
 /* ---------- start ---------- */
+function topBtn() {
+  const h = document.querySelector('header'); if (!h) return null;
+  let b = $('acct-top'); if (!b) { b = document.createElement('button'); b.id = 'acct-top'; b.type = 'button'; h.insertBefore(b, h.querySelector('nav')); b.onclick = () => ready ? showAcct() : gate('in') }
+  return b
+}
+function updTop() { const b = topBtn(); if (b) b.textContent = ready ? '👤 ' + myNick : '👤 登入／註冊' }
+window.__needLogin = what => {
+  if (!window.LB_CFG || !window.LB_CFG.apiKey || ready) return false;
+  if (!authKnown) { gate('wait', '確認登入狀態中…請稍等一下再按一次'); setTimeout(() => { if (!ready && !$('g-go')) ungate() }, 1800); return true }
+  gate('in', '要先登入或註冊才能' + what + '喔'); return true
+};
 if (window.LB_CFG && window.LB_CFG.apiKey) {
-  gate('wait');
+  updTop();
   init().then(({ U, auth }) => {
     U.onAuthStateChanged(auth, async user => {
-      if (!user) { ready = false; if ($('g-go')) return; $('acct-open').hidden = true; gate('in'); return }
-      if (regP) { try { await regP } catch (e) { return } }
+      authKnown = true;
+      if (!user) { ready = false; window.__lbCloud = 0; $('acct-open').hidden = true; updTop(); if (!$('g-go')) ungate(); return }
       gate('wait', '讀取你的進度…');
-      try { await loadCloud(user); $('acct-open').hidden = false; $('acct-open').textContent = '👤 ' + myNick; ungate(); setTimeout(() => pushLb().catch(() => { }), 3000) }
-      catch (e) { console.warn('LBERR', e && e.stack || e); gate('in', '讀取進度失敗：' + errTxt(e) + '，請重新登入') ; U.signOut(auth).catch(() => { }) }
+      if (regP) { try { await regP } catch (e) { return } }
+      try { await loadCloud(user); $('acct-open').hidden = false; $('acct-open').textContent = '👤 ' + myNick; updTop(); ungate(); setTimeout(() => pushLb().catch(() => { }), 3000) }
+      catch (e) { console.warn('LBERR', e && e.stack || e); gate('in', '讀取進度失敗：' + errTxt(e) + '，請重新登入'); U.signOut(auth).catch(() => { }) }
     })
-  }).catch(e => gate('wait', '連不上伺服器，請檢查網路後重新整理。'))
+  }).catch(e => { authKnown = true })
 }
