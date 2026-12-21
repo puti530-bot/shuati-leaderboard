@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>家長管理頁｜刷題養成計畫</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#f5f3ee;color:#222}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 4px}h2{font-size:18px;margin:22px 0 8px}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:14px;margin:10px 0}
+input{font-size:16px;padding:10px;border-radius:10px;border:1px solid #ccc;width:100%;box-sizing:border-box;margin:5px 0}
+button{font-size:14px;padding:7px 12px;border-radius:999px;border:1px solid #ccc;background:#fff;cursor:pointer;margin:2px}
+button.pri{background:#3a8dde;color:#fff;border-color:#3a8dde;font-size:16px;padding:10px 18px}
+button.red{color:#c0392b;border-color:#e3a49c}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #eee;vertical-align:middle}
+th{color:#777;font-weight:500}.muted{color:#888;font-size:13px}.err{color:#c0392b}.ok{color:#1e8449}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button.on{background:#3a8dde;color:#fff;border-color:#3a8dde}
+.ban{background:#fdecea;color:#c0392b;border-radius:6px;padding:1px 6px;font-size:12px}
+code{background:#f0f0f0;padding:3px 6px;border-radius:6px;user-select:all;word-break:break-all}
+.wrap{overflow-x:auto}
+</style></head><body><main>
+<h1>👨‍👩‍👧 家長管理頁</h1><p class="muted">只有管理員帳號能看到資料。這一頁不會出現在孩子的畫面上。</p>
+<div id="root" class="card">連線中…</div>
+</main>
+<script src="lb-config.js"></script>
+<script type="module">
+const B='https://www.gstatic.com/firebasejs/10.12.2/';
+const [A,U,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+const app=A.initializeApp(window.LB_CFG),auth=U.getAuth(app),db=F.getFirestore(app);auth.languageCode='zh-TW';
+const $=id=>document.getElementById(id),root=$('root');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GRN=['','小一','小二','小三','小四','小五','小六'];
+function monday(d=new Date()){const m=new Date(d);m.setHours(0,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7));return m}
+const wk=(()=>{const m=monday();return m.getFullYear()+String(m.getMonth()+1).padStart(2,'0')+String(m.getDate()).padStart(2,'0')})();
+const fmt=t=>{if(!t)return '—';const d=t.toDate?t.toDate():new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+async function unpack(code){code=String(code||'');let txt;
+  if(code.startsWith('TDZ1:')){const bin=atob(code.slice(5)),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);txt=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+  else if(code.startsWith('TDJ1:'))txt=decodeURIComponent(escape(atob(code.slice(5))));else return null;
+  return JSON.parse(txt)}
+const ERR={'auth/invalid-credential':'email 或密碼不對','auth/wrong-password':'email 或密碼不對','auth/email-already-in-use':'這個 email 已經註冊過，請直接登入','auth/weak-password':'密碼至少 6 個字','auth/invalid-email':'email 格式不對','auth/too-many-requests':'試太多次了，休息幾分鐘再試'};
+const et=e=>ERR[e&&e.code]||((e&&(e.code||e.message))||String(e));
+
+function loginView(msg){
+  root.innerHTML='<h2 style="margin-top:0">管理員登入</h2><input id="em" type="email" placeholder="email" autocomplete="username"><input id="pw" type="password" placeholder="密碼" autocomplete="current-password"><p id="er" class="err">'+esc(msg||'')+'</p><button class="pri" id="li">登入</button> <button id="rg">第一次使用：建立管理員帳號</button><p class="muted">建議用家長自己的 email，不要跟孩子的帳號共用。</p>';
+  const go=async reg=>{const em=$('em').value.trim(),pw=$('pw').value;$('er').textContent='';try{reg?await U.createUserWithEmailAndPassword(auth,em,pw):await U.signInWithEmailAndPassword(auth,em,pw)}catch(e){$('er').textContent=et(e)}};
+  $('li').onclick=()=>go(false);$('rg').onclick=()=>go(true);$('pw').onkeydown=e=>{if(e.key==='Enter')go(false)}}
+
+async function isAdmin(){try{await F.getDocs(F.query(F.collection(db,'users'),F.limit(1)));return true}catch(e){return false}}
+
+function notAdminView(u){
+  root.innerHTML='<h2 style="margin-top:0">還不是管理員</h2><p>已登入，但這個帳號還沒有管理權限。請把下面這串<b>管理員代碼</b>複製給 Claude，Claude 會幫你開權限：</p><p><code id="uid">'+esc(u.uid)+'</code> <button id="cp">複製</button></p><p class="muted">（這串代碼只是帳號編號，不是密碼，給別人看也沒關係。）</p><button id="out">登出</button>';
+  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(u.uid);$('cp').textContent='✅ 已複製'}catch(e){}};$('out').onclick=()=>U.signOut(auth)}
+
+let USERS=[],LB={},BANS=new Set(),gsel=0;
+async function load(){
+  root.innerHTML='讀取中…';
+  const [us,bs]=await Promise.all([F.getDocs(F.collection(db,'users')),F.getDocs(F.collection(db,'bans'))]);
+  BANS=new Set();bs.forEach(d=>BANS.add(d.id));
+  USERS=[];for(const d of us.docs){const v=d.data();let s=null;try{s=await unpack(v.save)}catch(e){}
+    const g=(s&&s.g)||{},at=(s&&s.attempts)||[],last=at.length?at[at.length-1].t:null;
+    USERS.push({uid:d.id,nick:v.nick,t:v.t,grade:g.grade||0,coin:g.coin||0,pets:(g.pets||[]).length,n:at.length,right:at.reduce((a,x)=>a+(x.r||0),0),last})}
+  USERS.sort((a,b)=>(b.t&&b.t.toMillis?b.t.toMillis():0)-(a.t&&a.t.toMillis?a.t.toMillis():0));
+  LB={};await Promise.all([1,2,3,4,5,6].map(async g=>{const q=await F.getDocs(F.query(F.collection(db,'lb_'+wk+'_'+g),F.orderBy('n','desc'),F.limit(100)));LB[g]=q.docs.map(d=>({uid:d.id,...d.data()}))}));
+  if(!gsel){gsel=[1,2,3,4,5,6].find(g=>LB[g].length)||4}
+  render()}
+
+function render(){
+  const u=auth.currentUser;
+  let h='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><b>✅ 管理員</b><span><button id="rf">🔄 重新整理</button><button id="out">登出</button></span></div>';
+  h+='<h2>🏆 本週排行榜（週一 '+wk.slice(4,6)+'/'+wk.slice(6)+' 起）</h2><div class="tabs">'+[1,2,3,4,5,6].map(g=>'<button data-g="'+g+'" class="'+(g===gsel?'on':'')+'">'+GRN[g]+'（'+LB[g].length+'）</button>').join('')+'</div>';
+  const rows=LB[gsel]||[];
+  h+=rows.length?'<div class="wrap"><table><tr><th>名次</th><th>暱稱</th><th>本週答對</th><th>更新</th><th></th></tr>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.nick)+(BANS.has(r.uid)?' <span class="ban">停權</span>':'')+'</td><td>'+(r.n|0)+'</td><td class="muted">'+fmt(r.t)+'</td><td><button class="red" data-del="'+esc(r.uid)+'">從榜上移除</button></td></tr>').join('')+'</table></div>':'<p class="muted">這個年級本週還沒有人上榜。</p>';
+  h+='<h2>👥 所有帳號（'+USERS.length+'）</h2><div class="wrap"><table><tr><th>暱稱</th><th>年級</th><th>做過測驗</th><th>答對總題數</th><th>金幣</th><th>寵物</th><th>最後練習</th><th></th></tr>'+
+    USERS.map(x=>'<tr><td><b>'+esc(x.nick)+'</b>'+(BANS.has(x.uid)?' <span class="ban">停權</span>':'')+'</td><td>'+(GRN[x.grade]||'—')+'</td><td>'+x.n+' 次</td><td>'+x.right+'</td><td>'+x.coin+'</td><td>'+x.pets+'</td><td class="muted">'+fmt(x.last)+'</td><td style="white-space:nowrap"><button data-rn="'+esc(x.uid)+'">改暱稱</button>'+(BANS.has(x.uid)?'<button data-unban="'+esc(x.uid)+'">解除停權</button>':'<button class="red" data-ban="'+esc(x.uid)+'">停權</button>')+'</td></tr>').join('')+'</table></div>';
+  h+='<p class="muted" style="margin-top:14px">・停權：這個帳號不能再上排行榜，本週的排名也會移除；孩子還是可以登入練習。<br>・改暱稱：遇到不當暱稱時用。孩子重新整理網頁後就會看到新暱稱。<br>・孩子忘記密碼：請孩子在登入畫面按「忘記密碼？」，會寄重設信到他註冊的 email。<br>・你的管理員代碼：<code>'+esc(u.uid)+'</code></p><p id="msg"></p>';
+  root.innerHTML=h;
+  $('rf').onclick=load;$('out').onclick=()=>U.signOut(auth);
+  root.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gsel=+b.dataset.g;render()});
+  root.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>act(async()=>{await F.deleteDoc(F.doc(db,'lb_'+wk+'_'+gsel,b.dataset.del))},'已從榜上移除'));
+  root.querySelectorAll('[data-ban]').forEach(b=>b.onclick=()=>{const x=USERS.find(y=>y.uid===b.dataset.ban);if(!confirm('確定要停權「'+x.nick+'」嗎？他不能再上排行榜。'))return;act(async()=>{await F.setDoc(F.doc(db,'bans',x.uid),{t:F.serverTimestamp()});await Promise.all([1,2,3,4,5,6].map(g=>F.deleteDoc(F.doc(db,'lb_'+wk+'_'+g,x.uid))))},'已停權')});
+  root.querySelectorAll('[data-unban]').forEach(b=>b.onclick=()=>act(async()=>{await F.deleteDoc(F.doc(db,'bans',b.dataset.unban))},'已解除停權'));
+  root.querySelectorAll('[data-rn]').forEach(b=>b.onclick=()=>{const x=USERS.find(y=>y.uid===b.dataset.rn);let nn=prompt('把「'+x.nick+'」改成什麼暱稱？（2～12 個字）',x.nick);if(nn==null)return;nn=nn.normalize('NFKC').trim();
+    if(nn.length<2||nn.length>12||/[<>@\/\s.]/.test(nn)){alert('暱稱要 2～12 個字，不能有空白和 < > @ / .');return}
+    act(async()=>{const nk=F.doc(db,'nicks',nn.toLowerCase()),ex=await F.getDoc(nk);if(ex.exists()&&ex.data().uid!==x.uid)throw new Error('這個暱稱已經有人用了');
+      await F.setDoc(nk,{uid:x.uid});await F.updateDoc(F.doc(db,'users',x.uid),{nick:nn});if(nn.toLowerCase()!==String(x.nick).toLowerCase())await F.deleteDoc(F.doc(db,'nicks',String(x.nick).toLowerCase()));
+      await Promise.all([1,2,3,4,5,6].map(async g=>{const r=F.doc(db,'lb_'+wk+'_'+g,x.uid);const s=await F.getDoc(r);if(s.exists())await F.updateDoc(r,{nick:nn})}))},'暱稱已改成「'+nn+'」')})}
+async function act(fn,ok){try{await fn();await load();$('msg').className='ok';$('msg').textContent='✅ '+ok}catch(e){alert('沒有成功：'+et(e))}}
+
+U.onAuthStateChanged(auth,async u=>{
+  if(!u){loginView();return}
+  root.textContent='確認權限中…';
+  if(await isAdmin())load().catch(e=>{root.innerHTML='<p class="err">讀取失敗：'+esc(et(e))+'</p>'});else notAdminView(u)});
+</script></body></html>

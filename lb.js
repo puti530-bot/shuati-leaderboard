@@ -92,6 +92,7 @@ function gate(mode, msg) {
 function ungate() { const g = $('gate'); if (g) g.remove() }
 
 /* ---------- cloud save ---------- */
+async function refreshNick() { const { F, db } = fb; const d = await F.getDoc(F.doc(db, 'users', me)); if (d.exists() && d.data().nick && d.data().nick !== myNick) { myNick = d.data().nick; L.state.g.nick = myNick; const b = $('acct-open'); if (b) b.textContent = '👤 ' + myNick } }
 async function loadCloud(user) {
   const { F, db } = fb; let snap;
   for (let i = 0; i < 3; i++) { snap = await F.getDoc(F.doc(db, 'users', user.uid)); if (snap.exists()) break; await new Promise(r => setTimeout(r, 800)) }
@@ -116,7 +117,8 @@ async function upload(force) {
   st.g.uid = me;
   const { F, db } = fb, code = await L.packState();
   if (code.length > 900000) return;
-  await F.setDoc(F.doc(db, 'users', me), { nick: myNick, save: code, saved: st.saved || 0, t: F.serverTimestamp() });
+  const put = () => F.setDoc(F.doc(db, 'users', me), { nick: myNick, save: code, saved: st.saved || 0, t: F.serverTimestamp() });
+  try { await put() } catch (e) { await refreshNick(); await put() }
   lastUp = st.saved || 0
 }
 async function pushLb() {

@@ -2,6 +2,14 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // 管理員（家長）：把管理頁顯示的「管理員代碼」放進下面的清單
+    function isAdmin() {
+      return request.auth != null && request.auth.uid in ['ADMIN_UID'];
+    }
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+
     // 暱稱登記：誰都能查有沒有被用走；只能替自己登記一次，不能改、不能刪
     match /nicks/{key} {
       allow read: if true;
@@ -32,6 +40,7 @@ service cloud.firestore {
       allow read: if col.matches('lb_[0-9]{8}_[1-6]');
       allow create, update: if col.matches('lb_[0-9]{8}_[1-6]')
         && request.auth != null && request.auth.uid == uid
+        && !exists(/databases/$(database)/documents/bans/$(uid))
         && request.resource.data.keys().hasOnly(['nick', 'grade', 'n', 't'])
         && request.resource.data.nick == get(/databases/$(database)/documents/users/$(uid)).data.nick
         && request.resource.data.grade is int
