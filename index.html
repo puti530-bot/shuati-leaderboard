@@ -246,7 +246,7 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
 <div id="svwarn" hidden></div><nav aria-label="頁面"><a href="#learn" data-v="learn">學習</a><a href="#quiz" data-v="quiz">測驗</a><a href="#pet" data-v="pet">寵物</a><a href="#boss" data-v="boss">闖關</a><a href="#record" data-v="record">成長</a></nav></header>
 
 <section id="v-learn">
-<div class="card partner" id="partner" style="margin-bottom:14px" hidden></div><div class="row" style="margin-bottom:14px;gap:8px"><button type="button" id="td-open">📋 今日任務</button><button type="button" id="ck-open">📅 每日簽到</button><button type="button" id="earn-open" onclick="showEarn()">💰 怎麼賺</button><button type="button" id="lb-open">🏆 排行榜</button><button type="button" id="mv-open">🚚 搬家</button></div><div class="card td3" id="td3" style="margin-bottom:14px"></div>
+<div class="card partner" id="partner" style="margin-bottom:14px" hidden></div><div class="row" style="margin-bottom:14px;gap:8px"><button type="button" id="td-open">📋 今日任務</button><button type="button" id="ck-open">📅 每日簽到</button><button type="button" id="earn-open" onclick="showEarn()">💰 怎麼賺</button><button type="button" id="lb-open">🏆 排行榜</button><button type="button" id="mv-open">🚚 搬家</button><button type="button" id="acct-open" hidden>👤 帳號</button></div><div class="card td3" id="td3" style="margin-bottom:14px"></div>
 <details class="hmore" id="home-more"><summary>🧹 家事・年級設定・學習方法・備份（點我打開）</summary><div class="card" id="chores" style="margin:10px 0 14px"></div><div class="row" style="margin-bottom:14px;gap:8px"><button type="button" id="bk-open">💾 備份／還原進度</button><button type="button" id="rb-open">🔄 重生（重新來過）</button></div>
 <div class="card row" style="margin-bottom:14px;align-items:center;justify-content:space-between"><span>目前年級：<b id="gr-now">小四</b>（題目只出這個年級）</span><button type="button" id="gr-change">更改年級</button></div>
 <div class="lead"><h3 id="h-lead">考上台大需要的基本能力，從現在開始練</h3>
@@ -10701,7 +10701,7 @@ function zyWatch(){const run=(ids,getQ)=>{const go=()=>{const q=getQ();if(!q||!z
   run(['bf-q','bf-form','bf-fb'],()=>bt&&bt.cur);
   run(['q-setup','q-done','q-go','q-quit'],()=>({q:'',opts:[]}))}
 function stOK(){try{const k='math4-t';localStorage.setItem(k,'1');const v=localStorage.getItem(k)==='1';localStorage.removeItem(k);return v}catch(e){return false}}
-function saveWarn(){const el=$('svwarn');if(!el)return;const g=state.g,own=curMode==='own';let h='',c='';
+function saveWarn(){const el=$('svwarn');if(!el)return;if(window.__lbCloud){el.hidden=true;return}const g=state.g,own=curMode==='own';let h='',c='';
   const has=state.attempts.length||(g.pets||[]).length;
   if(!own&&!stOK()){c='red';h='⚠️ 這台裝置的瀏覽器<b>不能自動存檔</b>（可能是無痕模式或隱私設定）。關掉網頁前，一定要先按「💾 備份」把備份碼存起來，不然進度會不見！'}
   else if(!own&&has){const d=Math.floor((Date.now()-(g.bkAt||g.bk0||Date.now()))/864e5);if(d>=7){c='yel';h='💾 '+(g.bkAt?'已經 '+d+' 天沒備份了':'你還沒備份過進度')+'。複製備份碼傳給家長保管，換手機也不怕進度不見。'}}
@@ -10733,6 +10733,6 @@ function resolveWho(w){setTimeout(saveWarn,50);if(who===w&&curMode===w&&resolveW
 if(window.claude&&window.claude.use){const tm=setTimeout(()=>{if(!resolveWho.done)resolveWho(who||'vis')},10000);
   window.claude.use('user').then(async u=>{let e=false;try{e=u?(await u.canEdit())===true:false}catch(x){}clearTimeout(tm);resolveWho(e?'own':'vis')}).catch(()=>{clearTimeout(tm);resolveWho('vis')})}
 else resolveWho('vis');
-window.__LB={get state(){return state},curGr,save,modal,esc,GRN,showBackup,el:$};
+window.__LB={get state(){return state},curGr,save,modal,esc,GRN,showBackup,el:$,packState,unpackState,setState:o=>{state=o;normState();try{localStorage.setItem(LKV,JSON.stringify(state))}catch(e){}$('modal').hidden=true;quiz=null;$('q-run').hidden=true;if($('q-setup'))$('q-setup').hidden=false;boot()}};
 }
 </script><script src="lb-config.js"></script><script type="module" src="lb.js"></script></body></html>

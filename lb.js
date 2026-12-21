@@ -1,8 +1,12 @@
-/* 排行榜：本週答對題數，依年級分開排。資料存在 Firebase（免費方案），只存暱稱、年級、題數。 */
+/* 帳號（暱稱＋密碼）、雲端存檔、排行榜。資料存在 Firebase 免費方案。
+   帳號：暱稱轉成一個假的 email（不收真的 email），密碼至少 6 碼。
+   雲端：users/{uid} = {nick, save: 壓縮後的進度, saved, t}
+   排行榜：lb_{週一日期}_{年級}/{uid} = {nick, grade, n, t}，n = 本週答對題數 */
+const L = window.__LB, $ = L.el, esc = L.esc, modal = L.modal, curGr = L.curGr, GRN = L.GRN, showBackup = L.showBackup;
 const V = '10.12.2', B = 'https://www.gstatic.com/firebasejs/' + V + '/';
-const L = window.__LB, $ = L.el, esc = L.esc, modal = L.modal, save = L.save, curGr = L.curGr, GRN = L.GRN, showBackup = L.showBackup;
-let fb = null, me = null, lastSent = null, sendT = null;
+let pendNick = '', fb = null, me = null, myNick = '', ready = false, lastLb = null, lastUp = 0, upT = null, lbT = null;
 
+/* ---------- helpers ---------- */
 function monday(d = new Date()) { const m = new Date(d); m.setHours(0, 0, 0, 0); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m }
 function wkKey() { const m = monday(); return m.getFullYear() + String(m.getMonth() + 1).padStart(2, '0') + String(m.getDate()).padStart(2, '0') }
 function colName(gr) { return 'lb_' + wkKey() + '_' + gr }
@@ -11,45 +15,111 @@ function weekN() {
   let n = 0; for (const a of L.state.attempts || []) { if (!a || !a.t) continue; if (new Date(a.t).getTime() < m) continue; if ((a.gr || gr) !== gr) continue; n += a.r || 0 }
   return Math.min(n, 3000)
 }
-const BAD = ['幹', '靠北', '白癡', '白痴', '智障', '去死', '操', '屎', '屁', '婊', '雞掰', '機掰', 'fuck', 'shit', 'bitch', 'sex', '性'];
-function nickOK(s) { s = (s || '').trim(); if (s.length < 1 || s.length > 12) return '暱稱要 1～12 個字'; const l = s.toLowerCase(); if (BAD.some(b => l.includes(b))) return '這個暱稱不太適合，換一個吧'; if (/[<>]/.test(s)) return '暱稱不能有 < >'; return '' }
+const BAD = ['幹', '靠北', '白癡', '白痴', '智障', '去死', '婊', '雞掰', '機掰', 'fuck', 'shit', 'bitch', 'sex'];
+function normNick(s) { return (s || '').normalize('NFKC').trim() }
+function nickOK(s) { if (s.length < 2 || s.length > 12) return '暱稱要 2～12 個字'; const l = s.toLowerCase(); if (BAD.some(b => l.includes(b))) return '這個暱稱不太適合，換一個吧'; if (/[<>@\s]/.test(s)) return '暱稱不能有空白、< > @'; return '' }
+async function nickEmail(nick) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(normNick(nick).toLowerCase()));
+  return 'u' + [...new Uint8Array(h)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('') + '@shuati.app'
+}
+const ERR = {
+  'auth/email-already-in-use': '這個暱稱已經有人用了，換一個吧',
+  'auth/invalid-credential': '暱稱或密碼不對', 'auth/wrong-password': '暱稱或密碼不對', 'auth/user-not-found': '找不到這個暱稱，要先註冊喔',
+  'auth/weak-password': '密碼至少要 6 個字', 'auth/too-many-requests': '試太多次了，休息幾分鐘再試',
+  'auth/network-request-failed': '連不上網路，檢查一下網路再試'
+};
+const errTxt = e => ERR[e && e.code] || ('發生問題：' + ((e && (e.code || e.message)) || e));
 
+/* ---------- firebase ---------- */
 async function init() {
   if (fb) return fb;
-  const cfg = window.LB_CFG; if (!cfg || !cfg.apiKey) throw new Error('nocfg');
   const [A, U, F] = await Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-auth.js'), import(B + 'firebase-firestore.js')]);
-  const app = A.initializeApp(cfg), auth = U.getAuth(app), db = F.getFirestore(app);
-  if (!auth.currentUser) await U.signInAnonymously(auth);
-  me = auth.currentUser.uid; fb = { F, db }; return fb
-}
-async function push(force) {
-  const g = L.state.g; if (!g.nick || !g.grade) return;
-  const n = weekN(), k = colName(g.grade) + '|' + g.nick + '|' + n;
-  if (!force && k === lastSent) return;
-  const { F, db } = await init();
-  await F.setDoc(F.doc(db, colName(g.grade), me), { nick: g.nick, grade: g.grade, n, t: F.serverTimestamp() });
-  lastSent = k
-}
-function later() { if (!L.state.g.nick || !window.LB_CFG) return; clearTimeout(sendT); sendT = setTimeout(() => push().catch(() => {}), 25000) }
-window.__lbSaved = later;
-
-async function askNick() {
-  const cur = L.state.g.nick || '';
-  modal('<h3>🏆 取一個排行榜暱稱</h3><p class="hint">排行榜上只會出現暱稱、年級和本週答對題數。<b>不要用真名</b>，例如「閃電小虎」「數學忍者」。</p><input id="lb-nick" maxlength="12" value="' + esc(cur) + '" style="width:100%;font-size:18px;padding:10px;border-radius:12px;border:1px solid var(--line)" placeholder="1～12 個字"><p id="lb-err" style="color:#c0392b;min-height:1.2em"></p><div class="row" style="justify-content:center"><button type="button" class="pri" id="lb-ok">確定</button></div>');
-  $('lb-ok').onclick = () => { const v = $('lb-nick').value.trim(), e = nickOK(v); if (e) { $('lb-err').textContent = e; return } L.state.g.nick = v; lastSent = null; save(); showRank() }
+  const app = A.initializeApp(window.LB_CFG), auth = U.getAuth(app), db = F.getFirestore(app);
+  fb = { U, F, auth, db }; return fb
 }
 
+/* ---------- login gate ---------- */
+const CSS = '#gate{position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#fff7e6,#e8f4ff);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}#gate .gbox{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:22px;max-width:380px;width:100%;text-align:center}#gate input{width:100%;box-sizing:border-box;font-size:18px;padding:11px;border-radius:12px;border:1px solid #ccc;margin:6px 0}#gate .gtab{display:flex;gap:6px;margin:12px 0}#gate .gtab button{flex:1;padding:10px;border-radius:999px;border:1px solid #ccc;background:#fff;font-size:16px}#gate .gtab button.on{background:#3a8dde;color:#fff;border-color:#3a8dde}#gate .go{width:100%;margin-top:8px;padding:12px;font-size:18px;border-radius:999px;border:0;background:#f39c12;color:#fff;font-weight:700}#gate .gerr{color:#c0392b;min-height:1.3em;margin:6px 0 0}#gate .ghint{color:#777;font-size:13px;line-height:1.5}';
+function gate(mode, msg) {
+  let g = $('gate');
+  if (!g) { const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); g = document.createElement('div'); g.id = 'gate'; document.body.appendChild(g) }
+  const reg = mode === 'reg';
+  g.innerHTML = '<div class="gbox"><div style="font-size:42px">📚</div><h2 style="margin:4px 0">刷題養成計畫</h2>' +
+    (mode === 'wait' ? '<p>' + (msg || '連線中…') + '</p></div>' :
+    '<div class="gtab"><button type="button" id="g-li" class="' + (reg ? '' : 'on') + '">登入</button><button type="button" id="g-rg" class="' + (reg ? 'on' : '') + '">第一次來？註冊</button></div>' +
+    '<input id="g-nick" maxlength="12" placeholder="暱稱（不要用真名）" autocomplete="username"><input id="g-pw" type="password" placeholder="密碼（至少 6 個字）" autocomplete="' + (reg ? 'new-password' : 'current-password') + '">' +
+    (reg ? '<input id="g-pw2" type="password" placeholder="再打一次密碼" autocomplete="new-password">' : '') +
+    '<p class="gerr" id="g-err">' + esc(msg || '') + '</p><button type="button" class="go" id="g-go">' + (reg ? '註冊並開始' : '登入') + '</button>' +
+    '<p class="ghint">' + (reg ? '暱稱會出現在排行榜上，取一個好記的，例如「閃電小虎」。<br>密碼請記下來或請爸媽幫你記。' : '換手機、換電腦，用同一組暱稱和密碼登入，進度都在。<br>忘記密碼請找爸媽幫忙。') + '</p></div>');
+  if (mode === 'wait') return;
+  $('g-li').onclick = () => gate('in'); $('g-rg').onclick = () => gate('reg');
+  const go = async () => {
+    const nick = normNick($('g-nick').value), pw = $('g-pw').value, er = $('g-err'), bt = $('g-go');
+    if (reg) { const e = nickOK(nick); if (e) { er.textContent = e; return } if (pw.length < 6) { er.textContent = '密碼至少要 6 個字'; return } if (pw !== $('g-pw2').value) { er.textContent = '兩次密碼不一樣'; return } }
+    else if (!nick || !pw) { er.textContent = '請輸入暱稱和密碼'; return }
+    bt.disabled = true; bt.textContent = '處理中…'; er.textContent = '';
+    try {
+      const { U, F, auth, db } = await init(), em = await nickEmail(nick); pendNick = nick;
+      if (reg) { const c = await U.createUserWithEmailAndPassword(auth, em, pw); await F.setDoc(F.doc(db, 'users', c.user.uid), { nick, save: '', saved: 0, t: F.serverTimestamp() }) }
+      else await U.signInWithEmailAndPassword(auth, em, pw)
+    } catch (e) { bt.disabled = false; bt.textContent = reg ? '註冊並開始' : '登入'; er.textContent = errTxt(e) }
+  };
+  $('g-go').onclick = go;
+  g.querySelectorAll('input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') go() });
+  $('g-nick').focus()
+}
+function ungate() { const g = $('gate'); if (g) g.remove() }
+
+/* ---------- cloud save ---------- */
+async function loadCloud(user) {
+  const { F, db } = fb; let snap;
+  for (let i = 0; i < 3; i++) { snap = await F.getDoc(F.doc(db, 'users', user.uid)); if (snap.exists()) break; await new Promise(r => setTimeout(r, 800)) }
+  const d = snap.exists() ? snap.data() : {};
+  myNick = d.nick || pendNick; me = user.uid;
+  const loc = L.state, locMine = loc.g && loc.g.uid === me, locFree = !(loc.g && loc.g.uid);
+  if (d.save) {
+    let cloud = null; try { cloud = await L.unpackState(d.save) } catch (e) { }
+    if (cloud && !(locMine && (loc.saved || 0) > (cloud.saved || 0))) { cloud.g = cloud.g || {}; cloud.g.uid = me; L.setState(cloud) }
+    else if (!locMine) { L.setState({ saved: 0, attempts: [], g: { uid: me } }) }
+  } else if (locFree) { loc.g.uid = me }          // 第一次登入：這台裝置原本的進度歸這個帳號
+  else if (!locMine) { L.setState({ saved: 0, attempts: [], g: { uid: me } }) }
+  L.state.g.nick = myNick;
+  window.__lbCloud = 1; ready = true;
+  const s = $('svwarn'); if (s) s.hidden = true;
+  await upload(true)
+}
+async function upload(force) {
+  if (!ready) return; const st = L.state;
+  if (!force && (st.saved || 0) <= lastUp) return;
+  st.g.uid = me;
+  const { F, db } = fb, code = await L.packState();
+  if (code.length > 900000) return;
+  await F.setDoc(F.doc(db, 'users', me), { nick: myNick, save: code, saved: st.saved || 0, t: F.serverTimestamp() });
+  lastUp = st.saved || 0
+}
+async function pushLb() {
+  if (!ready) return; const g = L.state.g; if (!g.grade) return;
+  const n = weekN(), k = colName(g.grade) + '|' + n; if (k === lastLb) return;
+  const { F, db } = fb;
+  await F.setDoc(F.doc(db, colName(g.grade), me), { nick: myNick, grade: g.grade, n, t: F.serverTimestamp() });
+  lastLb = k
+}
+window.__lbSaved = () => {
+  if (!ready) return;
+  clearTimeout(upT); upT = setTimeout(() => upload().catch(() => { }), 8000);
+  clearTimeout(lbT); lbT = setTimeout(() => pushLb().catch(() => { }), 20000)
+};
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && ready) { upload().catch(() => { }); pushLb().catch(() => { }) } });
+
+/* ---------- screens ---------- */
 async function showRank() {
   const g = L.state.g;
   if (!g.grade) { modal('<h3>🏆 排行榜</h3><p>先選好年級再來看排行榜喔！</p>'); return }
-  if (!window.LB_CFG || !window.LB_CFG.apiKey) { modal('<h3>🏆 排行榜</h3><p>排行榜還在準備中，過幾天再來看！</p>'); return }
-  if (!g.nick) { askNick(); return }
+  if (!ready) { modal('<h3>🏆 排行榜</h3><p>排行榜還在準備中，過幾天再來看！</p>'); return }
   const gn = GRN[g.grade] || ('小' + g.grade), n = weekN();
-  modal('<h3>🏆 ' + gn + '・本週答對題數</h3><p class="hint">每週一 0 點重新開始。你的暱稱：<b>' + esc(g.nick) + '</b>（<a href="#" id="lb-rn">改暱稱</a>）・你本週答對 <b>' + n + '</b> 題</p><div id="lb-list"><p>讀取中…</p></div><div class="row" style="justify-content:center;margin-top:8px;gap:8px"><button type="button" id="lb-mv">🚚 從舊網址搬進度</button></div>');
-  $('lb-rn').onclick = e => { e.preventDefault(); askNick() };
-  $('lb-mv').onclick = showMove;
+  modal('<h3>🏆 ' + gn + '・本週答對題數</h3><p class="hint">每週一 0 點重新開始。你是 <b>' + esc(myNick) + '</b>，本週答對 <b>' + n + '</b> 題</p><div id="lb-list"><p>讀取中…</p></div>');
   try {
-    await push(true);
+    lastLb = null; try { await pushLb() } catch (e) { }
     const { F, db } = fb;
     const qs = await F.getDocs(F.query(F.collection(db, colName(g.grade)), F.orderBy('n', 'desc'), F.limit(50)));
     const rows = []; qs.forEach(d => rows.push({ id: d.id, ...d.data() }));
@@ -62,10 +132,30 @@ async function showRank() {
   }
 }
 function showMove() {
-  modal('<h3>🚚 從舊網址搬進度</h3><ol style="text-align:left;line-height:1.7"><li>打開<b>舊的網址</b>（claude.ai 那個），在首頁打開「🧹 家事・年級設定…」，按「💾 備份／還原進度」，再按「複製」。</li><li>回到<b>這個新網址</b>，按下面的按鈕，把備份碼整段貼到「還原」的框框，按還原。</li><li>完成！寵物、金幣、測驗紀錄都會搬過來。</li></ol><div class="row" style="justify-content:center"><button type="button" class="pri" id="mv-go">💾 打開還原</button></div>');
+  modal('<h3>🚚 從舊網址搬進度</h3><ol style="text-align:left;line-height:1.7"><li>打開<b>舊的網址</b>（claude.ai 那個），在首頁打開「🧹 家事・年級設定…」，按「💾 備份／還原進度」，再按「複製」。</li><li>回到<b>這個新網址</b>，按下面的按鈕，把備份碼整段貼到「還原」的框框，按還原。</li><li>完成！寵物、金幣、測驗紀錄都會搬過來，也會自動存到你的帳號。</li></ol><div class="row" style="justify-content:center"><button type="button" class="pri" id="mv-go">💾 打開還原</button></div>');
   $('mv-go').onclick = showBackup
 }
+function showAcct() {
+  modal('<h3>👤 我的帳號</h3><p>暱稱：<b>' + esc(myNick) + '</b></p><p class="hint">進度會自動存到雲端。換手機、換電腦，用同一組暱稱和密碼登入就能接著玩。</p><div class="row" style="justify-content:center"><button type="button" id="ac-out">登出</button></div>');
+  $('ac-out').onclick = async () => {
+    try { await upload(true) } catch (e) { }
+    ready = false; window.__lbCloud = 0;
+    L.setState({ saved: 0, attempts: [] });
+    await fb.U.signOut(fb.auth)
+  }
+}
 window.showRank = showRank; window.showMove = showMove;
-const b = document.getElementById('lb-open'); if (b) b.onclick = showRank;
-const m = document.getElementById('mv-open'); if (m) m.onclick = showMove;
-if (window.LB_CFG && window.LB_CFG.apiKey && L.state.g.nick) setTimeout(() => push().catch(() => {}), 3000);
+$('lb-open').onclick = showRank; $('mv-open').onclick = showMove; $('acct-open').onclick = showAcct;
+
+/* ---------- start ---------- */
+if (window.LB_CFG && window.LB_CFG.apiKey) {
+  gate('wait');
+  init().then(({ U, auth }) => {
+    U.onAuthStateChanged(auth, async user => {
+      if (!user) { ready = false; $('acct-open').hidden = true; gate('in'); return }
+      gate('wait', '讀取你的進度…');
+      try { await loadCloud(user); $('acct-open').hidden = false; $('acct-open').textContent = '👤 ' + myNick; ungate(); setTimeout(() => pushLb().catch(() => { }), 3000) }
+      catch (e) { console.warn('LBERR', e && e.stack || e); gate('in', '讀取進度失敗：' + errTxt(e) + '，請重新登入') ; U.signOut(auth).catch(() => { }) }
+    })
+  }).catch(e => gate('wait', '連不上伺服器，請檢查網路後重新整理。'))
+}
