@@ -10134,9 +10134,9 @@ function eqName(e){return EQK[e.k][0]+' '+EQR[e.t]+' '+EQK[e.k][1]+(e.pl?' +'+e.
 function eqDesc(e){return EQK[e.k][2](eqVal(e))}
 function rawStage(p){return thr(p).filter(v=>p.gp>=v).length}
 function buy(k,n){const g=state.g,I=inv();n=n||1;let cost,ok;
-  if(k==='tk'){if(g.tkd===ymd(new Date())){modal('<h3>今天買過了</h3><p>抽獎券每天只能買 1 張，明天再來！想要更多就挑戰「競賽」吧。</p>');return}cost=tkPrice()}else if(k==='food'){cost=FOODP*n}else if(STONE[k]){cost=STONE[k].p}else if(k==='up'){cost=UPP}else if(k.startsWith('c-')){cost=SKC[k.slice(2)].p}else{const [kk,t]=k.split('-');cost=EQP[+t]}
+  if(k==='tk'){if(tkBought()>=TKMAX){modal('<h3>今天買滿了</h3><p>抽獎券每天最多買 '+TKMAX+' 張，明天再來！想要更多就挑戰「競賽」吧。</p>');return}cost=tkPrice()}else if(k==='food'){cost=FOODP*n}else if(STONE[k]){cost=STONE[k].p}else if(k==='up'){cost=UPP}else if(k.startsWith('c-')){cost=SKC[k.slice(2)].p}else{const [kk,t]=k.split('-');cost=EQP[+t]}
   if(g.coin<cost){modal('<h3>金幣不夠</h3><p>需要 '+cost+' 金幣，你有 '+g.coin+' 金幣。</p><p class="hint">「基礎」「進階」「混合」測驗考 90 分以上就有金幣（100 分全額）。</p>');return}
-  g.coin-=cost;if(k==='tk'){g.tk=Math.round(((+g.tk||0)+1)*100)/100;g.tkd=ymd(new Date())}else if(k==='food')g.food+=n;else if(STONE[k])I[k]++;else if(k==='up')I.up++;else if(k.startsWith('c-')){const C=cardsOf(),ck=k.slice(2);C[ck]=(C[ck]||0)+1}else{const [kk,t]=k.split('-');I.eq=I.eq.concat(newEq(kk,t))}
+  g.coin-=cost;if(k==='tk'){g.tk=Math.round(((+g.tk||0)+1)*100)/100;g.tkn=tkBought()+1;g.tkd=ymd(new Date())}else if(k==='food')g.food+=n;else if(STONE[k])I[k]++;else if(k==='up')I.up++;else if(k.startsWith('c-')){const C=cardsOf(),ck=k.slice(2);C[ck]=(C[ck]||0)+1}else{const [kk,t]=k.split('-');I.eq=I.eq.concat(newEq(kk,t))}
   save();renderPets();setStatus('買好了！剩下 '+g.coin+' 金幣');
 }
 function evoNeed(p){return STN[SPM[p.sp].r]*(stageOf(p)===1?1:2)}
@@ -10144,12 +10144,13 @@ function evolve(uid){const g=state.g,I=inv(),p=g.pets.find(x=>x.uid===uid);if(!p
   const k='s2',need=evoNeed(p);if(I[k]<need){modal('<h3>'+STONE[k].n+'不夠</h3><p>需要 '+need+' 個，你有 '+I[k]+' 個。去商店用金幣買吧！</p>');return}
   I[k]-=need;p.ev=st+1;const nb=checkBadges();save();renderPets();const sp=SPM[p.sp];
   modal('<h3>✨ 進化了！</h3><div class="pop">'+petSVG(sp,p.ev,0)+'</div><p><b>'+sp.n[p.ev-1]+'</b>（'+STG[p.ev]+'），戰鬥力 <b>'+petPower(p)+'</b></p>'+(nb.length?'<p>'+nb.map(b=>b.i+' 新徽章：'+b.n).join('<br>')+'</p>':''))}
+const TKMAX=3;function tkBought(){const g=state.g;return g.tkd===ymd(new Date())?(g.tkn||1):0}
 function tkPrice(){return 10*RB['1']}
 function itImg(k,em,cls){return '<img class="'+(cls||'iti')+'" src="img/icon/it_'+k+'.webp" alt="" onerror="this.outerHTML=\''+em+'\'">'}
 function renderShop(){const g=state.g,I=inv();
-  const item=(k,ic,nm,pr,ds,n)=>'<div class="shi"><div style="font-size:28px">'+ic+'</div><b>'+nm+'</b><div class="hint" style="margin:0">'+ds+'</div><button type="button" data-buy="'+k+'"'+(n?' data-n="'+n+'"':'')+(g.coin<pr||(k==='tk'&&g.tkd===ymd(new Date()))?' disabled':'')+'>🪙 '+pr+'</button></div>';
+  const item=(k,ic,nm,pr,ds,n)=>'<div class="shi"><div style="font-size:28px">'+ic+'</div><b>'+nm+'</b><div class="hint" style="margin:0">'+ds+'</div><button type="button" data-buy="'+k+'"'+(n?' data-n="'+n+'"':'')+(g.coin<pr||(k==='tk'&&tkBought()>=TKMAX)?' disabled':'')+'>🪙 '+pr+'</button></div>';
   let h='<div class="chips"><span class="chip">'+itImg('coin','🪙','itc')+' 金幣 <b>'+g.coin+'</b></span><span class="chip">'+itImg('food','🍎','itc')+' 飼料 <b>'+g.food+'</b></span><span class="chip">'+itImg('s2','💎','itc')+' 進化石 <b>'+I.s2+'</b></span><span class="chip">🧿 保護符 <b>'+(I.ch||0)+'</b></span><span class="chip">🎒 裝備 <b>'+I.eq.length+'</b> 件</span></div><div class="shop">'+
-   item('tk',itImg('ticket','🎟️'),'抽獎券 ×1',tkPrice(),g.tkd===ymd(new Date())?'今天已經買過（每天限 1 張）':'等於 10 回基礎考 100 分，每天限買 1 張')+item('food',itImg('food','🍎'),'飼料 ×1',FOODP,'餵寵物升級')+item('food',itImg('food','🍎'),'飼料 ×10',FOODP*10,'餵寵物升級',10)+
+   item('tk',itImg('ticket','🎟️'),'抽獎券 ×1',tkPrice(),tkBought()>=TKMAX?'今天買滿 '+TKMAX+' 張了':'等於 10 回基礎考 100 分，每天限買 '+TKMAX+' 張（今天已買 '+tkBought()+' 張）')+item('food',itImg('food','🍎'),'飼料 ×1',FOODP,'餵寵物升級')+item('food',itImg('food','🍎'),'飼料 ×10',FOODP*10,'餵寵物升級',10)+
    item('s2',itImg('s2','💎'),'進化石',STONE.s2.p,'寵物進化用：第一→第二型態 1 份、第二→最終型態 2 份（稀有度越高份數越多）')+item('ch','<span style="font-size:34px">🧿</span>','保護符',STONE.ch.p,'強化 +7 以上失敗時自動使用：裝備不碎，只掉 1 級｜有 '+(I.ch||0)+' 張');
   for(const k of Object.keys(EQK))for(let t=0;t<2;t++)h+=item(k+'-'+t,eqImg(k,t),EQR[t]+' '+EQK[k][1],EQP[t],EQK[k][2](EQV[k][t])+'（稀有以上要到鐵匠鋪打造）');h+=item('up',itImg('up','🔨'),'強化石',UPP,'裝備強化 +1（最高 +'+UPMAX+'，+7 起可能碎裝）｜有 '+I.up+' 顆');
   h+='</div><h3 style="margin:16px 0 4px">⚒️ 鐵匠鋪</h3><div class="chips">'+Object.keys(MAT).map(k=>'<span class="chip">'+matImg(k)+' '+MAT[k][1]+' <b>'+(I[k]||0)+'</b></span>').join('')+'<span class="chip">'+itImg('up','🔨','itc')+' 強化石 <b>'+I.up+'</b></span></div><p class="hint" style="margin:4px 0">材料是打贏 BOSS 掉的（關卡越高掉越多；🌟 星核第 6 關起才有）。過關的 BOSS 每天可以重打 '+RPMAX+' 次刷材料。</p><div class="shop">';
