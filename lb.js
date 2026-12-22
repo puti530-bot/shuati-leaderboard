@@ -193,9 +193,9 @@ async function showRank() {
   modal('<h3>🏆 全年級・本週答對題數</h3><p class="hint">不分年級一起排，每週一 0 點重新開始。你是 <b>' + esc(myNick) + '</b>，本週答對 <b>' + n + '</b> 題。<br>🎁 <b>前 10 名</b>闖關掉落材料加成：第 1 名 +30%，每低一名少 3%，第 10 名 +3%。<b>用昨天結束時的名次決定今天的加成</b>。</p><div id="lb-list"><p>讀取中…</p></div>');
   try {
     lastLb = null; try { await pushLb() } catch (e) { }
-    const all = await fetchAll(30); rkT = Date.now();
+    const [all, lk] = await Promise.all([fetchAll(30), dailyBonus().catch(() => ({ b: 0, rk: 0 }))]); rkT = Date.now();
     const rows = all.slice(0, 50), mine = all.find(x => x.id === me);
-    const lk = await dailyBonus().catch(() => ({ b: 0, rk: 0 }));
+    
     if (!$('lb-list')) return;
     if (!rows.length) { $('lb-list').innerHTML = '<p>這週還沒有人上榜，快去做測驗搶第一！</p>'; return }
     const tip = (lk.b ? '<p style="margin:0 0 4px;font-weight:700;color:#b25a00">🎁 今天闖關掉落材料 +' + lk.b + '%</p>' : '<p class="hint" style="margin:0 0 4px">今天沒有闖關加成。</p>') + '<p class="hint" style="margin:0 0 8px">' + (mine ? '你現在第 ' + mine.rk + ' 名。' : '本週還沒上榜，做測驗就會出現。') + '今天的加成是看「昨天結束時」的名次決定的，每天更新一次。</p>';
