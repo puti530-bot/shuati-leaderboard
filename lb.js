@@ -10,6 +10,12 @@ let authKnown = false, pendNick = '', fb = null, me = null, myNick = '', ready =
 function monday(d = new Date()) { const m = new Date(d); m.setHours(0, 0, 0, 0); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m }
 function wkKey() { const m = monday(); return m.getFullYear() + String(m.getMonth() + 1).padStart(2, '0') + String(m.getDate()).padStart(2, '0') }
 function colName(gr) { return 'lb_' + wkKey() + '_' + gr }
+function prevColName(gr) { const m = monday(); m.setDate(m.getDate() - 7); return 'lb_' + m.getFullYear() + String(m.getMonth() + 1).padStart(2, '0') + String(m.getDate()).padStart(2, '0') + '_' + gr }
+function weekNToday0() {   // 本週到「昨天結束」為止的答對題數（今天之前）
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0); const m = monday().getTime(), e = t0.getTime(), gr = curGr();
+  let n = 0; for (const a of L.state.attempts || []) { if (!a || !a.t) continue; const t = new Date(a.t).getTime(); if (t < m || t >= e) continue; if ((a.gr || gr) !== gr) continue; n += a.r || 0 }
+  return Math.min(n, 3000)
+}
 function weekN() {
   const m = monday().getTime(), gr = curGr();
   let n = 0; for (const a of L.state.attempts || []) { if (!a || !a.t) continue; if (new Date(a.t).getTime() < m) continue; if ((a.gr || gr) !== gr) continue; n += a.r || 0 }
@@ -132,11 +138,13 @@ async function upload(force) {
   try { await put() } catch (e) { await refreshNick(); await put() }
   lastUp = st.saved || 0
 }
+let noP = false;
 async function pushLb() {
   if (!ready) return; const g = L.state.g; if (!g.grade) return;
-  const n = weekN(), k = colName(g.grade) + '|' + n; if (k === lastLb) return;
-  const { F, db } = fb;
-  await F.setDoc(F.doc(db, colName(g.grade), me), { nick: myNick, grade: g.grade, n, t: F.serverTimestamp() });
+  const n = weekN(), p = weekNToday0(), k = colName(g.grade) + '|' + n + '|' + p; if (k === lastLb) return;
+  const { F, db } = fb, ref = F.doc(db, colName(g.grade), me), base = { nick: myNick, grade: g.grade, n, t: F.serverTimestamp() };
+  if (noP) await F.setDoc(ref, base);
+  else { try { await F.setDoc(ref, { ...base, p }) } catch (e) { if (e && e.code === 'permission-denied') { noP = true; await F.setDoc(ref, base) } else throw e } }
   lastLb = k
 }
 window.__lbSaved = () => {
@@ -156,34 +164,42 @@ async function fetchAll(lim) {
   let rk = 0, prev = null; rows.forEach((r, i) => { if (r.n !== prev) { rk = i + 1; prev = r.n } r.rk = rk });
   return rows
 }
-const bonusOf = rk => (rk >= 1 && rk <= 10) ? 30 - (rk - 1) * 3 : 0;
-let rkT = 0;
-/* 加成每天結算一次：每天第一次查到的名次決定當天的加成，當天不再變動 */
-function lockBonus(mine) {
-  const d = new Date(), key = 'lbbonus_' + me + '_' + d.getFullYear() + (d.getMonth() + 1) + d.getDate();
+/* 加成用「昨天結束時」的名次：星期一用上週最終名次，其他天用 p（今天之前的累計）；規則還沒更新時改用目前名次 */
+async function bonusRows() {
+  const { F, db } = fb, mon = new Date().getDay() === 1;
+  const get = async (colFn, f) => { const res = await Promise.all([1, 2, 3, 4, 5, 6].map(gr => F.getDocs(F.query(F.collection(db, colFn(gr)), F.orderBy(f, 'desc'), F.limit(12))))); const m = new Map(); res.forEach(qs => qs.forEach(d => { const v = d.data()[f] | 0; m.set(d.id, (m.get(d.id) || 0) + v) })); return [...m].map(([id, n]) => ({ id, n })).filter(x => x.n > 0).sort((a, b) => b.n - a.n) };
+  let rows = mon ? await get(prevColName, 'n') : await get(colName, 'p');
+  if (!rows.length && !mon) rows = await get(colName, 'n');
+  let rk = 0, prev = null; rows.forEach((r, i) => { if (r.n !== prev) { rk = i + 1; prev = r.n } r.rk = rk });
+  return rows
+}
+async function dailyBonus() {
+  const d = new Date(), key = 'lbbonus2_' + me + '_' + d.getFullYear() + (d.getMonth() + 1) + d.getDate();
   let v = null; try { v = JSON.parse(localStorage.getItem(key)) } catch (e) { }
-  if (!v) { v = { b: (mine && mine.n > 0) ? bonusOf(mine.rk) : 0, rk: mine ? mine.rk : 0 }; try { localStorage.setItem(key, JSON.stringify(v)) } catch (e) { } }
+  if (!v) { lastLb = null; try { await pushLb() } catch (e) { } const rows = await bonusRows(), mine = rows.find(x => x.id === me); v = { b: mine ? bonusOf(mine.rk) : 0, rk: mine ? mine.rk : 0 }; try { localStorage.setItem(key, JSON.stringify(v)) } catch (e) { } }
   window.__rankBonus = v.b; window.__rankNo = v.rk; return v
 }
+const bonusOf = rk => (rk >= 1 && rk <= 10) ? 30 - (rk - 1) * 3 : 0;
+let rkT = 0;
 async function refreshBonus(force) {
   if (!ready) return; if (!force && Date.now() - rkT < 240000) return; rkT = Date.now();
-  try { lastLb = null; await pushLb(); const rows = await fetchAll(12); const r = rows.find(x => x.id === me); lockBonus(r) } catch (e) { }
+  try { await dailyBonus() } catch (e) { }
 }
 window.__lbRefresh = () => refreshBonus(false);
 setInterval(() => { if (document.visibilityState === 'visible') refreshBonus(false) }, 300000);
 async function showRank() {
   if (!ready) { if (window.LB_CFG && window.LB_CFG.apiKey) { gate('in', '要先登入或註冊才能看排行榜喔'); return } modal('<h3>🏆 排行榜</h3><p>排行榜還在準備中，過幾天再來看！</p>'); return }
   const n = weekN();
-  modal('<h3>🏆 全年級・本週答對題數</h3><p class="hint">不分年級一起排，每週一 0 點重新開始。你是 <b>' + esc(myNick) + '</b>，本週答對 <b>' + n + '</b> 題。<br>🎁 <b>前 10 名</b>闖關掉落材料加成：第 1 名 +30%，每低一名少 3%，第 10 名 +3%。<b>每天結算一次</b>。</p><div id="lb-list"><p>讀取中…</p></div>');
+  modal('<h3>🏆 全年級・本週答對題數</h3><p class="hint">不分年級一起排，每週一 0 點重新開始。你是 <b>' + esc(myNick) + '</b>，本週答對 <b>' + n + '</b> 題。<br>🎁 <b>前 10 名</b>闖關掉落材料加成：第 1 名 +30%，每低一名少 3%，第 10 名 +3%。<b>用昨天結束時的名次決定今天的加成</b>。</p><div id="lb-list"><p>讀取中…</p></div>');
   try {
     lastLb = null; try { await pushLb() } catch (e) { }
     const all = await fetchAll(30); rkT = Date.now();
     const rows = all.slice(0, 50), mine = all.find(x => x.id === me);
-    const lk = lockBonus(mine);
+    const lk = await dailyBonus().catch(() => ({ b: 0, rk: 0 }));
     if (!$('lb-list')) return;
     if (!rows.length) { $('lb-list').innerHTML = '<p>這週還沒有人上榜，快去做測驗搶第一！</p>'; return }
-    const tip = (lk.b ? '<p style="margin:0 0 4px;font-weight:700;color:#b25a00">🎁 今天闖關掉落材料 +' + lk.b + '%</p>' : '<p class="hint" style="margin:0 0 4px">今天沒有闖關加成。</p>') + '<p class="hint" style="margin:0 0 8px">' + (mine ? '你現在第 ' + mine.rk + ' 名。' : '本週還沒上榜，做測驗就會出現。') + '加成每天結算一次，今天的名次明天才會換成新的加成。</p>';
-    $('lb-list').innerHTML = tip + '<ol style="list-style:none;padding:0;margin:0;text-align:left">' + rows.map(r => { const rk = r.rk, md = rk === 1 ? '🥇' : rk === 2 ? '🥈' : rk === 3 ? '🥉' : rk + '.', b = bonusOf(rk), me_ = r.id === me; return '<li style="display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;margin:3px 0;' + (me_ ? 'background:#fff4c2;font-weight:700' : 'background:rgba(0,0,0,.03)') + '"><span style="width:2.2em;text-align:center">' + md + '</span><span style="flex:1">' + esc(r.nick) + (me_ ? '（你）' : '') + ' <small style="opacity:.6;font-weight:400">' + esc(GRN[r.grade] || '') + '</small></span>' + (b ? '<small style="color:#b25a00">🎁+' + b + '%</small>' : '') + '<b>' + r.n + ' 題</b></li>' }).join('') + '</ol>'
+    const tip = (lk.b ? '<p style="margin:0 0 4px;font-weight:700;color:#b25a00">🎁 今天闖關掉落材料 +' + lk.b + '%</p>' : '<p class="hint" style="margin:0 0 4px">今天沒有闖關加成。</p>') + '<p class="hint" style="margin:0 0 8px">' + (mine ? '你現在第 ' + mine.rk + ' 名。' : '本週還沒上榜，做測驗就會出現。') + '今天的加成是看「昨天結束時」的名次決定的，每天更新一次。</p>';
+    $('lb-list').innerHTML = tip + '<ol style="list-style:none;padding:0;margin:0;text-align:left">' + rows.map(r => { const rk = r.rk, md = rk === 1 ? '🥇' : rk === 2 ? '🥈' : rk === 3 ? '🥉' : rk + '.', b = bonusOf(rk), me_ = r.id === me; return '<li style="display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;margin:3px 0;' + (me_ ? 'background:#fff4c2;font-weight:700' : 'background:rgba(0,0,0,.03)') + '"><span style="width:2.2em;text-align:center">' + md + '</span><span style="flex:1">' + esc(r.nick) + (me_ ? '（你）' : '') + ' <small style="opacity:.6;font-weight:400">' + esc(GRN[r.grade] || '') + '</small></span>' + '<b>' + r.n + ' 題</b></li>' }).join('') + '</ol>'
   } catch (e) {
     if ($('lb-list')) $('lb-list').innerHTML = '<p>連不上排行榜（' + esc(e.code || e.message || e) + '），等一下再試試。</p>'
   }

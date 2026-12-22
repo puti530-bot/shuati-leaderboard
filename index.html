@@ -242,7 +242,7 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
  body.printing .keysheet{break-before:page;page-break-before:always}
  body.printing .sheet{width:auto;min-height:0;margin:0;box-shadow:none;padding:0;zoom:var(--pz,1)!important}
 }
-</style><link rel="stylesheet" href="ui.css?v=1797908684"></head><body><template id="tpl">
+</style><link rel="stylesheet" href="ui.css?v=1797908743"></head><body><template id="tpl">
 <div class="wrap">
 <header><h1 id="h-title">刷題冒險島<small>每天刷題，把每一科、每個單元學懂、做對、會思考。</small></h1>
 <div id="svwarn" hidden></div><nav aria-label="頁面"><a href="#learn" data-v="learn"><span class="ni">🏠</span>學習</a><a href="#quiz" data-v="quiz"><span class="ni">✏️</span>測驗</a><a href="#pet" data-v="pet"><span class="ni">🐣</span>寵物</a><a href="#boss" data-v="boss"><span class="ni">⚔️</span>闖關</a><a href="javascript:void(0)" id="nav-rank" role="button"><span class="ni">🏆</span>排行榜</a><a href="#record" data-v="record"><span class="ni">📈</span>成長</a></nav></header>
@@ -10658,7 +10658,10 @@ function endBattle(){
   const day=ymd(new Date());if(!g.days.includes(day))g.days=g.days.concat(day).slice(-400);
   state.seen=state.seen.concat(bt.asked.map(q=>q.k)).slice(-5000);
   let html;
-  if(win){const I=inv(),dr=bossDrop(L),rbp=Math.max(0,Math.min(30,+window.__rankBonus||0));if(rbp)Object.keys(dr).forEach(k=>{if(dr[k]>0){const x=dr[k]*(1+rbp/100);dr[k]=Math.floor(x)+(Math.random()<x-Math.floor(x)?1:0)}});Object.keys(dr).forEach(k=>I[k]=(I[k]||0)+dr[k]);const dh='<p>⛏️ 掉落材料：<b>'+dropTxt(dr)+'</b>'+(rbp?' <span class="tag">🏆 排行榜加成 +'+rbp+'%</span>':'')+'（到寵物頁的鐵匠鋪打造、強化裝備）</p>';
+  if(win){const I=inv(),dr=bossDrop(L),rbp=Math.max(0,Math.min(30,+window.__rankBonus||0));if(rbp)Object.keys(dr).forEach(k=>{if(dr[k]>0){const x=dr[k]*(1+rbp/100);dr[k]=Math.floor(x)+(Math.random()<x-Math.floor(x)?1:0)}});Object.keys(dr).forEach(k=>I[k]=(I[k]||0)+dr[k]);
+    let bc=0,bcCap=false;if(bt.rep){if(g.bcd!==day){g.bcd=day;g.bcn=0}if((g.bcn||0)<3){g.bcn=(g.bcn||0)+1;bc=40+10*L}else bcCap=true}else bc=200+50*L;
+    if(bc&&rbp)bc=Math.round(bc*(1+rbp/100));if(bc)g.coin=(g.coin||0)+bc;
+    const dh='<p>⛏️ 掉落材料：<b>'+dropTxt(dr)+'</b>'+(rbp?' <span class="tag">🏆 排行榜加成 +'+rbp+'%</span>':'')+'（到寵物頁的鐵匠鋪打造、強化裝備）</p>'+(bc?'<p>🪙 打贏獎勵：<b>+'+bc+' 金幣</b>'+(bt.rep?'（重打每天前 3 場有金幣，今天第 '+g.bcn+' 場）':'（第一次打贏這一關）')+'</p>':bcCap?'<p class="hint">🪙 今天重打的金幣已拿滿 3 場，明天再來。材料還是照掉。</p>':'');
     if(bt.rep){let ch='';if(false){const ks=Object.keys(SKC),w=ks.map(k=>1/SKC[k].p),tw=w.reduce((a,b)=>a+b,0);let r=Math.random()*tw,ck=ks[0];for(let i=0;i<ks.length;i++){if(r<w[i]){ck=ks[i];break}r-=w[i]}const C=cardsOf();C[ck]=(C[ck]||0)+1;ch='<p>🃏 還掉了一張技能卡：<b>'+SKC[ck].ic+' '+SKC[ck].n+'</b>！</p>'}
       html='<h3>🎉 重打第 '+L+' 關成功！</h3><div class="pop" style="font-size:56px">⛏️</div>'+dh+ch+'<div class="rw"><span>⭐ 經驗 +'+gx+'</span></div>'}
     else{const amt=CASH_STEP*L;g.vouchers=(g.vouchers||[]).concat({id:Date.now().toString(36),lv:L,amt,d:day,paid:false});g.boss=L+1;
@@ -10763,4 +10766,4 @@ if(window.claude&&window.claude.use){const tm=setTimeout(()=>{if(!resolveWho.don
 else resolveWho('vis');
 window.__LB={get state(){return state},curGr,save,modal,esc,GRN,showBackup,parentOK,el:$,packState,unpackState,setState:o=>{state=o;normState();try{localStorage.setItem(LKV,JSON.stringify(state))}catch(e){}$('modal').hidden=true;quiz=null;$('q-run').hidden=true;if($('q-setup'))$('q-setup').hidden=false;boot()}};
 }
-</script><script src="lb-config.js?v=1797908684"></script><script type="module" src="lb.js?v=1797908684"></script></body></html>
+</script><script src="lb-config.js?v=1797908743"></script><script type="module" src="lb.js?v=1797908743"></script></body></html>

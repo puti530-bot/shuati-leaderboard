@@ -41,7 +41,8 @@ service cloud.firestore {
       allow create, update: if col.matches('lb_[0-9]{8}_[1-6]')
         && request.auth != null && request.auth.uid == uid
         && !exists(/databases/$(database)/documents/bans/$(uid))
-        && request.resource.data.keys().hasOnly(['nick', 'grade', 'n', 't'])
+        && request.resource.data.keys().hasOnly(['nick', 'grade', 'n', 'p', 't'])
+        && (!('p' in request.resource.data) || (request.resource.data.p is int && request.resource.data.p >= 0 && request.resource.data.p <= 3000))
         && request.resource.data.nick == get(/databases/$(database)/documents/users/$(uid)).data.nick
         && request.resource.data.grade is int
         && col.matches('lb_[0-9]{8}_' + string(request.resource.data.grade))
