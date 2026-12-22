@@ -110,7 +110,7 @@ td.n{font-family:"Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
 .pc .nm{font-size:14px;font-weight:700;line-height:1.3}
 .pc .st{font-size:12px;color:var(--mute)}
 .rar{display:inline-block;font:700 11px/1 "Space Grotesk",sans-serif;padding:3px 7px;border-radius:6px;color:#fff;letter-spacing:.04em}
-.rN{background:#8a94a6}.rR{background:#2f7de1}.rSR{background:#8a3ffc}.rSSR{background:linear-gradient(90deg,#f59e0b,#ef4444)}
+.rN{background:#8a94a6}.rG{background:#2ea66b}.rUR{background:linear-gradient(90deg,#ec4899,#8b5cf6,#f59e0b)}.rR{background:#2f7de1}.rSR{background:#8a3ffc}.rSSR{background:linear-gradient(90deg,#f59e0b,#ef4444)}
 .tm-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}#b-head .pdet>div:first-child svg{max-width:130px}#b-head .pdet{align-items:center}.tm-s{position:relative;border:2px solid var(--sky);border-radius:16px;background:var(--skybg);padding:30px 6px 6px;text-align:center;min-height:150px}.tm-s svg{width:100%;max-width:90px;height:auto;display:block;margin:0 auto}.tm-s.empty{border:2px dashed #c9bfae;background:#fffdf8;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px}.tm-s .no{position:absolute;left:6px;top:4px;font-weight:700;color:var(--sky)}.tm-s .x{position:absolute;right:4px;top:4px;padding:2px 8px;font-size:12px;min-height:0}.tm-s .nm{font-weight:700;font-size:14px}.tm-s .st{font-size:12px;color:var(--mute)}.tm-vs{height:14px;border-radius:8px;background:#f3d6d3;overflow:hidden;margin:4px 0}.tm-vs i{display:block;height:100%;background:linear-gradient(90deg,#7cc4ef,#2b7fae)}.pc .badge-in{display:inline-block;background:var(--sky);color:#fff;border-radius:8px;padding:0 6px;font-size:12px}.pc.lock{cursor:default;opacity:.55}
 .pdet{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:20px;align-items:center}
 .pdet svg{width:100%;height:auto}
@@ -247,7 +247,7 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
  body.printing .keysheet{break-before:page;page-break-before:always}
  body.printing .sheet{width:auto;min-height:0;margin:0;box-shadow:none;padding:0;zoom:var(--pz,1)!important}
 }
-</style><link rel="stylesheet" href="ui.css?v=1797935696"></head><body><template id="tpl">
+</style><link rel="stylesheet" href="ui.css?v=1797935930"></head><body><template id="tpl">
 <div class="wrap">
 <header><h1 id="h-title">刷題冒險島<small>每天刷題，把每一科、每個單元學懂、做對、會思考。</small></h1>
 <div id="svwarn" hidden></div><nav aria-label="頁面"><a href="#learn" data-v="learn"><span class="ni">🏠</span>學習</a><a href="#quiz" data-v="quiz"><span class="ni">✏️</span>測驗</a><a href="#pet" data-v="pet"><span class="ni">🐣</span>寵物</a><a href="#boss" data-v="boss"><span class="ni">⚔️</span>闖關</a><a href="javascript:void(0)" id="nav-rank" role="button"><span class="ni">🏆</span>排行榜</a><a href="#record" data-v="record"><span class="ni">📈</span>成長</a></nav></header>
@@ -296,7 +296,7 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
 
 <section id="v-pet" hidden>
 <div id="starter" hidden></div>
-<div class="gacha"><div><h3>抽寵物蛋</h3><p style="margin:6px 0 0">你有 <b id="g-tk">0</b> 張抽獎券、<b id="g-food">0</b> 個飼料。抽到的是蛋，餵飼料就會孵化、長大、進化。</p><div class="odds">圖鑑共 1,025 隻原創寵物、12 種屬性。機率：普通 60%、稀有 28%、超稀有 10%、傳說 2%。連續 20 次沒抽到超稀有以上，下一次一定是超稀有以上。抽到重複的寵物，牠會直接長大 60 點。</div></div><div class="row"><button class="pri" id="draw1">抽 1 次</button><button id="draw3">抽 3 次</button></div></div>
+<div class="gacha"><div><h3>抽寵物蛋</h3><p style="margin:6px 0 0">你有 <b id="g-tk">0</b> 張抽獎券、<b id="g-food">0</b> 個飼料。抽到的是蛋，餵飼料就會孵化、長大、進化。</p><div class="odds">圖鑑共 1,025 隻原創寵物、12 種屬性。機率：普通 43%、優良 28%、稀有 17%、超稀有 9.5%、傳說 2%、神話 0.5%。連續 20 次沒抽到超稀有以上，下一次一定是超稀有以上。抽到重複的寵物，牠會直接長大 60 點。</div></div><div class="row"><button class="pri" id="draw1">抽 1 次</button><button id="draw3">抽 3 次</button></div></div>
 <h2>🛒 商店</h2>
 <p class="hint">「基礎」「進階」「混合」測驗考 90 分以上賺金幣（100 分全額），在這裡買飼料、進化石、裝備和強化石。稀有以上的裝備要用 BOSS 掉的材料到下面的「鐵匠鋪」打造。裝備在寵物詳細資料裡穿上。</p>
 <div class="card" id="shop"></div>
@@ -304,7 +304,7 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
 <div id="p-detail"></div>
 <div class="pets" id="p-list" style="margin-top:12px"></div>
 <h2>🧪 寵物合成</h2>
-<div class="card"><p style="margin:0 0 10px">選 3 隻<b>同稀有度、Lv.5 以上</b>的寵物，合成 1 隻更高一級的寵物（普通 → 稀有 → 超稀有 → 傳說）。新寵物會直接孵化，等級是 3 隻平均等級的一半，而且會優先給你還沒有的寵物。夥伴和出戰中的寵物不能拿去合成。</p><div class="seg" id="fz-r"></div><div class="pets" id="fz-list" style="margin-top:12px"></div><div class="row" style="margin-top:12px"><button class="pri" id="fz-go" type="button" disabled>🧪 合成</button><span class="hint" id="fz-info" style="margin:0"></span></div></div>
+<div class="card"><p style="margin:0 0 10px">選 3 隻<b>同稀有度、Lv.5 以上</b>的寵物，合成 1 隻更高一級的寵物（普通 → 優良 → 稀有 → 超稀有 → 傳說 → 神話）。新寵物會直接孵化，等級是 3 隻平均等級的一半，而且會優先給你還沒有的寵物。夥伴和出戰中的寵物不能拿去合成。</p><div class="seg" id="fz-r"></div><div class="pets" id="fz-list" style="margin-top:12px"></div><div class="row" style="margin-top:12px"><button class="pri" id="fz-go" type="button" disabled>🧪 合成</button><span class="hint" id="fz-info" style="margin:0"></span></div></div>
 <h2>🏆 屬性收集獎金</h2>
 <p class="hint">同一種屬性集到 10 隻、30 隻、全部收集，各可以抽一次現金券：50 元（50%）、100 元（25%）、200 元（15%）、300 元（7%）、500 元（3%）。合成用掉的寵物不算在收集裡。</p>
 <div class="colgrid" id="col-list"></div>
@@ -9765,7 +9765,7 @@ const BADGES=[
  {id:'pall',i:'📖',n:'圖鑑全收集',f:()=>state.g.pets.length>=SP.length},
  {id:'fz',i:'🧪',n:'第一次合成',f:()=>(state.g.fuses||0)>0},
  {id:'evo',i:'✨',n:'第一隻完全體',f:()=>state.g.pets.some(p=>stageOf(p)===3)},
- {id:'ssr',i:'🐉',n:'抽到傳說寵物',f:()=>state.g.pets.some(p=>SPM[p.sp].r==='SSR')},
+ {id:'ssr',i:'🐉',n:'抽到傳說寵物',f:()=>state.g.pets.some(p=>SPM[p.sp].r==='SSR'||SPM[p.sp].r==='UR')},
  {id:'b1',i:'⚔️',n:'打贏第 1 個 BOSS',f:()=>(state.g.boss||1)>1},
  {id:'b5',i:'🛡️',n:'打贏第 5 關',f:()=>(state.g.boss||1)>5},
  {id:'b10',i:'👹',n:'打贏第 10 關',f:()=>(state.g.boss||1)>10},
@@ -9829,6 +9829,7 @@ const ANI_SSR=[['龍','tall','horn',['wing','tail']],['鳳','tall','none',['wing
     const ft=[TFT[t]].concat(an[3]);if(r==='SSR'&&!ft.includes('crown'))ft.push('crown');
     SP.push({id:'x'+String(i+1).padStart(4,'0'),t,r,n:names,sh:an[1],ear:an[2],ft,pal:pk(PAL[t]),eye:pk(['dot','dot','happy','big']),mouth:pk(['smile','smile','fang','o'])});
   }
+  SP.forEach(s=>{if(/^x\d{4}$/.test(s.id)){const h=((+s.id.slice(1))*2654435761>>>0)%100;if(s.r==='N'&&h<46)s.r='G';else if(s.r==='SSR'&&h%6===0)s.r='UR'}else if(s.id==='ry'||s.id==='yy')s.r='UR'});
   SP.forEach((s,i)=>{s.no=i+1;SPM[s.id]=s});
 })();
 const SPN0=SP.length;
@@ -9895,7 +9896,7 @@ const STY=(function(){
 function storyOf(sp){
   if(STORY[sp.id])return STORY[sp.id];
   let h=Math.imul(sp.no+0x9e37,0x85ebca6b)>>>0;const pk=a=>{h=Math.imul(h^(h>>>15),0x2c1b3c6d)>>>0;h=(h^(h>>>12))>>>0;h=Math.imul(h^(h>>>16),0x297a2d39)>>>0;return a[(h>>>4)%a.length]};
-  const home=pk(STY.HOME[sp.t]),p1=pk(STY.P1),p2=pk(STY.P2),p3=pk(STY.P3[sp.r]),pw=STY.POW[sp.t];
+  const home=pk(STY.HOME[sp.t]),p1=pk(STY.P1),p2=pk(STY.P2),p3=pk(STY.P3[sp.r==='G'?'N':sp.r==='UR'?'SSR':sp.r]),pw=STY.POW[sp.t];
   return [sp.n[0]+'住在'+home+'，身上帶著'+pw+'。牠'+p1,
     '進化成'+sp.n[1]+'以後，'+p2+'從那天起，牠的'+STY.POWN[sp.t]+'變得更強了。',
     sp.n[2]+'是'+sp.n[0]+'的最終型態。'+p3];
@@ -9910,7 +9911,7 @@ function storyHTML(sp,st){
 }
 function eqImg(k,t){if(k==='wing')return '<span class="eqi wi" style="--wc:'+EQC[t]+'">'+wingSVG(t,'L')+wingSVG(t,'R')+'</span>';return '<img class="eqi" src="img/icon/eq_'+k+'_'+(t+1)+'.webp" alt="'+EQK[k][1]+'" onerror="this.outerHTML=\''+EQK[k][0]+'\'">'}
 
-const RN={N:'普通',R:'稀有',SR:'超稀有',SSR:'傳說'},RM={N:1,R:1.2,SR:1.5,SSR:2},STG=['蛋','幼年期','成長期','完全體'];
+const RN={N:'普通',G:'優良',R:'稀有',SR:'超稀有',SSR:'傳說',UR:'神話'},RM={N:1,G:1.1,R:1.2,SR:1.5,SSR:2,UR:2.5},STG=['蛋','幼年期','成長期','完全體'];
 const thr=p=>[Math.round(20*RM[SPM[p.sp].r]),Math.ceil(lvGp(50)),Math.ceil(lvGp(99))];
 function stageOf(p){const n=thr(p).filter(v=>p.gp>=v).length;return n?Math.min(n,Math.max(1,p.ev||1)):0}
 const PMAX=99,lvGp=L=>20*(L-1)+1.25*(L-1)*(L-2);
@@ -9922,12 +9923,12 @@ function sleepy(){const ds=state.g.days;if(!ds.length)return 0;const d=dayDiff(d
 function petSVG(sp,stage,mood){
   if(sp.img&&stage>=1)return '<svg viewBox="0 0 120 120" role="img" aria-label="'+sp.n[stage-1]+'"><image href="img/pets/'+sp.img+'_'+stage+'.webp" x="0" y="0" width="120" height="120" preserveAspectRatio="xMidYMid meet"/></svg>';
   const[c,a]=sp.pal||TY[sp.t],o=[];const has=f=>sp.ft.includes(f);const add=x=>o.push(x);
-  const glow=(sp.r==='SR'||sp.r==='SSR');
+  const glow=(sp.r==='SR'||sp.r==='SSR'||sp.r==='UR');
   if(glow)add('<circle cx="60" cy="64" r="54" fill="'+a+'" opacity=".55"/>');
   if(stage===0){
     add('<ellipse cx="60" cy="68" rx="32" ry="40" fill="#fffaf0" stroke="'+c+'" stroke-width="3"/>');
     add('<circle cx="48" cy="58" r="7" fill="'+c+'" opacity=".75"/><circle cx="70" cy="80" r="9" fill="'+c+'" opacity=".75"/><circle cx="72" cy="50" r="4.5" fill="'+c+'" opacity=".75"/><circle cx="46" cy="86" r="4" fill="'+c+'" opacity=".75"/>');
-    if(sp.r==='SSR')add('<path d="M40 70 l8 -6 l8 6 l8 -6 l8 6 l8 -6" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round"/>');
+    if(sp.r==='SSR'||sp.r==='UR')add('<path d="M40 70 l8 -6 l8 6 l8 -6 l8 6 l8 -6" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round"/>');
     return '<svg viewBox="0 0 120 120" role="img" aria-label="'+sp.n[0]+'的蛋">'+o.join('')+'</svg>';
   }
   const s=[0,.74,.88,1][stage],cx=60,cy=74;
@@ -9987,9 +9988,9 @@ function tkTxt(x){x=Math.round((+x||0)*100)/100;return x%1?String(+x.toFixed(2))
 function drawOne(){
   const g=state.g;if(g.tk<1)return null;
   g.tk--;g.draws++;g.pity++;
-  const x=Math.random();let rar=x<.02?'SSR':x<.12?'SR':x<.40?'R':'N';
-  if(g.pity>=21&&(rar==='N'||rar==='R'))rar=Math.random()<.17?'SSR':'SR';
-  if(rar==='SR'||rar==='SSR')g.pity=0;
+  const x=Math.random();let rar=x<.005?'UR':x<.025?'SSR':x<.12?'SR':x<.29?'R':x<.57?'G':'N';
+  if(g.pity>=21&&(rar==='N'||rar==='G'||rar==='R'))rar=Math.random()<.17?'SSR':'SR';
+  if(rar==='SR'||rar==='SSR'||rar==='UR')g.pity=0;
   const sp=pick(SP.filter(s=>s.r===rar));
   const ex=g.pets.find(p=>p.sp===sp.id);
   if(ex){const st0=stageOf(ex);ex.gp+=60;return{sp,dup:true,p:ex,evo:stageOf(ex)>st0}}
@@ -9998,7 +9999,7 @@ function drawOne(){
   return{sp,dup:false,p};
 }
 function modal(html,onClose){$('mbox').innerHTML=html+'<div class="row" style="justify-content:center;margin-top:16px"><button class="pri" id="mclose">好</button></div>';$('modal').hidden=false;$('mclose').focus();$('mclose').onclick=()=>{$('modal').hidden=true;if(onClose)onClose()}}
-const RZ={N:{c:'#ffc98a',t:'抽到了！',k:'普通'},R:{c:'#78c4ff',t:'✨ 稀有！',k:'稀有'},SR:{c:'#b88cff',t:'🌟 超稀有！',k:'超稀有'},SSR:{c:'#ffc21f',t:'🎉 傳說！',k:'傳說'}};
+const RZ={N:{c:'#ffc98a',t:'抽到了！',k:'普通'},R:{c:'#78c4ff',t:'✨ 稀有！',k:'稀有'},SR:{c:'#b88cff',t:'🌟 超稀有！',k:'超稀有'},SSR:{c:'#ffc21f',t:'🎉 傳說！',k:'傳說'},G:{c:'#8fdc9a',t:'✨ 優良！',k:'優良'},UR:{c:'#ff5fa2',t:'👑 神話降臨！',k:'神話'}};
 function isMuted(){try{return localStorage.getItem('math4-mute')==='1'}catch(e){return false}}
 let AC=null,MG=null,NB=null;
 function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C();MG=AC.createGain();MG.connect(AC.destination)}catch(e){AC=null;return null}}if(AC.state==='suspended')AC.resume();MG.gain.value=isMuted()?0:.9;return AC}
@@ -10010,7 +10011,7 @@ function riser(t,d,f0,f1,v,out){const c=ac();if(!c)return;const T=c.currentTime+
 function sfxBuild(dur){const c=ac();if(!c)return null;const bus=c.createGain();bus.connect(MG);let t=0;while(t<dur){const p=t/dur;noise(t,.08,.1+.35*p,170+p*140,.9,bus);if(p>.5)tone(NT(41),t,.1,'sine',.05+.1*p,bus);t+=.2-.15*p}riser(0,dur,NT(48),NT(72),.05,bus);riser(0,dur,NT(55),NT(79),.035,bus);return bus}
 function sfxCrack(t){noise(t||0,.1,.7,2600,2.5);noise((t||0)+.05,.07,.45,4200,3)}
 function sfxBurst(){noise(0,.6,.55,700,.5);tone(NT(36),0,.6,'sine',.35)}
-function sfxFan(r){const L={N:[[72,0,.2],[76,.12,.2],[79,.24,.5]],R:[[72,0,.14],[76,.1,.14],[79,.2,.14],[84,.32,.6]],SR:[[67,0,.13],[72,.1,.13],[76,.2,.13],[79,.3,.13],[84,.42,.2],[88,.58,.8]],SSR:[[60,0,.16],[64,.13,.16],[67,.26,.16],[72,.4,.3],[74,.72,.12],[76,.84,.12],[79,.96,.25],[77,1.22,.12],[79,1.34,.12],[84,1.48,1.4]]}[r];
+function sfxFan(r){if(r==='G')r='N';if(r==='UR')r='SSR';const L={N:[[72,0,.2],[76,.12,.2],[79,.24,.5]],R:[[72,0,.14],[76,.1,.14],[79,.2,.14],[84,.32,.6]],SR:[[67,0,.13],[72,.1,.13],[76,.2,.13],[79,.3,.13],[84,.42,.2],[88,.58,.8]],SSR:[[60,0,.16],[64,.13,.16],[67,.26,.16],[72,.4,.3],[74,.72,.12],[76,.84,.12],[79,.96,.25],[77,1.22,.12],[79,1.34,.12],[84,1.48,1.4]]}[r];
   L.forEach(([n,t,d])=>{tone(NT(n),t+.12,d+.12,'triangle',.17);tone(NT(n+12),t+.12,d,'sine',.05)});
   const e=L[L.length-1][1]+.12,hold=r==='SSR'?1.8:r==='SR'?1.1:.7;[0,4,7,12].forEach(k=>tone(NT(60+k+(r==='N'?0:12)),e,hold,'sine',.06));tone(NT(48),e,hold,'triangle',.1);
   if(r!=='N'){const m=r==='SSR'?18:r==='SR'?10:5;for(let i=0;i<m;i++)tone(NT(91+[0,2,4,7,9,12][i%6]),e+.1+i*.06,.14,'sine',.045)}}
@@ -10020,8 +10021,8 @@ function confetti(st,n,gold){const cs=gold?['#ff6b6b','#ffd93d','#6bcb77','#4d96
     const a=Math.random()*Math.PI*2,sp=140+Math.random()*Math.min(innerWidth,700)*.55,dx=Math.cos(a)*sp,dy=Math.sin(a)*sp*.8-120,r=Math.random()*720-360;
     const an=e.animate([{transform:'translate(-50%,-50%) rotate(0)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate('+r/2+'deg)',opacity:1,offset:.55},{transform:'translate('+dx*1.15+'px,'+(dy+340)+'px) rotate('+r+'deg)',opacity:0}],{duration:1500+Math.random()*1100,easing:'cubic-bezier(.15,.7,.4,1)',fill:'forwards'});an.onfinish=()=>e.remove()}}
 function gachaShow(res,nb,fu){
-  const ord=['N','R','SR','SSR'];const best=res.reduce((m,r)=>ord.indexOf(r.sp.r)>ord.indexOf(m.sp.r)?r:m,res[0]);
-  const R=best.sp.r,Z=RZ[R],rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ssr=R==='SSR',hi=ord.indexOf(R)>=1;
+  const ord=['N','G','R','SR','SSR','UR'];const best=res.reduce((m,r)=>ord.indexOf(r.sp.r)>ord.indexOf(m.sp.r)?r:m,res[0]);
+  const R=best.sp.r,Z=RZ[R],rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ssr=R==='SSR'||R==='UR',hi=ord.indexOf(R)>=2;
   const st=document.createElement('div');st.className='gstage';st.tabIndex=-1;st.setAttribute('role','dialog');st.setAttribute('aria-modal','true');st.setAttribute('aria-label','抽寵物蛋');st.style.setProperty('--gc',Z.c);
   st.innerHTML='<button class="gmute" type="button" data-mute>'+(isMuted()?'🔇 聲音關':'🔊 聲音開')+'</button><div class="grays"></div><div class="gglow"></div><div class="gegg">'+eggSVG()+'</div><div class="gpet" hidden></div><div class="gflash"></div><p class="gtxt" aria-live="polite">蛋在動了…</p><p class="gsub">點一下可以跳過</p>';
   document.body.appendChild(st);st.focus();
@@ -10048,12 +10049,12 @@ function gachaShow(res,nb,fu){
   function go(){if(phase===0)reveal();else close()}
   st.onclick=go;function kd(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();go()}}document.addEventListener('keydown',kd);
 }
-let fz={r:'N',sel:[]};const FNX={N:'R',R:'SR',SR:'SSR'};
+let fz={r:'N',sel:[]};const FNX={N:'G',G:'R',R:'SR',SR:'SSR',SSR:'UR'};
 function fuseBusy(){const g=state.g;return new Set([g.partner,...team().map(p=>p.uid)].filter(Boolean))}
 function fuseWhy(p,busy){return petLv(p)<5?'未滿 Lv.5':p.uid===state.g.partner?'夥伴':busy.has(p.uid)?'出戰中':''}
 function renderFuse(){
   const g=state.g,busy=fuseBusy();
-  $('fz-r').innerHTML=['N','R','SR'].map(r=>{const n=g.pets.filter(p=>SPM[p.sp].r===r&&!fuseWhy(p,busy)).length;return '<button type="button" data-fr="'+r+'" aria-pressed="'+(fz.r===r)+'">'+RN[r]+' → '+RN[FNX[r]]+'（可用 '+n+'）</button>'}).join('');
+  $('fz-r').innerHTML=['N','G','R','SR','SSR'].map(r=>{const n=g.pets.filter(p=>SPM[p.sp].r===r&&!fuseWhy(p,busy)).length;return '<button type="button" data-fr="'+r+'" aria-pressed="'+(fz.r===r)+'">'+RN[r]+' → '+RN[FNX[r]]+'（可用 '+n+'）</button>'}).join('');
   $('fz-r').querySelectorAll('[data-fr]').forEach(b=>b.onclick=()=>{fz={r:b.dataset.fr,sel:[]};renderFuse()});
   const list=g.pets.filter(p=>SPM[p.sp].r===fz.r).sort((a,b)=>petLv(b)-petLv(a));
   fz.sel=fz.sel.filter(u=>{const p=g.pets.find(x=>x.uid===u);return p&&SPM[p.sp].r===fz.r&&!fuseWhy(p,busy)});
@@ -10102,7 +10103,7 @@ function colDraw(k){
   function close(){if(!done)return;st.remove();document.removeEventListener('keydown',kd)}
   st.onclick=close;function kd(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();close()}}document.addEventListener('keydown',kd);
 }
-const STONE={s2:{n:'💎 進化石',p:500,d:'第一型態 → 第二型態要 1 份、第二型態 → 最終型態要 2 份'},ch:{n:'🧿 保護符',p:600,d:'+7 以上強化失敗時不會碎，只掉 1 級'}},STN={N:1,R:1,SR:2,SSR:3};
+const STONE={s2:{n:'💎 進化石',p:500,d:'第一型態 → 第二型態要 1 份、第二型態 → 最終型態要 2 份'},ch:{n:'🧿 保護符',p:600,d:'+7 以上強化失敗時不會碎，只掉 1 級'}},STN={N:1,G:1,R:1,SR:2,SSR:3,UR:4};
 const EQK={atk:['⚔️','勇氣之劍',v=>'這隻寵物戰鬥力 +'+v+'%'],crit:['💥','暴擊手環',v=>'隊伍暴擊率 +'+v+'%'],shield:['🛡️','守護之盾',v=>'隊伍護盾 +'+v+' 次'],wing:['🪽','天使之翼',v=>'這隻寵物血量 +'+v+'%']},EQV={atk:[10,20,30,40,55,75,100,130],crit:[6,10,15,20,25,30,35,40],shield:[1,2,3,3,4,5,6,7],wing:[8,15,22,30,40,52,66,85]},EQP=[500,1200,3000],EQR=['普通','精良','稀有','史詩','傳說','神話','遠古','創世'],ROM=EQR,EQC=['#8a8f98','#3aa35b','#2f7fd8','#8a4fd8','#e08a1e','#e0457b','#1aa6a6','#c9a227'],UPP=80,UPMAX=10,RPMAX=3,
 MAT={ore:['🔩','鐵礦'],mg:['💠','魔晶'],sc:['🌟','星核']},RCP={2:{ore:10,mg:2,c:300},3:{ore:20,mg:6,c:800},4:{ore:30,mg:15,c:2000},5:{ore:40,mg:26,sc:2,c:4000},6:{ore:60,mg:40,sc:5,c:7000},7:{ore:80,mg:55,sc:11,c:12000}};
 function eqVal(e){if(!e)return 0;const b=EQV[e.k][e.t]||0,pl=e.pl||0;return e.k==='shield'?b+Math.floor(pl/5):Math.round(b*(1+pl*.1))}
@@ -10200,7 +10201,7 @@ function renderPets(){
   const owned=new Set(g.pets.map(p=>p.sp));$('d-count').textContent=owned.size+' / '+SP.length;
   const mood=sleepy();
   if(!selP||!g.pets.find(p=>p.uid===selP))selP=g.partner||(g.pets[0]&&g.pets[0].uid)||null;
-  const order=['SSR','SR','R','N'];
+  const order=['UR','SSR','SR','R','G','N'];
   const eggN=g.pets.filter(p=>!stageOf(p)).length;$('p-list').innerHTML=g.pets.length?(eggN?'<p class="eggbar">🥚 有 <b>'+eggN+'</b> 顆蛋等著孵化！點蛋，再按「餵飼料」就會孵出來。</p>':'')+g.pets.slice().sort((a,b)=>(!stageOf(a)?0:1)-(!stageOf(b)?0:1)||order.indexOf(SPM[a.sp].r)-order.indexOf(SPM[b.sp].r)||b.gp-a.gp).map(p=>{const sp=SPM[p.sp],st=stageOf(p);return '<button type="button" class="pc'+(st?'':' egg')+'" data-p="'+p.uid+'" aria-pressed="'+(p.uid===selP)+'"><div class="st">No.'+String(sp.no).padStart(4,'0')+'</div>'+petDoll(p,96,st?mood:0)+'<div><span class="rar r'+sp.r+'">'+sp.r+'</span>'+(p.uid===g.partner?' <span class="st">夥伴</span>':'')+'</div><div class="nm">'+esc(petName(p))+'</div>'+(st?'':'<div><span class="eggtag">🥚 待孵化・要餵飼料</span></div>')+'<div class="st">Lv.'+petLv(p)+'・'+STG[st]+'・'+sp.t+'</div></button>'}).join(''):'<p class="hint">還沒有寵物。先到寵物頁選一顆新手蛋吧！</p>';
   $('p-list').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{selP=b.dataset.p;renderPets();$('p-detail').scrollIntoView({behavior:'smooth',block:'nearest'})});
   const p=g.pets.find(x=>x.uid===selP);
@@ -10219,7 +10220,7 @@ function renderDex(){
   const g=state.g,own=new Map();g.pets.forEach(p=>own.set(p.sp,p));
   $('dx-own').innerHTML=[['all','全部'],['own','已收集'],['no','未收集']].map(([k,n])=>'<button type="button" data-o="'+k+'" aria-pressed="'+(dx.own===k)+'">'+n+'</button>').join('');
   $('dx-own').querySelectorAll('button').forEach(b=>b.onclick=()=>{dx.own=b.dataset.o;dx.page=0;renderDex()});
-  if(!$('dx-type').options.length){$('dx-type').innerHTML='<option value="">全部屬性</option>'+Object.keys(TY).map(t=>'<option>'+t+'</option>').join('');$('dx-rar').innerHTML='<option value="">全部稀有度</option>'+['N','R','SR','SSR'].map(r=>'<option value="'+r+'">'+r+' '+RN[r]+'</option>').join('');
+  if(!$('dx-type').options.length){$('dx-type').innerHTML='<option value="">全部屬性</option>'+Object.keys(TY).map(t=>'<option>'+t+'</option>').join('');$('dx-rar').innerHTML='<option value="">全部稀有度</option>'+['N','G','R','SR','SSR','UR'].map(r=>'<option value="'+r+'">'+r+' '+RN[r]+'</option>').join('');
     $('dx-type').onchange=e=>{dx.type=e.target.value;dx.page=0;renderDex()};$('dx-rar').onchange=e=>{dx.rar=e.target.value;dx.page=0;renderDex()};
     $('dx-prev').onclick=()=>{dx.page--;renderDex()};$('dx-next').onclick=()=>{dx.page++;renderDex()}}
   const list=SP.filter(sp=>(!dx.type||sp.t===dx.type)&&(!dx.rar||sp.r===dx.rar)&&(dx.own==='all'||(dx.own==='own')===own.has(sp.id)));
@@ -10402,9 +10403,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden&
 /* ---------- skills, power, boss ---------- */
 let BOSS_L1=675;const BOSS_BASE=3750,BOSS_MULT=2,CASH_STEP=50;
 const SKW={火:'火焰',水:'水流',草:'藤蔓',電:'雷電',冰:'冰霜',岩:'岩石',風:'旋風',光:'聖光',暗:'暗影',鋼:'鋼鐵',花:'花瓣',夢:'夢幻'};
-const SKK={atk:['猛攻',{N:5,R:10,SR:15,SSR:25},v=>'全隊攻擊力 +'+v+'%'],crit:['暴擊',{N:10,R:15,SR:20,SSR:30},v=>'答對時有 '+v+'% 機率打出 2 倍傷害'],shield:['護盾',{N:1,R:1,SR:2,SSR:3},v=>'抵擋 BOSS 的前 '+v+' 次攻擊，寵物不扣血'],heal:['治癒',{N:4,R:3,SR:3,SSR:2},v=>'連續答對 '+v+' 題，幫血最少的寵物回血（全隊總血量的 30%）'],combo:['連擊',{N:5,R:8,SR:12,SSR:18},v=>'連續答對時，每多 1 題傷害再 +'+v+'%'],weaken:['削弱',{N:3,R:6,SR:10,SSR:15},v=>'BOSS 戰鬥力 −'+v+'%']};
+const SKK={atk:['猛攻',{N:5,G:7,R:10,SR:15,SSR:25,UR:35},v=>'全隊攻擊力 +'+v+'%'],crit:['暴擊',{N:10,G:12,R:15,SR:20,SSR:30,UR:40},v=>'答對時有 '+v+'% 機率打出 2 倍傷害'],shield:['護盾',{N:1,G:1,R:1,SR:2,SSR:3,UR:4},v=>'抵擋 BOSS 的前 '+v+' 次攻擊，寵物不扣血'],heal:['治癒',{N:4,G:4,R:3,SR:3,SSR:2,UR:2},v=>'連續答對 '+v+' 題，幫血最少的寵物回血（全隊總血量的 30%）'],combo:['連擊',{N:5,G:6,R:8,SR:12,SSR:18,UR:25},v=>'連續答對時，每多 1 題傷害再 +'+v+'%'],weaken:['削弱',{N:3,G:4,R:6,SR:10,SSR:15,UR:22},v=>'BOSS 戰鬥力 −'+v+'%']};
 function skillOf(sp){const ks=Object.keys(SKK);let h=0;for(const ch of sp.id)h=(h*31+ch.charCodeAt(0))>>>0;const k=ks[h%ks.length],d=SKK[k],v=d[1][sp.r];return{k,v,name:SKW[sp.t]+d[0],desc:d[2](v)}}
-const BASEP={N:100,R:140,SR:200,SSR:300},STM=[0,1,1.8,3];
+const BASEP={N:100,G:120,R:140,SR:200,SSR:300,UR:420},STM=[0,1,1.8,3];
 function petPower(p){const sp=SPM[p.sp],st=stageOf(p);if(!st)return 0;const e=eqOf(p,'atk'),ea=e?eqVal(e)/100:0;return Math.round(BASEP[sp.r]*STM[st]*(1+(petLv(p)-1)*0.15)*(1+levelOf(state.g.xp).lv*0.02)*(1+ea))}
 const BOSS_PXF=[1.35,1.8];/* 第2關起再×1.5 *//* 答題給夥伴經驗後，BOSS 同步調強，維持原本過關天數 */
 function bossPower(L){return L===1?Math.round(BOSS_L1*BOSS_PXF[0]):Math.round(BOSS_BASE*Math.pow(BOSS_MULT,L-2)*BOSS_PXF[1])}
@@ -10621,7 +10622,7 @@ function askQ(q,pre){const S=bt;S.cur=q;S.phase='q';S.choice=null;cbBoard();
 }
 function cbFireUlt(f){const S=bt,r=cbUlt(S,f);
   const fl=document.createElement('div');fl.className='ultfx';fl.style.setProperty('--gc',typeCol(r.sp.t));fl.innerHTML='<img class="ulti" src="img/fx/ult_'+TKEY[r.sp.t]+'.webp" alt="" onerror="this.remove()"><div>🌟 '+esc(petName(f.p))+' 絕招「'+r.u.name+'」！</div>';document.body.appendChild(fl);setTimeout(()=>fl.remove(),2300);
-  try{sfxBurst();sfxFan(r.sp.r==='SSR'?'SSR':'SR')}catch(e){}fxHit(r.d,1);S.ultTxt='🌟 '+esc(petName(f.p))+' 發動絕招「'+r.u.name+'」，BOSS −'+r.d.toLocaleString()+' '+r.ex}
+  try{sfxBurst();sfxFan(r.sp.r==='SSR'||r.sp.r==='UR'?'SSR':'SR')}catch(e){}fxHit(r.d,1);S.ultTxt='🌟 '+esc(petName(f.p))+' 發動絕招「'+r.u.name+'」，BOSS −'+r.d.toLocaleString()+' '+r.ex}
 function cbAskUlt(j){const S=bt;if(S.phase!=='play'||!S.ok||S.en<3)return;const f=S.field[j];if(!f)return;
   const q=S.uq&&S.uq.shift();if(!q){cbFireUlt(f);if(S.hp<=0)$('bf-go').textContent='看結果';return cbBoard()}
   S.pendUlt=f;S.qk='ult';S.backFb=$('bf-fb').innerHTML;
@@ -10771,4 +10772,4 @@ if(window.claude&&window.claude.use){const tm=setTimeout(()=>{if(!resolveWho.don
 else resolveWho('vis');
 window.__LB={get state(){return state},curGr,save,modal,esc,GRN,showBackup,parentOK,el:$,packState,unpackState,setState:o=>{state=o;normState();try{localStorage.setItem(LKV,JSON.stringify(state))}catch(e){}$('modal').hidden=true;quiz=null;$('q-run').hidden=true;if($('q-setup'))$('q-setup').hidden=false;boot()}};
 }
-</script><script src="lb-config.js?v=1797935696"></script><script type="module" src="lb.js?v=1797935696"></script></body></html>
+</script><script src="lb-config.js?v=1797935930"></script><script type="module" src="lb.js?v=1797935930"></script></body></html>
