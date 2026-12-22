@@ -25,7 +25,7 @@ nav a .ni{display:none}
   h1 small{display:none}
   .wrap{padding-bottom:110px}
   nav{position:fixed;left:0;right:0;bottom:0;z-index:50;border-radius:22px 22px 0 0;border:0;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:2px;justify-content:space-around;box-shadow:0 -6px 20px rgba(196,160,120,.2);background:rgba(255,255,255,.96);backdrop-filter:blur(8px)}
-  nav a{flex:1;flex-direction:column;justify-content:center;gap:0;padding:6px 2px;min-height:56px;font-size:13px;border-radius:16px;text-align:center}
+  nav a{flex:1;flex-direction:column;justify-content:center;gap:0;padding:6px 0;min-height:56px;font-size:12px;border-radius:16px;text-align:center}
   nav a .ni{display:block;font-size:22px;line-height:1.2}
   nav a[aria-current=page]{background:var(--skybg);color:var(--sky);font-weight:700}
   #svwarn{margin:0 0 8px}
