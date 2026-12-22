@@ -63,3 +63,179 @@ nav a .ni{display:none}
 /* 右上角登入／帳號按鈕 */
 #acct-top{min-height:40px;padding:6px 14px;font-size:14px;border-radius:999px;box-shadow:var(--shadow);margin-left:auto}
 @media (max-width:640px){header{flex-wrap:wrap;align-items:center}#acct-top{order:2}}
+
+/* =====================================================================
+   質感改版：海島配色、圓體字、清楚的層次
+   ===================================================================== */
+:root{
+  --bg:#f3f8f8;--ink:#1f3440;--mute:#5f7480;--card:#fff;--line:#dde8ea;
+  --sky:#0e7a93;--skybg:#e2f3f6;--deep:#0e6f86;
+  --sun:#ffd166;--sunbg:#fff6dd;--ok:#1f8a5b;--okbg:#e4f6ec;--bad:#c94f37;--badbg:#fdeee9;
+  --shadow:0 1px 2px rgba(20,60,75,.05),0 6px 18px rgba(20,60,75,.06);
+  --r:18px;--num:"Baloo 2","Chiron GoRound TC",sans-serif;
+}
+body,button,.btn,h1,h2,h3,.ubody h4,h1 small,.lvnum small,select,input{font-family:"Chiron GoRound TC","Noto Sans TC",system-ui,sans-serif}
+body{background:var(--bg)}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+h2{font-size:20px}
+.chip b,.lvnum,.stat b,.steps b,.score,td.n{font-family:var(--num)}
+.card,details.unit,.lead,.gacha,.stat,.bdg,.pc,.shi{border-color:var(--line);box-shadow:var(--shadow)}
+.lead{background:var(--sunbg)}
+.chip{background:#fff;border-color:var(--line);font-size:14px;padding:5px 11px}
+.tag{background:#fff}
+
+/* 頁首：一片海，下緣是浪 */
+.wrap{position:relative}
+.wrap::before{content:"";position:absolute;z-index:-1;top:0;left:50%;width:100vw;height:196px;transform:translateX(-50%);
+  background:linear-gradient(180deg,#0e6f86 0,#1f95a6 100%);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 196' preserveAspectRatio='none'%3E%3Cpath d='M0 0h400v172c-34 22-66 22-100 4s-66-18-100 2-66 20-100 0-66-18-100 2z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 196' preserveAspectRatio='none'%3E%3Cpath d='M0 0h400v172c-34 22-66 22-100 4s-66-18-100 2-66 20-100 0-66-18-100 2z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+body{position:relative;z-index:0}
+h1{color:#fff;font-weight:900;letter-spacing:.02em}
+h1 small{color:#d5eef2}
+#acct-top{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff;box-shadow:none;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 按鈕：有厚度、按下去會沉 */
+button,.btn{border-color:var(--line);border-width:1.5px;font-weight:500}
+button.pri{background:var(--sky);border-color:var(--sky);box-shadow:0 3px 0 #0a5a6d;font-weight:700}
+button.pri:active{transform:translateY(2px);box-shadow:0 1px 0 #0a5a6d}
+button.pri:disabled{box-shadow:none}
+.seg button[aria-pressed=true],#b-sort button[aria-pressed=true]{background:var(--skybg);color:var(--deep);border:2px solid var(--sky);font-weight:700}
+
+/* 底部導覽 */
+nav a .ni svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 1px}
+nav a{color:var(--mute)}
+@media (max-width:640px){
+  nav{border-radius:0;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(20,60,75,.06);z-index:40;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+  nav a{min-height:54px;font-size:11.5px;padding:5px 0}
+  nav a[aria-current=page]{background:none;color:var(--sky)}
+  nav a[aria-current=page] svg{fill:var(--skybg)}
+  body.focus nav{display:none}
+  body.focus .wrap{padding-bottom:24px}
+  body.focus #q-run>.row:last-child{bottom:0}
+}
+
+/* 首頁 */
+#partner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;margin-bottom:12px}
+#partner[hidden]{display:none}
+#partner .chips{margin-top:6px;gap:6px;flex-wrap:nowrap}
+#partner .chip{padding:3px 9px;font-size:13px}
+.contb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:14px 16px 14px 20px;margin:0 0 12px;border:0;border-radius:var(--r);background:var(--sun);color:#4a3300;box-shadow:0 4px 0 #e0a92f;min-height:70px}
+.contb:active{transform:translateY(3px);box-shadow:0 1px 0 #e0a92f}
+.contb small{display:block;font-size:13px;font-weight:500;margin-bottom:3px}
+.contb b{font-size:20px;line-height:1.25}
+.contb i{flex:0 0 44px;height:44px;border-radius:50%;background:#fff;color:#b87800;display:grid;place-items:center;font-style:normal;font-size:17px;padding-left:3px}
+#td3{padding:16px 18px}
+#td3 .td3r button{min-height:44px;padding:8px 16px;font-size:15px;background:var(--skybg);color:var(--deep);border-color:transparent;box-shadow:none}
+.qrow button{min-height:60px;font-weight:500}
+details.unit summary{padding:14px 16px}
+details.unit summary>span{flex:1}
+details.unit summary::after{content:"";flex:0 0 9px;width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+details.unit[open] summary::after{content:"";transform:rotate(225deg) translate(-2px,-2px)}
+.units{gap:10px}
+.ls{font:700 14px/1 var(--num);font-style:normal;padding:5px 9px 3px;border-radius:99px;margin-left:6px;display:inline-block}
+.ls.g{background:var(--okbg);color:#17704a}.ls.y{background:var(--sunbg);color:#8a6100}.ls.r{background:var(--badbg);color:#a83f2a}
+.ex{background:var(--skybg)}
+.ex,.warn,.comp{border-left:0;border-radius:12px}
+#s-subj-l{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+#s-subj-l button{flex:0 0 auto}
+
+/* 測驗設定 */
+.lsk{margin-left:8px;font-size:12px;opacity:.85}
+#s-sum{flex:1 1 100%;font-weight:700;font-size:15px;color:var(--deep)}
+@media (max-width:640px){
+  #s-lv{grid-template-columns:repeat(4,1fr)}
+  #s-lv button{padding:10px 2px}
+  #s-unit button{font-size:15px;line-height:1.3}
+  #q-setup>.row.gobar{position:sticky;bottom:62px;background:#fff;border-top:1px solid var(--line);margin:14px -22px -22px!important;padding:10px 22px 14px}
+  #q-setup{padding-bottom:22px}
+}
+
+/* 作答 */
+.qtext{font-weight:500}
+.bar{height:10px;background:var(--line)}
+.bar i{background:var(--sun)}
+.ans input{border-color:#bcd3d8;background:#fff}
+.opts button{border-width:2px;box-shadow:0 3px 0 var(--line);text-align:center}
+.opts button[aria-pressed=true]{border-width:2px;border-color:var(--sky);color:var(--deep);font-weight:700}
+.opts button.no{opacity:.5;text-decoration:line-through}
+.fb{border-radius:16px}
+.fb.think{background:var(--sunbg)}
+#q-show{margin-top:10px;min-height:44px;font-size:15px;padding:8px 14px;background:transparent;border-color:#e3c98a;color:#6b4e00}
+
+/* 寵物頁分頁 */
+.ptop{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -16px 14px;padding:10px 16px;border-radius:var(--r) var(--r) 0 0}
+.ptabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{flex:0 0 auto;min-height:44px;padding:8px 15px;border-radius:99px;font-size:15px}
+.ptabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
+#p-res{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:8px;gap:6px}
+#p-res .chip{flex:0 0 auto;padding:3px 10px;font-size:13px}
+.pp[hidden]{display:none}
+.pp>h2:first-child{margin-top:4px!important}
+#v-pet[data-tab=shop] .sforge,#v-pet[data-tab=forge] .sbuy,#v-pet[data-tab=forge] .shint{display:none}
+#shop .shop{margin-top:0}
+.gacha{background:linear-gradient(150deg,#fff3d1,#ffe0cf);border:0}
+.odds summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){
+  .gacha{grid-template-columns:1fr}
+  .gacha .row button{flex:1;min-height:54px;font-size:18px}
+  .pdet{grid-template-columns:1fr}
+  #p-dex{grid-template-columns:repeat(3,1fr);gap:8px}
+  #b-team{grid-template-columns:repeat(3,1fr);gap:8px}
+  #b-head .pdet{grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:start}
+  #b-head h3{font-size:20px!important}
+  #b-head .chip{white-space:normal}
+  #b-tm .gobar{position:sticky;bottom:62px;z-index:5;background:#fff;margin:12px -18px -18px;padding:10px 18px 16px;border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r)}
+  #b-tm .gobar .pri{flex:1;min-height:54px;font-size:18px}
+  #b-sort{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #b-sort>*{flex:0 0 auto}
+}
+#b-tm{margin-top:12px}
+
+/* 彈出視窗：內容再長，按鈕都看得到 */
+.modal{background:rgba(15,45,55,.55);z-index:60}
+.mbox{border-radius:22px;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
+.mbox>.row:last-child{position:sticky;bottom:-24px;background:#fff;margin:16px -24px -24px!important;padding:12px 24px 20px}
+.mbox>.row:last-child .pri{min-width:140px}
+.mbox details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--sky);font-weight:500}
+.nw{color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body.onpet .wrap::before{height:128px}
+#cont+.hero{margin-top:0}
+@media (max-width:640px){
+  .ptabs{gap:4px;justify-content:space-between}
+  .ptabs button{padding:8px 10px;font-size:14px}
+  #p-res{justify-content:space-between;gap:4px}
+  #p-res .chip{padding:3px 8px}
+  .qhead{gap:4px 10px}
+  .qhead>span:last-child{display:contents!important}
+  #q-zy{order:1;min-height:40px;border-radius:99px}
+  #q-num{order:2;flex:1 1 100%}
+  .bar{margin:8px 0 16px}
+}
+#p-detail{scroll-margin-top:112px}
+@media (max-width:640px){
+  /* 寵物：餵食和進化放在圖片正下方，技能說明往後排 */
+  #p-detail .pdet{gap:8px;padding:14px 18px 18px}
+  #p-detail .dollbox{max-width:190px;margin:0 auto}
+  #p-detail .pdet>div:last-child{display:flex;flex-direction:column}
+  #p-detail .pdet>div:last-child>.row{order:1;margin:4px 0 14px}
+  #p-detail .pdet>div:last-child>.row .pri{flex:1 1 40%}
+  #p-detail .pdet>div:last-child>.eqslots{order:2}
+  #p-detail .pdet>div:last-child>div:nth-child(4){order:3;margin:14px 0 0!important;font-size:15px}
+  #b-head .pdet{display:block}
+  #b-head .pdet>div:first-child{float:left;width:112px;margin:0 14px 6px 0}
+  #b-head .pdet::after{content:"";display:block;clear:both}
+  #b-head .chips{clear:both;padding-top:8px}
+}
+.wl div div{padding:0;background:none}
+.wl{gap:12px}
+@media (max-width:640px){
+  #r-weak td,#r-weak th{padding:9px 5px;font-size:14px}
+  #r-weak td:first-child,#r-weak td:nth-child(2){white-space:normal}
+  #r-weak td button{white-space:nowrap;padding:8px 12px;font-size:14px}
+}
+@media print{.wrap::before{display:none}}
+button.pri .zv,.ptabs [aria-selected=true] .zv{color:inherit}
+@media (max-width:640px){#q-setup .gobar .pri{flex:2 1 0;padding:8px}#q-setup .gobar #pp-open{flex:1 1 0;padding:8px}}

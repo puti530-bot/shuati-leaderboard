@@ -247,13 +247,14 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
  body.printing .keysheet{break-before:page;page-break-before:always}
  body.printing .sheet{width:auto;min-height:0;margin:0;box-shadow:none;padding:0;zoom:var(--pz,1)!important}
 }
-</style><link rel="stylesheet" href="ui.css?v=1797943474"></head><body><template id="tpl">
+</style><meta name="theme-color" content="#0e6f86"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="ui.css?v=1797978773"></head><body><template id="tpl">
 <div class="wrap">
 <header><h1 id="h-title">刷題冒險島<small>每天刷題，把每一科、每個單元學懂、做對、會思考。</small></h1>
-<div id="svwarn" hidden></div><nav aria-label="頁面"><a href="#learn" data-v="learn"><span class="ni">🏠</span>學習</a><a href="#quiz" data-v="quiz"><span class="ni">✏️</span>測驗</a><a href="#pet" data-v="pet"><span class="ni">🐣</span>寵物</a><a href="#boss" data-v="boss"><span class="ni">⚔️</span>闖關</a><a href="javascript:void(0)" id="nav-rank" role="button"><span class="ni">🏆</span>排行榜</a><a href="#record" data-v="record"><span class="ni">📈</span>成長</a></nav></header>
+<div id="svwarn" hidden></div><nav aria-label="頁面"><a href="#learn" data-v="learn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.5"/><path d="M10 20v-5h4v5"/></svg></span>學習</a><a href="#quiz" data-v="quiz"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 1-4.2L16.3 4.5a1.6 1.6 0 0 1 2.3 0l.9.9a1.6 1.6 0 0 1 0 2.3L9.2 18z"/><path d="m14.5 6.3 3.2 3.2"/></svg></span>測驗</a><a href="#pet" data-v="pet"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="4.6" ry="3.8"/><circle cx="5.6" cy="11.4" r="1.8"/><circle cx="9.3" cy="7" r="1.9"/><circle cx="14.7" cy="7" r="1.9"/><circle cx="18.4" cy="11.4" r="1.8"/></svg></span>寵物</a><a href="#boss" data-v="boss"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.3-2.8 7.4-7 9-4.200-1.600-7-4.700-7-9V6z"/><path d="m9 12 2.200 2.200L15.200 10"/></svg></span>闖關</a><a href="javascript:void(0)" id="nav-rank" role="button"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4.500h9V10a4.500 4.500 0 0 1-9 0z"/><path d="M7.500 6H4.500v1.500a3 3 0 0 0 3 3M16.500 6h3v1.500a3 3 0 0 1-3 3M12 14.500V18M8.500 20h7M10 20v-2h4v2"/></svg></span>排行榜</a><a href="#record" data-v="record"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6.500 16.500v-4M12 16.500V8M17.500 16.500V4.500"/></svg></span>成長</a></nav></header>
 
 <section id="v-learn">
 <div class="card partner" id="partner" hidden></div>
+<div id="cont"></div>
 <div class="hero"><div class="card td3" id="td3"></div></div>
 <div class="qrow"><button type="button" id="ck-open"><b>📅</b>每日簽到</button><button type="button" id="earn-open" onclick="showEarn()"><b>💰</b>怎麼賺</button><button type="button" id="lb-open"><b>🏆</b>排行榜</button></div>
 <h2 id="h-units">五個單元</h2>
@@ -277,11 +278,11 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
 <div id="q-setup" class="card">
 <h3>要練哪一個？</h3>
 <div class="lbl">科目</div><div class="seg" id="s-subj"></div>
-<div class="lbl">單元</div><div class="seg" id="s-unit"></div>
 <div class="lbl">難度</div><div class="seg" id="s-lv"></div>
 <p class="hint" id="lv-note"></p>
+<div class="lbl">單元<span class="lsk">數字是上次分數</span></div><div class="seg" id="s-unit"></div>
 <p class="hint">📝 一回最多 25 題，只出你選的單元，大約 40 分鐘。考 90 分以上有金幣。 <button type="button" class="zyb" onclick="showEarn()">💰 怎麼賺</button></p>
-<div class="row" style="margin-top:14px;gap:8px"><button class="pri" id="start">▶ 開始測驗</button><button type="button" id="pp-open" onclick="paperOpen()">🖨️ 印成 A4 考卷</button></div>
+<div class="row gobar" style="margin-top:14px;gap:8px"><div id="s-sum"></div><button class="pri" id="start">▶ 開始測驗</button><button type="button" id="pp-open" onclick="paperOpen()">🖨️ 印考卷</button></div>
 </div>
 <div id="q-run" class="card" hidden>
 <div class="qhead"><span id="q-meta"></span><span style="display:flex;align-items:center;gap:8px"><span id="q-num"></span><button id="q-zy" type="button" class="zyb" style="padding:4px 10px;font-size:13px"></button></span></div>
@@ -294,25 +295,35 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
 <div id="q-done" class="card" hidden></div>
 </section>
 
-<section id="v-pet" hidden>
+<section id="v-pet" data-tab="mine" hidden>
+<div class="ptop"><div class="ptabs" role="tablist"><button type="button" role="tab" data-pt="mine" aria-selected="true">我的寵物</button><button type="button" role="tab" data-pt="draw" aria-selected="false">抽蛋</button><button type="button" role="tab" data-pt="shop" aria-selected="false">商店</button><button type="button" role="tab" data-pt="forge" aria-selected="false">鐵匠鋪</button><button type="button" role="tab" data-pt="fuse" aria-selected="false">合成</button><button type="button" role="tab" data-pt="dex" aria-selected="false">圖鑑</button></div><div class="chips" id="p-res"></div></div>
 <div id="starter" hidden></div>
-<div class="gacha"><div><h3>抽寵物蛋</h3><p style="margin:6px 0 0">你有 <b id="g-tk">0</b> 張抽獎券、<b id="g-food">0</b> 個飼料。抽到的是蛋，餵飼料就會孵化、長大、進化。</p><div class="odds">圖鑑共 1,025 隻原創寵物、12 種屬性。機率：普通 43%、優良 28%、稀有 17%、超稀有 9.5%、傳說 2%、神話 0.5%。連續 20 次沒抽到超稀有以上，下一次一定是超稀有以上。抽到重複的寵物，牠會直接長大 60 點。</div></div><div class="row"><button class="pri" id="draw1">抽 1 次</button><button id="draw3">抽 3 次</button></div></div>
-<h2>🛒 商店</h2>
-<p class="hint">「基礎」「進階」「混合」測驗考 90 分以上賺金幣（100 分全額），在這裡買飼料、進化石、裝備和強化石。稀有以上的裝備要用 BOSS 掉的材料到下面的「鐵匠鋪」打造。裝備在寵物詳細資料裡穿上。</p>
-<div class="card" id="shop"></div>
+<div class="pp" data-pp="mine">
 <h2>我的寵物 <span class="tag" id="p-count"></span></h2>
 <div id="p-detail"></div>
 <div class="pets" id="p-list" style="margin-top:12px"></div>
+</div>
+<div class="pp" data-pp="draw">
+<div class="gacha"><div><h3>抽寵物蛋</h3><p style="margin:6px 0 0">你有 <b id="g-tk">0</b> 張抽獎券、<b id="g-food">0</b> 個飼料。抽到的是蛋，餵飼料就會孵化、長大、進化。</p><details class="odds"><summary>抽獎機率和保底</summary>圖鑑共 1,025 隻原創寵物、12 種屬性。機率：普通 43%、優良 28%、稀有 17%、超稀有 9.5%、傳說 2%、神話 0.5%。連續 20 次沒抽到超稀有以上，下一次一定是超稀有以上。抽到重複的寵物，牠會直接長大 60 點。</details></div><div class="row"><button class="pri" id="draw1">抽 1 次</button><button id="draw3">抽 3 次</button></div></div>
+</div>
+<div class="pp" data-pp="fuse">
 <h2>🧪 寵物合成</h2>
 <div class="card"><p style="margin:0 0 10px">選 3 隻<b>同稀有度、Lv.5 以上</b>的寵物，合成 1 隻更高一級的寵物（普通 → 優良 → 稀有 → 超稀有 → 傳說 → 神話）。新寵物會直接孵化，等級是 3 隻平均等級的一半，而且會優先給你還沒有的寵物。夥伴和出戰中的寵物不能拿去合成。</p><div class="seg" id="fz-r"></div><div class="pets" id="fz-list" style="margin-top:12px"></div><div class="row" style="margin-top:12px"><button class="pri" id="fz-go" type="button" disabled>🧪 合成</button><span class="hint" id="fz-info" style="margin:0"></span></div></div>
-<h2>🏆 屬性收集獎金</h2>
-<p class="hint">同一種屬性集到 10 隻、30 隻、全部收集，各可以抽一次現金券：50 元（50%）、100 元（25%）、200 元（15%）、300 元（7%）、500 元（3%）。合成用掉的寵物不算在收集裡。</p>
-<div class="colgrid" id="col-list"></div>
+</div>
+<div class="pp" data-pp="dex">
 <h2>寵物圖鑑 <span class="tag" id="d-count"></span></h2>
 <p class="hint">還沒抽到的寵物只會顯示影子。一共 1,025 隻，全部是原創寵物。</p>
 <div class="row" style="margin-bottom:12px"><div class="seg" id="dx-own"></div><select id="dx-type" aria-label="屬性" class="btn"></select><select id="dx-rar" aria-label="稀有度" class="btn"></select></div>
 <div class="pets" id="p-dex"></div>
 <div class="row" style="justify-content:center;margin-top:12px"><button id="dx-prev">上一頁</button><span id="dx-page" class="hint" style="margin:0"></span><button id="dx-next">下一頁</button></div>
+<h2>🏆 屬性收集獎金</h2>
+<p class="hint">同一種屬性集到 10 隻、30 隻、全部收集，各可以抽一次現金券：50 元（50%）、100 元（25%）、200 元（15%）、300 元（7%）、500 元（3%）。合成用掉的寵物不算在收集裡。</p>
+<div class="colgrid" id="col-list"></div>
+</div>
+<div class="pp" data-pp="shop forge">
+<p class="hint shint">「基礎」「進階」「混合」測驗考 90 分以上賺金幣（100 分全額），在這裡買飼料、進化石、裝備和強化石。稀有以上的裝備到「鐵匠鋪」打造，買好的裝備在「我的寵物」裡穿上。</p>
+<div class="card" id="shop"></div>
+</div>
 </section>
 
 <section id="v-boss" hidden>
@@ -9590,7 +9601,7 @@ async function pinOk(what){const g=state.g;
   const a=await uiPrompt('請家長輸入 4 位數密碼：'+what,'',1);if(a===null)return false;if(pinHash(a)!==g.pin){await uiAlert('密碼不對');return false}return true}
 function renderLearn(){
   subjSeg('s-subj-l');zyBtn();if($('habits4'))$('habits4').hidden=curGr()!==4||selS!=='math';
-  let ls0=0;$('units').innerHTML=UNITS.filter(u=>!/all$/.test(u.id)).map((u,i)=>{const L=LEARN[u.id];const a=semOf(u.id),hd=a!==ls0?'<h3 class="semt">'+['','上學期','下學期'][a]+'</h3>':'';ls0=a;const zz=zyOn()&&!/[ㄅ-ㄩ]/.test(L.key.join('')+L.ex.join('')+L.warn+L.comp),Z=h=>zz?zyH(h):h;return hd+'<details class="unit'+(zz?' zy':'')+'"'+(i===0?' open':'')+'><summary><span><h3>'+Z(u.name)+'</h3><span class="hint" style="margin:0">'+Z(u.sub)+'</span></span></summary><div class="ubody"><h4>'+Z('重點')+'</h4><ul>'+L.key.map(k=>'<li>'+Z(k)+'</li>').join('')+'</ul><h4>'+Z('例題')+'</h4>'+L.ex.map(e=>'<div class="ex">'+Z(e)+'</div>').join('')+'<h4>'+Z('你要注意')+'</h4><div class="warn">'+Z(L.warn)+'</div><h4>'+Z('挑戰')+'</h4><div class="comp">'+Z(L.comp)+'</div><div class="row" style="margin-top:14px"><button class="pri" data-go="'+u.id+'">測驗「'+u.name+'」</button></div></div></details>'}).join('');
+  let ls0=0;$('units').innerHTML=UNITS.filter(u=>!/all$/.test(u.id)).map((u,i)=>{const L=LEARN[u.id];const a=semOf(u.id),hd=a!==ls0?'<h3 class="semt">'+['','上學期','下學期'][a]+'</h3>':'';ls0=a;const zz=zyOn()&&!/[ㄅ-ㄩ]/.test(L.key.join('')+L.ex.join('')+L.warn+L.comp),Z=h=>zz?zyH(h):h;return hd+'<details class="unit'+(zz?' zy':'')+'"><summary><span><h3>'+Z(u.name)+'</h3><span class="hint" style="margin:0">'+Z(u.sub)+'</span></span>'+lastTag(u.id)+'</summary><div class="ubody"><h4>'+Z('重點')+'</h4><ul>'+L.key.map(k=>'<li>'+Z(k)+'</li>').join('')+'</ul><h4>'+Z('例題')+'</h4>'+L.ex.map(e=>'<div class="ex">'+Z(e)+'</div>').join('')+'<h4>'+Z('你要注意')+'</h4><div class="warn">'+Z(L.warn)+'</div><h4>'+Z('挑戰')+'</h4><div class="comp">'+Z(L.comp)+'</div><div class="row" style="margin-top:14px"><button class="pri" data-go="'+u.id+'">測驗「'+u.name+'」</button></div></div></details>'}).join('');
   $('units').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{selU=b.dataset.go;selL='mix';renderSetup();location.hash='#quiz'});
 }
 
@@ -9598,13 +9609,19 @@ function renderLearn(){
 function tailOf(q){if(q.t==='choice'||q.t==='txt')return null;if(q.t==='pair')return q.ans[q.ans.length-1]%10;const[n,d]=Array.isArray(q.ans)?q.ans:[q.ans,1];if(d===1)return n%10;if(q.t==='num'){const x=ds(n/d);return +x[x.length-1]}if(q.t==='mixed')return (n%d)%10;return n%10}
 function sig(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 let selU='frac',selL='mix',quiz=null;
+function lastTag(u){const gr=curGr();for(let i=state.attempts.length-1;i>=0;i--){const a=state.attempts[i];if(a.u===u&&(a.gr||gr)===gr&&a.lv!=='retry')return '<em class="ls '+(a.s>=90?'g':a.s>=60?'y':'r')+'" title="上次分數" aria-label="上次 '+a.s+' 分">'+a.s+'</em>'}return ''}
+function renderCont(){const el=$('cont');if(!el)return;const gr=curGr();let a=null;for(let i=state.attempts.length-1;i>=0;i--){const x=state.attempts[i];if((x.gr||gr)===gr&&x.lv!=='retry'&&UN[x.u]&&subjsOf(gr).includes(subjOfUnit(x.u))){a=x;break}}
+  if(!a){el.innerHTML='<button type="button" class="contb" data-new="1"><span><small>第一步</small><b>選一個單元開始刷題</b></span><i>▶</i></button>';el.firstChild.onclick=()=>{location.hash='#quiz'};return}
+  const lv=LN[a.lv]?a.lv:'mix';el.innerHTML='<button type="button" class="contb"><span><small>接著練・上次 '+a.s+' 分</small><b>'+SUBJ[subjOfUnit(a.u)]+'・'+UN[a.u]+'</b></span><i>▶</i></button>';el.firstChild.onclick=()=>goQuiz(a.u,lv)}
+function goQuiz(u,l){const sj=subjOfUnit(u);if(sj)setSubj(sj);selU=u;selL=l;renderLearn();renderSetup();location.hash='#quiz'}
 function renderSetup(){
   subjSeg('s-subj');
-  {let ls=0;$('s-unit').innerHTML=UNITS.map(u=>{const a=/all$/.test(u.id)?3:semOf(u.id);const h=a!==ls?'<span class="semh">'+['','上學期','下學期','全部'][a]+'</span>':'';ls=a;return h+'<button type="button" data-u="'+u.id+'" aria-pressed="'+(u.id===selU)+'">'+u.name+'</button>'}).join('')}
+  {let ls=0;$('s-unit').innerHTML=UNITS.map(u=>{const a=/all$/.test(u.id)?3:semOf(u.id);const h=a!==ls?'<span class="semh">'+['','上學期','下學期','全部'][a]+'</span>':'';ls=a;return h+'<button type="button" data-u="'+u.id+'" aria-pressed="'+(u.id===selU)+'">'+u.name+lastTag(u.id)+'</button>'}).join('')}
   $('s-lv').innerHTML=LVS.map(l=>'<button type="button" data-l="'+l.id+'" aria-pressed="'+(l.id===selL)+'">'+l.name+'</button>').join('');
   $('lv-note').textContent=LVS.find(l=>l.id===selL).note;
   $('s-unit').querySelectorAll('button').forEach(b=>b.onclick=()=>{selU=b.dataset.u;renderSetup()});
   $('s-lv').querySelectorAll('button').forEach(b=>b.onclick=()=>{selL=b.dataset.l;renderSetup()});
+  if($('s-sum'))$('s-sum').textContent=SUBJ[selS]+'・'+(UN[selU]||'')+'・'+LN[selL];
   if(zyOn())zyEl($('q-setup'));
 }
 const GW={};Object.keys(G).forEach(k=>G[k].forEach(g=>{g.u=k;GW[k+g.tag]=g}));
@@ -9667,7 +9684,7 @@ function zyQ(q,h){return h!=null&&zyUse(q)?zyH(h):h}
 function zyBtn(){['q-zy','l-zy'].forEach(id=>{const b=$(id);if(b)b.textContent=zyOn()?'注音：開':'注音：關'})}
 function zyToggle(){state.g.zy=!zyOn();save();zyBtn();renderSetup();$('q-quit').textContent='結束測驗';if($('q-go').querySelector('.zc'))$('q-go').textContent=$('q-go').textContent.replace(/[ㄅ-ㄩˊˇˋ˙]/g,'');if(!$('v-learn').hidden)renderLearn();if(typeof quiz!=='undefined'&&quiz&&quiz.qs&&!$('q-run').hidden){const q=quiz.qs[quiz.i];if(!quiz.answered)showQ();else $('q-text').innerHTML=zyQ(q,q.q)}}
 function showQ(){
-  const q=quiz.qs[quiz.i];quiz.answered=false;quiz.choice=null;
+  const q=quiz.qs[quiz.i];quiz.answered=false;quiz.choice=null;quiz.second=0;quiz.show=0;
   $('q-meta').textContent=(quiz.label||UN[quiz.u]+'・'+LN[quiz.lv])+'　'+['','基礎','進階','競賽'][q.lv]+(q.app?'・應用題':'')+(q.ext?'・延伸練習':'');
   $('q-num').textContent='第 '+(quiz.i+1)+' / '+quiz.qs.length+' 題　答對 '+quiz.right;
   $('q-bar').style.width=(quiz.i/quiz.qs.length*100)+'%';
@@ -9683,14 +9700,22 @@ function submit(){
   const q=quiz.qs[quiz.i];
   if(quiz.answered){quiz.i++;if(quiz.i>=quiz.qs.length)finish();else showQ();return}
   let vals;
-  if(q.t==='choice'){if(quiz.choice==null)return;vals=[quiz.choice]}
+  if(quiz.show&&q.t==='choice')vals=[-1];else if(quiz.show)vals=[''];
+  else if(q.t==='choice'){if(quiz.choice==null)return;vals=[quiz.choice]}
   else{vals=[...$('q-form').querySelectorAll('input')].map(x=>x.value);if(vals.some(v=>!v.trim())){$('q-fb').innerHTML='<div class="fb no">還沒填完喔。</div>';return}}
-  const ok=check(q,vals);quiz.answered=true;
-  if(ok)quiz.right++;else quiz.wrong.push(q);
+  const ok=!quiz.show&&check(q,vals),first=!quiz.second;
+  if(first){if(ok){quiz.right++;quiz.combo=(quiz.combo||0)+1}else{quiz.wrong.push(q);quiz.combo=0}}else if(ok)quiz.fixed=(quiz.fixed||0)+1;
+  if(!ok&&first&&(q.t!=='choice'||q.opts.length>2)){quiz.second=1;let fm='';
+    if(q.t!=='choice'&&q.t!=='pair'){const p=parse(vals[0]);const[n,d]=Array.isArray(q.ans)?q.ans:[q.ans,1];if(p&&typeof n==='number'&&eqv(p,n,d))fm='數值對了！但<b>寫法還不符合題目要求</b>，看一下格子下面的說明。'}
+    const tip=fm||(q.t==='choice'?'把剛剛選的劃掉。剩下的選項，哪一個能在題目裡找到理由？':q.t==='txt'?'唸一次給自己聽，檢查每個字母或每個字有沒有寫對。':q.lv===3?'把題目分成兩步：先找出「知道什麼」，再想「還缺什麼」。拿紙畫圖或列式看看。':'再讀一次題目問什麼，然後檢查計算、進位和單位。');
+    if(q.t==='choice'){const b=$('q-form').querySelector('[data-i="'+quiz.choice+'"]');if(b){b.disabled=true;b.classList.add('no');b.setAttribute('aria-pressed','false')}quiz.choice=null;$('q-go').disabled=true}
+    $('q-fb').innerHTML='<div class="fb think"><b>🤔 還不對，再想一次！</b><div style="margin-top:4px">'+tip+'</div><button type="button" id="q-show">想不出來，看解答</button></div>';
+    $('q-show').onclick=()=>{quiz.show=1;submit()};$('q-go').textContent='再答一次';const i1=$('in0');if(i1){i1.focus({preventScroll:true});i1.select()}return}
+  quiz.answered=true;
   $('q-form').querySelectorAll('input,button').forEach(x=>x.disabled=true);
   let extra='';
   if(!ok&&q.t!=='choice'&&q.t!=='pair'){const p=parse(vals[0]);const[n,d]=Array.isArray(q.ans)?q.ans:[q.ans,1];if(p&&eqv(p,n,d))extra='<br>數值是對的，但<b>寫法不符合題目要求</b>（'+({improper:'要寫成假分數',mixed:'要寫成帶分數',int:'要寫整數',frs:'要約成最簡分數',fr:'要寫成分數'}[q.t]||'')+'）。';else if(p&&q.t==='improper'&&p.form==='int'&&p.n===n)extra='<br>分子對了，<b>但漏寫分母</b>。'}
-  $('q-fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b class="'+(ok?'ok-t':'bad-t')+'">'+(ok?'答對了！':'再想想：正確答案是 '+ansText(q))+'</b>'+extra+'<div style="margin-top:6px"'+(zyUse(q)?' class="zy"':'')+'>'+zyQ(q,q.exp)+'</div></div>';
+  $('q-fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b class="'+(ok?'ok-t':'bad-t')+'">'+(ok?(first?'答對了！'+(quiz.combo>=3?'　🔥 連對 '+quiz.combo+' 題':''):'💪 自己想通了！'):'正確答案是 '+ansText(q))+'</b>'+extra+'<div style="margin-top:6px"'+(zyUse(q)?' class="zy"':'')+'>'+zyQ(q,q.exp)+'</div></div>';
   $('q-num').textContent='第 '+(quiz.i+1)+' / '+quiz.qs.length+' 題　答對 '+quiz.right;
   $('q-go').textContent=quiz.i+1>=quiz.qs.length?'看成績':'下一題';$('q-go').disabled=false;$('q-go').focus();
 }
@@ -9710,7 +9735,7 @@ function finish(){
   save();
   $('q-run').hidden=true;const d=$('q-done');d.hidden=false;
   const msg=s===100?'全對！可以挑戰更難的程度。':s>=80?'很好！把錯的看懂，再練一次就會了。':s>=60?'有進步空間。先回「學習」看重點，再做一次。':'先別急，回「學習」把例題看懂，再從「基礎」開始。';
-  d.innerHTML='<div class="qhead"><span>'+(quiz.label||UN[quiz.u]+'・'+LN[quiz.lv])+'</span></div><div class="score">'+s+'<span> 分</span></div><p>'+quiz.right+' / '+n+' 題答對。'+msg+'</p><div class="rw">'+(rw.tk?'<span>🎟️ 抽獎券 +'+tkTxt(rw.tk)+'</span>':'')+(rw.coin?'<span>🪙 金幣 +'+rw.coin+'</span>':'')+'<span>⭐ 經驗 +'+rw.xp+'</span>'+(pg?'<span>🐾 '+esc(pg.name)+' 經驗 +'+pg.add+(pg.lv1>pg.lv0?'，升到 Lv.'+pg.lv1+'！':'')+(pg.st1>pg.st0?(pg.st0===0?' 🐣 孵化了！':' ✨ 進化了！'):'')+'</span>':'')+(rw.half?'<span>今天第 3 回起經驗、抽獎券減半（金幣照常全額）</span>':'')+(after>before?'<span>🎉 升到 Lv.'+after+'「'+levelOf(state.g.xp).title+'」</span>':'')+newB.map(b=>'<span>'+b.i+' 新徽章：'+b.n+'</span>').join('')+'</div>'+(lvKey!=='3'&&s<90?'<p class="hint">考到 90 分以上才有金幣喔（100 分全額）！再挑戰一次吧。</p>':lvKey!=='3'&&s<100?'<p class="hint">90 分拿一半金幣，每多 1 分多 5%，考到 100 分就是全額！</p>':'')+(lvKey!=='3'?'<p class="hint">想拿抽獎券，要做「競賽」：100 分 1 張、90 分半張。</p>':'')+(rw.tk?'<div class="row"><button class="pri" id="gopet">去抽寵物</button></div>':'')+(quiz.wrong.length?'<h3 style="margin-top:18px">錯題解析</h3><div class="wl">'+quiz.wrong.map(q=>'<div'+(zyUse(q)?' class="zy"':'')+'><span class="tag">'+esc(q.tag)+'</span><div style="margin:6px 0">'+zyQ(q,q.q)+'</div><div><b>'+zyQ(q,'答案：'+ansText(q))+'</b></div><div class="hint" style="color:inherit">'+zyQ(q,q.exp)+'</div></div>').join('')+'</div>':'')+'<div class="row" style="margin-top:18px">'+(quiz.wrong.length?'<button class="pri" id="retry">錯題再練（換新數字）</button>':'')+'<button id="again">再做一次</button><button id="back">換單元</button></div>';
+  d.innerHTML='<div class="qhead"><span>'+(quiz.label||UN[quiz.u]+'・'+LN[quiz.lv])+'</span></div><div class="score">'+s+'<span> 分</span></div><p>'+quiz.right+' / '+n+' 題答對。'+(quiz.fixed?'另外有 <b>'+quiz.fixed+'</b> 題第一次答錯、自己再想就想通了，很棒！':'')+msg+'</p><div class="rw">'+(rw.tk?'<span>🎟️ 抽獎券 +'+tkTxt(rw.tk)+'</span>':'')+(rw.coin?'<span>🪙 金幣 +'+rw.coin+'</span>':'')+'<span>⭐ 經驗 +'+rw.xp+'</span>'+(pg?'<span>🐾 '+esc(pg.name)+' 經驗 +'+pg.add+(pg.lv1>pg.lv0?'，升到 Lv.'+pg.lv1+'！':'')+(pg.st1>pg.st0?(pg.st0===0?' 🐣 孵化了！':' ✨ 進化了！'):'')+'</span>':'')+(rw.half?'<span>今天第 3 回起經驗、抽獎券減半（金幣照常全額）</span>':'')+(after>before?'<span>🎉 升到 Lv.'+after+'「'+levelOf(state.g.xp).title+'」</span>':'')+newB.map(b=>'<span>'+b.i+' 新徽章：'+b.n+'</span>').join('')+'</div>'+(lvKey!=='3'&&s<90?'<p class="hint">考到 90 分以上才有金幣喔（100 分全額）！再挑戰一次吧。</p>':lvKey!=='3'&&s<100?'<p class="hint">90 分拿一半金幣，每多 1 分多 5%，考到 100 分就是全額！</p>':'')+(lvKey!=='3'?'<p class="hint">想拿抽獎券，要做「競賽」：100 分 1 張、90 分半張。</p>':'')+(rw.tk?'<div class="row"><button class="pri" id="gopet">去抽寵物</button></div>':'')+(quiz.wrong.length?'<h3 style="margin-top:18px">錯題解析</h3><div class="wl">'+quiz.wrong.map(q=>'<div'+(zyUse(q)?' class="zy"':'')+'><span class="tag">'+esc(q.tag)+'</span><div style="margin:6px 0">'+zyQ(q,q.q)+'</div><div><b>'+zyQ(q,'答案：'+ansText(q))+'</b></div><div class="hint" style="color:inherit">'+zyQ(q,q.exp)+'</div></div>').join('')+'</div>':'')+'<div class="row" style="margin-top:18px">'+(quiz.wrong.length?'<button class="pri" id="retry">錯題再練（換新數字）</button>':'')+'<button id="again">再做一次</button><button id="back">換單元</button></div>';
   const wg=quiz.wrong.map(q=>q.g);
   if($('retry'))$('retry').onclick=()=>{const gens=[];while(gens.length<Math.max(5,wg.length))gens.push(...wg);startQuiz(gens.slice(0,Math.max(5,wg.length)).map(g=>g),'錯題再練')};
   $('again').onclick=()=>startQuiz();
@@ -10185,15 +10210,16 @@ function tkPrice(){return 10*RB['1']}
 function itImg(k,em,cls){return '<img class="'+(cls||'iti')+'" src="img/icon/it_'+k+'.webp" alt="" onerror="this.outerHTML=\''+em+'\'">'}
 function renderShop(){const g=state.g,I=inv();
   const item=(k,ic,nm,pr,ds,n)=>'<div class="shi"><div style="font-size:28px">'+ic+'</div><b>'+nm+'</b><div class="hint" style="margin:0">'+ds+'</div><button type="button" data-buy="'+k+'"'+(n?' data-n="'+n+'"':'')+(g.coin<pr||(k==='tk'&&tkBought()>=TKMAX)?' disabled':'')+'>🪙 '+pr+'</button></div>';
-  let h='<div class="chips"><span class="chip">'+itImg('coin','🪙','itc')+' 金幣 <b>'+g.coin+'</b></span><span class="chip">'+itImg('food','🍎','itc')+' 飼料 <b>'+g.food+'</b></span><span class="chip">'+itImg('s2','💎','itc')+' 進化石 <b>'+I.s2+'</b></span><span class="chip">🧿 保護符 <b>'+(I.ch||0)+'</b></span><span class="chip">🎒 裝備 <b>'+I.eq.length+'</b> 件</span></div><div class="shop">'+
+  $('p-res').innerHTML='<span class="chip">'+itImg('coin','🪙','itc')+'<b title="金幣" aria-label="金幣">'+g.coin+'</b></span><span class="chip">'+itImg('food','🍎','itc')+'<b title="飼料" aria-label="飼料">'+g.food+'</b></span><span class="chip">'+itImg('ticket','🎟️','itc')+'<b title="抽獎券" aria-label="抽獎券">'+tkTxt(g.tk)+'</b></span><span class="chip">'+itImg('s2','💎','itc')+'<b title="進化石" aria-label="進化石">'+I.s2+'</b></span><span class="chip">🧿<b title="保護符">'+(I.ch||0)+'</b></span><span class="chip">🎒<b title="裝備">'+I.eq.length+'</b> </span>';
+  let h='<div class="sbuy"><div class="shop">'+
    item('tk',itImg('ticket','🎟️'),'抽獎券 ×1',tkPrice(),tkBought()>=TKMAX?'今天買滿 '+TKMAX+' 張了':'等於 10 回基礎考 100 分，每天限買 '+TKMAX+' 張（今天已買 '+tkBought()+' 張）')+item('food',itImg('food','🍎'),'飼料 ×1',FOODP,'餵寵物升級')+item('food',itImg('food','🍎'),'飼料 ×10',FOODP*10,'餵寵物升級',10)+
    item('s2',itImg('s2','💎'),'進化石',STONE.s2.p,'寵物進化用：第一→第二型態 1 份、第二→最終型態 2 份（稀有度越高份數越多）')+item('ch','<span style="font-size:34px">🧿</span>','保護符',STONE.ch.p,'強化 +7 以上失敗時自動使用：裝備不碎，只掉 1 級｜有 '+(I.ch||0)+' 張');
   for(const k of Object.keys(EQK))for(let t=0;t<2;t++)h+=item(k+'-'+t,eqImg(k,t),EQR[t]+' '+EQK[k][1],EQP[t],EQK[k][2](EQV[k][t])+'（稀有以上要到鐵匠鋪打造）');h+=item('up',itImg('up','🔨'),'強化石',UPP,'裝備強化 +1（最高 +'+UPMAX+'，+7 起可能碎裝）｜有 '+I.up+' 顆');
-  h+='</div><h3 style="margin:16px 0 4px">⚒️ 鐵匠鋪</h3><div class="chips">'+Object.keys(MAT).map(k=>'<span class="chip">'+matImg(k)+' '+MAT[k][1]+' <b>'+(I[k]||0)+'</b></span>').join('')+'<span class="chip">'+itImg('up','🔨','itc')+' 強化石 <b>'+I.up+'</b></span></div><p class="hint" style="margin:4px 0">材料是打贏 BOSS 掉的（關卡越高掉越多；🌟 星核第 6 關起才有）。過關的 BOSS 每天可以重打 '+RPMAX+' 次刷材料。</p><div class="shop">';
+  h+='</div></div><div class="sforge"><h3 style="margin:0 0 4px">⚒️ 打造裝備</h3><div class="chips">'+Object.keys(MAT).map(k=>'<span class="chip">'+matImg(k)+' '+MAT[k][1]+' <b>'+(I[k]||0)+'</b></span>').join('')+'<span class="chip">'+itImg('up','🔨','itc')+' 強化石 <b>'+I.up+'</b></span></div><p class="hint" style="margin:4px 0">材料是打贏 BOSS 掉的（關卡越高掉越多；🌟 星核第 6 關起才有）。過關的 BOSS 每天可以重打 '+RPMAX+' 次刷材料。</p><div class="shop">';
   for(const t of [2,3,4,5,6,7])for(const k of Object.keys(EQK)){const r=RCP[t],ok=Object.keys(r).every(x=>x==='c'?g.coin>=r.c:(I[x]||0)>=r[x]);h+='<div class="shi" style="border-color:'+EQC[t]+'"><div style="font-size:28px">'+eqImg(k,t)+'</div><b>'+eqTag(t)+' '+EQK[k][1]+'</b><div class="hint" style="margin:0">'+EQK[k][2](EQV[k][t])+'<br>'+rcpTxt(r)+'</div><button type="button" data-craft="'+k+'-'+t+'"'+(ok?'':' disabled')+'>⚒️ 打造</button></div>'}
   h+='</div><h3 style="margin:16px 0 4px">🔨 強化我的裝備</h3><p class="hint" style="margin:0">每顆強化石 +1，最高 +'+UPMAX+'。<b>+1～+6 一定成功；強化到 +7 以上有機率失敗，失敗裝備會碎掉！</b>（+7 80%、+8 65%、+9 50%、+10 35%）<b>強化到 +7 以上裝備會一閃一閃發光</b>，+10 閃閃發亮。劍和手環每 +1 多 10%（+10 是 2 倍）；盾在 +5、+10 各多 1 次護盾。</p>';
   h+=I.eq.length?'<div class="tbl"><table><tbody>'+I.eq.slice().sort((a,b)=>b.t-a.t||(b.pl||0)-(a.pl||0)).map(e=>{const w=wornBy(e.id);return '<tr><td>'+eqImgE(e)+'</td><td>'+eqTag(e.t)+' <b'+((e.pl||0)>=7?' class="eqn" style="--gc:'+EQC[e.t]+'"':'')+'>'+EQK[e.k][1]+(e.pl?' +'+e.pl:'')+'</b><div class="hint" style="margin:0">'+eqDesc(e)+(w?'・'+esc(petName(w))+' 穿著':'')+'</div></td><td><button type="button" data-up="'+e.id+'"'+((e.pl||0)>=UPMAX||I.up<1?' disabled':'')+'>'+((e.pl||0)>=UPMAX?'已滿':'🔨 +1'+(upRate(e)<1?'（'+Math.round(upRate(e)*100)+'%）':''))+'</button></td></tr>'}).join('')+'</tbody></table></div>':'<p class="hint">還沒有裝備。</p>';
-  $('shop').innerHTML=h;$('shop').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy,+(b.dataset.n||1)));
+  h+='</div>';$('shop').innerHTML=h;$('shop').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy,+(b.dataset.n||1)));
   $('shop').querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>{const [k,t]=b.dataset.craft.split('-');craftEq(k,+t)});
   $('shop').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>upEq(b.dataset.up));
 }
@@ -10486,7 +10512,7 @@ function renderBoss(){
   $('b-head').innerHTML='<div class="pdet"><div style="filter:drop-shadow(0 0 10px rgba(200,60,60,.45))">'+petSVG(bsp,3,0)+'</div><div><span class="tag">第 '+L+' 關</span> <span class="rar rSSR">BOSS</span><h3 style="font-size:24px;margin:8px 0 4px">暴走的'+bsp.n[2]+'</h3><div class="hint" style="margin:0 0 6px">BOSS 屬性：<b>'+bsp.t+'</b>　怕：<b class="ok-t">'+(weakTo(bsp.t).join('、')||'無')+'</b>（克制傷害 ×1.5，被克 ×0.7）</div><div class="chips"><span class="chip">⚔️ BOSS 戰鬥力 <b>'+bp.toLocaleString()+'</b>'+(ts.weaken?'（削弱後 '+eff.toLocaleString()+'）':'')+'</span><span class="chip">💰 打贏得 <b>'+(CASH_STEP*L)+'</b> 元現金券</span><span class="chip">📝 題目難度：'+mixTxt(bossMix(L))+'</span></div>'+(L===1?'<p class="hint" style="margin:8px 0 0">💡 第 1 關：把新手寵物餵到 Lv.10 左右（每天每隻餵滿 '+FEEDCAP+' 個飼料），認真練習大約 2 天就很有機會打贏！第 2 關開始會變很強，要 3 隻寵物一起養到 Lv.25 左右。</p>':'')+'</div></div>';
   const slot=i=>{const p=t[i];if(!p)return '<div class="tm-s empty"><span class="no">'+(i+1)+'號</span><div style="font-size:28px">＋</div>空位<br>從下面點寵物加入</div>';const sp=SPM[p.sp];return '<div class="tm-s"><span class="no">'+(i+1)+'號</span><button type="button" class="x" data-rm="'+p.uid+'" aria-label="移出">✕ 移出</button>'+petDoll(p,90)+'<div class="nm">'+esc(petName(p))+'</div><div class="st">Lv.'+petLv(p)+'・戰鬥力 '+petPower(p).toLocaleString()+'</div><div class="st">'+sp.t+'・'+mulTag(typeMul(sp.t,bsp.t))+'</div></div>'};
   const pct=Math.min(100,Math.round(ts.power/Math.max(1,eff)*100));
-  $('b-tm').innerHTML='<div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">⚔️ 出戰隊伍 <span class="tag">'+t.length+' / 3</span></h3><div class="row" style="gap:6px"><button type="button" id="tm-auto">⚡ 自動組最強隊</button><button type="button" id="tm-clr"'+(t.length?'':' disabled')+'>清空</button></div></div><div class="tm-slots">'+[0,1,2].map(slot).join('')+'</div>'+(t.length?'<div class="hint" style="margin:6px 0 0">隊伍戰鬥力 <b>'+ts.power.toLocaleString()+'</b>　vs　BOSS <b>'+eff.toLocaleString()+'</b></div><div class="tm-vs"><i style="width:'+pct+'%"></i></div><p style="margin:4px 0 0">預估勝率：<b class="'+cc+'">'+wp+'%（答對 8 成）、'+wp9+'%（答對 9 成）</b></p>':'<p class="hint" style="margin:6px 0 0">'+(hatched.length?'點下面的寵物加入隊伍，或按「⚡ 自動組最強隊」。':'還沒有孵化的寵物，先去「寵物」頁餵蛋孵化。')+'</p>')+'<p style="margin:8px 0 0">🃏 技能卡（帶進牌組）：'+(deckSkills().map(k=>SKC[k].ic+SKC[k].n).join('、')||'沒有')+' <span class="hint" style="margin:0">（到寵物頁商店買更多）</span></p><div class="row" style="margin-top:10px"><button class="pri" id="b-go"'+(t.length?'':' disabled')+'>開始挑戰</button></div>';
+  $('b-tm').innerHTML='<div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">⚔️ 出戰隊伍 <span class="tag">'+t.length+' / 3</span></h3><div class="row" style="gap:6px"><button type="button" id="tm-auto">⚡ 自動組最強隊</button><button type="button" id="tm-clr"'+(t.length?'':' disabled')+'>清空</button></div></div><div class="tm-slots">'+[0,1,2].map(slot).join('')+'</div>'+(t.length?'<div class="hint" style="margin:6px 0 0">隊伍戰鬥力 <b>'+ts.power.toLocaleString()+'</b>　vs　BOSS <b>'+eff.toLocaleString()+'</b></div><div class="tm-vs"><i style="width:'+pct+'%"></i></div><p style="margin:4px 0 0">預估勝率：<b class="'+cc+'">'+wp+'%（答對 8 成）、'+wp9+'%（答對 9 成）</b></p>':'<p class="hint" style="margin:6px 0 0">'+(hatched.length?'點下面的寵物加入隊伍，或按「⚡ 自動組最強隊」。':'還沒有孵化的寵物，先去「寵物」頁餵蛋孵化。')+'</p>')+'<div class="row gobar"><button class="pri" id="b-go"'+(t.length?'':' disabled')+'>開始挑戰</button></div>';
   $('b-tm').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>teamToggle(b.dataset.rm));
   $('tm-auto').onclick=()=>{const a=autoTeam();if(!a.length){uiAlert('還沒有孵化的寵物。');return}setTeam(a)};
   $('tm-clr').onclick=()=>setTeam([]);
@@ -10753,9 +10779,9 @@ function route(){
   views.forEach(x=>$('v-'+x).hidden=x!==cur);
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(cur==='record')renderRecord();
-  if(cur==='pet')renderPets();
+  if(cur==='pet')renderPets();if(cur==='quiz'&&$('q-run').hidden)renderSetup();
   if(cur==='boss')renderBoss();
-  if(cur==='learn'){renderPartner();renderChores();renderTd3();if($('td-open'))$('td-open').onclick=showToday;if($('ck-open')){$('ck-open').onclick=()=>showCheckin();ckLabel()}if($('bk-open'))$('bk-open').onclick=showBackup;if($('pg-open'))$('pg-open').onclick=showPaperGrade;setTimeout(autoToday,600)}
+  if(cur==='learn'){renderPartner();renderLearn();renderCont();renderChores();renderTd3();if($('td-open'))$('td-open').onclick=showToday;if($('ck-open')){$('ck-open').onclick=()=>showCheckin();ckLabel()}if($('bk-open'))$('bk-open').onclick=showBackup;if($('pg-open'))$('pg-open').onclick=showPaperGrade;setTimeout(autoToday,600)}
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -10772,7 +10798,8 @@ function saveWarn(){const el=$('svwarn');if(!el)return;if(window.__lbCloud){el.h
   else if(!own&&has){const d=Math.floor((Date.now()-(g.bkAt||g.bk0||Date.now()))/864e5);if(d>=7){c='yel';h='💾 '+(g.bkAt?'已經 '+d+' 天沒備份了':'你還沒備份過進度')+'。複製備份碼傳給家長保管，換手機也不怕進度不見。'}}
   el.hidden=!h;el.className=c;el.innerHTML=h?'<span style="flex:1;min-width:200px">'+h+'</span><button type="button" id="svw-go">💾 備份</button>':'';
   if(h)$('svw-go').onclick=showBackup}
-const NEWS_V=9,NEWS=[
+const NEWS_V=10,NEWS=[
+ ['🏝️','介面更好用、答錯可以再想一次','① 首頁多了「接著練」，按一下就回到上次的單元。② 寵物頁分成「我的寵物／抽蛋／商店／鐵匠鋪／合成／圖鑑」，不用一直往下滑。③ 測驗答錯時會先給提示，讓你再想一次；分數一樣算第一次的答案。④ 單元旁邊的數字是你上次的分數。'],
  ['🖨️','測驗可以印成 A4 考卷＋題庫變多','① 選好單元後按「🖨️ 印成 A4 考卷」，會排成正式考卷：有姓名、日期、得分欄，數學題附算式格、兩欄排版，最後一頁是給家長的解答。可以直接列印，或按「下載考卷檔」存起來。② 小一到小六數學每個單元都補到約 25 種題型（基礎、進階、競賽都有），選哪個單元就只考那個單元。'],
  ['🧹','遊戲變簡單了','① 材料只剩 🔩鐵礦、💠魔晶、🌟星核 三種（舊的龍鱗換成魔晶、神之碎片換成星核）。② 成長石和進化石合成一種「💎 進化石」：第一→第二型態 1 份、第二→最終型態 2 份（舊石頭自動換好）。③ 拿掉飽食度和健身房，改成每隻寵物每天最多吃 12 個飼料。④ 首頁多了「⭐ 今天要做的 3 件事」和「💰 怎麼賺」表，其他設定收進下面。⑤ 商店新增「🧿 保護符」：+7 以上強化失敗不碎，只掉 1 級。'],
  ['🪽','新裝備：翅膀＋紙娃娃換裝','每隻寵物現在有 4 個裝備格：⚔️ 武器、💥 手環、🛡️ 盾牌、🪽 翅膀，可以同時穿滿。穿上的裝備會直接畫在寵物身上：背後展開會拍動的翅膀，左邊武器、右邊盾牌、腳邊手環，在寵物頁、出戰隊伍和戰鬥中都看得到。翅膀讓這隻寵物血量增加（普通 +8% 到創世 +85%），一樣可以強化，+7 起一閃一閃發光。商店和鐵匠鋪都有賣。'],
@@ -10787,7 +10814,7 @@ const NEWS_V=9,NEWS=[
  ['📖','競賽題加長','國英數自社生的競賽題改成長篇情境題，要讀懂題目才算得出來。'],
  ['💰','金幣調整','基本考卷 100 分 50 元；同一份考多次金幣不再減半（經驗與抽獎券第 3 次起仍減半）；商店價格調高。'],
  ['👹','BOSS 變強','第 2 關起 BOSS 戰鬥力 ×1.5，要好好養寵物、收集技能卡。']];
-function showNews(){modal('<h3>📢 更新公告</h3><div style="text-align:left">'+NEWS.map(n=>'<p style="margin:10px 0"><b>'+n[0]+' '+n[1]+'</b><br><span style="color:#666">'+n[2]+'</span></p>').join('')+'</div>');state.g.newsV=NEWS_V;save()}
+function showNews(){modal('<h3>📢 更新公告</h3><div style="text-align:left">'+(f=>f(NEWS.slice(0,3))+'<details><summary>看以前的公告</summary>'+f(NEWS.slice(3))+'</details>')(A=>A.map(n=>'<p style="margin:10px 0"><b>'+n[0]+' '+n[1]+'</b><br><span class="nw">'+n[2]+'</span></p>').join(''))+'</div>');state.g.newsV=NEWS_V;save()}
 function newsAuto(){const g=state.g;if(!g.grade||(g.newsV||0)>=NEWS_V)return;if(!state.attempts.length){g.newsV=NEWS_V;save();return}let k=0;const t=setInterval(()=>{if(++k>300||(g.newsV||0)>=NEWS_V){clearInterval(t);return}if($('modal').hidden){clearInterval(t);setTimeout(()=>{if($('modal').hidden)showNews();else newsAuto()},400)}},1000)}
 function boot(){setTimeout(saveWarn,0);if(curMode==='own'&&!state.g.grade&&state.attempts.length)state.g.grade=4;applyGrade();renderLearn();renderSetup();renderRecord();renderPets();route();if(!state.g.grade&&who)gradePicker(true);else if(state.g.grade&&$('modal').hidden===false&&$('gr-btns'))$('modal').hidden=true;setTimeout(()=>{try{if(who)newsAuto()}catch(e){}},900)}
 $('gr-change').onclick=()=>gradePicker(false);boot();
@@ -10800,4 +10827,4 @@ if(window.claude&&window.claude.use){const tm=setTimeout(()=>{if(!resolveWho.don
 else resolveWho('vis');
 window.__LB={get state(){return state},curGr,save,modal,esc,GRN,showBackup,parentOK,el:$,packState,unpackState,setState:o=>{state=o;normState();try{localStorage.setItem(LKV,JSON.stringify(state))}catch(e){}$('modal').hidden=true;quiz=null;$('q-run').hidden=true;if($('q-setup'))$('q-setup').hidden=false;boot()}};
 }
-</script><script src="lb-config.js?v=1797943474"></script><script type="module" src="lb.js?v=1797943474"></script></body></html>
+</script><script src="ui.js?v=1797978773"></script><script src="lb-config.js?v=1797978773"></script><script type="module" src="lb.js?v=1797978773"></script></body></html>
