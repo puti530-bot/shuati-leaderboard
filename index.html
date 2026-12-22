@@ -247,7 +247,7 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
  body.printing .keysheet{break-before:page;page-break-before:always}
  body.printing .sheet{width:auto;min-height:0;margin:0;box-shadow:none;padding:0;zoom:var(--pz,1)!important}
 }
-</style><meta name="theme-color" content="#0e6f86"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="ui.css?v=1797979434"></head><body><template id="tpl">
+</style><meta name="theme-color" content="#0e6f86"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="ui.css?v=1797979940"></head><body><template id="tpl">
 <div class="wrap">
 <header><h1 id="h-title">刷題冒險島<small>每天刷題，把每一科、每個單元學懂、做對、會思考。</small></h1>
 <div id="svwarn" hidden></div><nav aria-label="頁面"><a href="#learn" data-v="learn"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.5"/><path d="M10 20v-5h4v5"/></svg></span>學習</a><a href="#quiz" data-v="quiz"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 1-4.2L16.3 4.5a1.6 1.6 0 0 1 2.3 0l.9.9a1.6 1.6 0 0 1 0 2.3L9.2 18z"/><path d="m14.5 6.3 3.2 3.2"/></svg></span>測驗</a><a href="#pet" data-v="pet"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="4.6" ry="3.8"/><circle cx="5.6" cy="11.4" r="1.8"/><circle cx="9.3" cy="7" r="1.9"/><circle cx="14.7" cy="7" r="1.9"/><circle cx="18.4" cy="11.4" r="1.8"/></svg></span>寵物</a><a href="#boss" data-v="boss"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.3-2.8 7.4-7 9-4.200-1.600-7-4.700-7-9V6z"/><path d="m9 12 2.200 2.200L15.200 10"/></svg></span>闖關</a><a href="javascript:void(0)" id="nav-rank" role="button"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4.500h9V10a4.500 4.500 0 0 1-9 0z"/><path d="M7.500 6H4.500v1.500a3 3 0 0 0 3 3M16.500 6h3v1.500a3 3 0 0 1-3 3M12 14.500V18M8.500 20h7M10 20v-2h4v2"/></svg></span>排行榜</a><a href="#record" data-v="record"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6.500 16.500v-4M12 16.500V8M17.500 16.500V4.500"/></svg></span>成長</a></nav></header>
@@ -296,13 +296,15 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
 </section>
 
 <section id="v-pet" data-tab="mine" hidden>
-<div class="ptop"><div class="ptabs" role="tablist"><button type="button" role="tab" data-pt="mine" aria-selected="true">我的寵物</button><button type="button" role="tab" data-pt="draw" aria-selected="false">抽蛋</button><button type="button" role="tab" data-pt="shop" aria-selected="false">商店</button><button type="button" role="tab" data-pt="forge" aria-selected="false">鐵匠鋪</button><button type="button" role="tab" data-pt="fuse" aria-selected="false">合成</button><button type="button" role="tab" data-pt="dex" aria-selected="false">圖鑑</button></div><div class="chips" id="p-res"></div></div>
+<div class="ptop"><div class="ptabs" role="tablist"><button type="button" role="tab" data-pt="mine" aria-selected="true">我的寵物</button><button type="button" role="tab" data-pt="trip" aria-selected="false">探險</button><button type="button" role="tab" data-pt="draw" aria-selected="false">抽蛋</button><button type="button" role="tab" data-pt="shop" aria-selected="false">商店</button><button type="button" role="tab" data-pt="forge" aria-selected="false">鐵匠鋪</button><button type="button" role="tab" data-pt="fuse" aria-selected="false">合成</button><button type="button" role="tab" data-pt="dex" aria-selected="false">圖鑑</button></div><div class="chips" id="p-res"></div></div>
 <div id="starter" hidden></div>
 <div class="pp" data-pp="mine">
 <h2>我的寵物 <span class="tag" id="p-count"></span></h2>
+<div id="p-egg"></div><div class="strip" id="p-list"></div>
 <div id="p-detail"></div>
-<div class="pets" id="p-list" style="margin-top:12px"></div>
+
 </div>
+<div class="pp" data-pp="trip"><div id="p-ex"></div></div>
 <div class="pp" data-pp="draw">
 <div class="gacha"><div><h3>抽寵物蛋</h3><p style="margin:6px 0 0">你有 <b id="g-tk">0</b> 張抽獎券、<b id="g-food">0</b> 個飼料。抽到的是蛋，餵飼料就會孵化、長大、進化。</p><details class="odds"><summary>抽獎機率和保底</summary>圖鑑共 1,025 隻原創寵物、12 種屬性。機率：普通 43%、優良 28%、稀有 17%、超稀有 9.5%、傳說 2%、神話 0.5%。連續 20 次沒抽到超稀有以上，下一次一定是超稀有以上。抽到重複的寵物，牠會直接長大 60 點。</details></div><div class="row"><button class="pri" id="draw1">抽 1 次</button><button id="draw3">抽 3 次</button></div></div>
 </div>
@@ -329,6 +331,7 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
 <section id="v-boss" hidden>
 <div id="b-main">
 <div id="b-cashbar"></div>
+<div id="b-map" class="card"></div>
 <div class="card" id="b-head"></div>
 <div class="card" id="b-rep" hidden></div>
 <div class="card tm-card" id="b-tm"></div>
@@ -345,7 +348,7 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
 <div class="qtext" id="bf-q" style="margin-top:12px"></div>
 <form id="bf-form" class="ans" autocomplete="off"></form>
 <div id="bf-fb"></div>
-<div class="row" style="margin-top:12px"><button class="pri" id="bf-go">確定答案</button><button id="bf-quit">投降</button></div>
+<div class="row bfbar"><button class="pri" id="bf-go">確定答案</button><button type="button" id="bf-auto" aria-pressed="false">⏩ 自動攻擊</button><button id="bf-quit">投降</button></div>
 <div id="bf-hand" class="cb-zone hand"></div>
 </div>
 </section>
@@ -9731,13 +9734,14 @@ function finish(){
   const pg=partnerXP(rw.pxp);
   const day=ymd(new Date());if(!state.g.days.includes(day))state.g.days=state.g.days.concat(day).slice(-400);
   const newB=checkBadges();
-  const after=levelOf(state.g.xp).lv;
+  const after=levelOf(state.g.xp).lv;const exr=exAdd(quiz.right+(quiz.fixed||0));
   save();
   $('q-run').hidden=true;const d=$('q-done');d.hidden=false;
   const msg=s===100?'全對！可以挑戰更難的程度。':s>=80?'很好！把錯的看懂，再練一次就會了。':s>=60?'有進步空間。先回「學習」看重點，再做一次。':'先別急，回「學習」把例題看懂，再從「基礎」開始。';
-  d.innerHTML='<div class="qhead"><span>'+(quiz.label||UN[quiz.u]+'・'+LN[quiz.lv])+'</span></div><div class="score">'+s+'<span> 分</span></div><p>'+quiz.right+' / '+n+' 題答對。'+(quiz.fixed?'另外有 <b>'+quiz.fixed+'</b> 題第一次答錯、自己再想就想通了，很棒！':'')+msg+'</p><div class="rw">'+(rw.tk?'<span>🎟️ 抽獎券 +'+tkTxt(rw.tk)+'</span>':'')+(rw.coin?'<span>🪙 金幣 +'+rw.coin+'</span>':'')+'<span>⭐ 經驗 +'+rw.xp+'</span>'+(pg?'<span>🐾 '+esc(pg.name)+' 經驗 +'+pg.add+(pg.lv1>pg.lv0?'，升到 Lv.'+pg.lv1+'！':'')+(pg.st1>pg.st0?(pg.st0===0?' 🐣 孵化了！':' ✨ 進化了！'):'')+'</span>':'')+(rw.half?'<span>今天第 3 回起經驗、抽獎券減半（金幣照常全額）</span>':'')+(after>before?'<span>🎉 升到 Lv.'+after+'「'+levelOf(state.g.xp).title+'」</span>':'')+newB.map(b=>'<span>'+b.i+' 新徽章：'+b.n+'</span>').join('')+'</div>'+(lvKey!=='3'&&s<90?'<p class="hint">考到 90 分以上才有金幣喔（100 分全額）！再挑戰一次吧。</p>':lvKey!=='3'&&s<100?'<p class="hint">90 分拿一半金幣，每多 1 分多 5%，考到 100 分就是全額！</p>':'')+(lvKey!=='3'?'<p class="hint">想拿抽獎券，要做「競賽」：100 分 1 張、90 分半張。</p>':'')+(rw.tk?'<div class="row"><button class="pri" id="gopet">去抽寵物</button></div>':'')+(quiz.wrong.length?'<h3 style="margin-top:18px">錯題解析</h3><div class="wl">'+quiz.wrong.map(q=>'<div'+(zyUse(q)?' class="zy"':'')+'><span class="tag">'+esc(q.tag)+'</span><div style="margin:6px 0">'+zyQ(q,q.q)+'</div><div><b>'+zyQ(q,'答案：'+ansText(q))+'</b></div><div class="hint" style="color:inherit">'+zyQ(q,q.exp)+'</div></div>').join('')+'</div>':'')+'<div class="row" style="margin-top:18px">'+(quiz.wrong.length?'<button class="pri" id="retry">錯題再練（換新數字）</button>':'')+'<button id="again">再做一次</button><button id="back">換單元</button></div>';
+  d.innerHTML='<div class="qhead"><span>'+(quiz.label||UN[quiz.u]+'・'+LN[quiz.lv])+'</span></div><div class="score">'+s+'<span> 分</span></div><p>'+quiz.right+' / '+n+' 題答對。'+(quiz.fixed?'另外有 <b>'+quiz.fixed+'</b> 題第一次答錯、自己再想就想通了，很棒！':'')+msg+'</p><div class="rw">'+(rw.tk?'<span>🎟️ 抽獎券 +'+tkTxt(rw.tk)+'</span>':'')+(rw.coin?'<span>🪙 金幣 +'+rw.coin+'</span>':'')+'<span>⭐ 經驗 +'+rw.xp+'</span>'+(pg?'<span>🐾 '+esc(pg.name)+' 經驗 +'+pg.add+(pg.lv1>pg.lv0?'，升到 Lv.'+pg.lv1+'！':'')+(pg.st1>pg.st0?(pg.st0===0?' 🐣 孵化了！':' ✨ 進化了！'):'')+'</span>':'')+(rw.half?'<span>今天第 3 回起經驗、抽獎券減半（金幣照常全額）</span>':'')+(after>before?'<span>🎉 升到 Lv.'+after+'「'+levelOf(state.g.xp).title+'」</span>':'')+(exr&&exr.a?'<span>🚩 探險隊前進 '+exr.a+' 步</span>':'')+newB.map(b=>'<span>'+b.i+' 新徽章：'+b.n+'</span>').join('')+'</div>'+(exr&&(exr.done||exr.full)?'<button type="button" class="exdone" data-trip>🎁 探險隊到終點了！去打開寶物 ▶</button>':!exr&&state.g.pets.some(p=>stageOf(p)>0)?'<button type="button" class="exdone" data-trip>🚩 派寵物去探險，下次答題就會前進 ▶</button>':'')+(lvKey!=='3'&&s<90?'<p class="hint">考到 90 分以上才有金幣喔（100 分全額）！再挑戰一次吧。</p>':lvKey!=='3'&&s<100?'<p class="hint">90 分拿一半金幣，每多 1 分多 5%，考到 100 分就是全額！</p>':'')+(lvKey!=='3'?'<p class="hint">想拿抽獎券，要做「競賽」：100 分 1 張、90 分半張。</p>':'')+(rw.tk?'<div class="row"><button class="pri" id="gopet">去抽寵物</button></div>':'')+(quiz.wrong.length?'<h3 style="margin-top:18px">錯題解析</h3><div class="wl">'+quiz.wrong.map(q=>'<div'+(zyUse(q)?' class="zy"':'')+'><span class="tag">'+esc(q.tag)+'</span><div style="margin:6px 0">'+zyQ(q,q.q)+'</div><div><b>'+zyQ(q,'答案：'+ansText(q))+'</b></div><div class="hint" style="color:inherit">'+zyQ(q,q.exp)+'</div></div>').join('')+'</div>':'')+'<div class="row" style="margin-top:18px">'+(quiz.wrong.length?'<button class="pri" id="retry">錯題再練（換新數字）</button>':'')+'<button id="again">再做一次</button><button id="back">換單元</button></div>';
   const wg=quiz.wrong.map(q=>q.g);
   if($('retry'))$('retry').onclick=()=>{const gens=[];while(gens.length<Math.max(5,wg.length))gens.push(...wg);startQuiz(gens.slice(0,Math.max(5,wg.length)).map(g=>g),'錯題再練')};
+  d.querySelectorAll('[data-trip]').forEach(b=>b.onclick=()=>{location.hash='#pet';setTimeout(()=>document.querySelector('[data-pt=trip]').click(),60)});
   $('again').onclick=()=>startQuiz();
   if($('gopet'))$('gopet').onclick=()=>{location.hash='#pet'};
   $('back').onclick=()=>{d.hidden=true;$('q-setup').hidden=false};
@@ -10256,13 +10260,14 @@ function renderPets(){
   const mood=sleepy();
   if(!selP||!g.pets.find(p=>p.uid===selP))selP=g.partner||(g.pets[0]&&g.pets[0].uid)||null;
   const order=['UR','SSR','SR','R','G','N'];
-  const eggN=g.pets.filter(p=>!stageOf(p)).length;$('p-list').innerHTML=g.pets.length?(eggN?'<p class="eggbar">🥚 有 <b>'+eggN+'</b> 顆蛋等著孵化！點蛋，再按「餵飼料」就會孵出來。</p>':'')+g.pets.slice().sort((a,b)=>(!stageOf(a)?0:1)-(!stageOf(b)?0:1)||order.indexOf(SPM[a.sp].r)-order.indexOf(SPM[b.sp].r)||b.gp-a.gp).map(p=>{const sp=SPM[p.sp],st=stageOf(p);return '<button type="button" class="pc'+(st?'':' egg')+'" data-p="'+p.uid+'" aria-pressed="'+(p.uid===selP)+'"><div class="st">No.'+String(sp.no).padStart(4,'0')+'</div>'+petDoll(p,96,st?mood:0)+'<div><span class="rar r'+sp.r+'">'+sp.r+'</span>'+(p.uid===g.partner?' <span class="st">夥伴</span>':'')+'</div><div class="nm">'+esc(petName(p))+'</div>'+(st?'':'<div><span class="eggtag">🥚 待孵化・要餵飼料</span></div>')+'<div class="st">Lv.'+petLv(p)+'・'+STG[st]+'・'+sp.t+'</div></button>'}).join(''):'<p class="hint">還沒有寵物。先到寵物頁選一顆新手蛋吧！</p>';
-  $('p-list').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{selP=b.dataset.p;renderPets();$('p-detail').scrollIntoView({behavior:'smooth',block:'nearest'})});
+  const eggN=g.pets.filter(p=>!stageOf(p)).length;const PL=$('p-list'),px=PL.scrollLeft;$('p-egg').innerHTML=eggN?'<p class="eggbar">🥚 有 <b>'+eggN+'</b> 顆蛋等著孵化！點蛋，再按「餵飽」就會慢慢孵出來。</p>':'';
+  PL.innerHTML=g.pets.length?g.pets.slice().sort((a,b)=>(!stageOf(a)?0:1)-(!stageOf(b)?0:1)||order.indexOf(SPM[a.sp].r)-order.indexOf(SPM[b.sp].r)||b.gp-a.gp).map(p=>{const sp=SPM[p.sp],st=stageOf(p),ev=st>0&&st<3&&rawStage(p)>st;return '<button type="button" class="pmini'+(st?'':' egg')+'" data-p="'+p.uid+'" aria-pressed="'+(p.uid===selP)+'"><em class="rar r'+sp.r+'">'+sp.r+'</em>'+petSVG(sp,st,st?mood:0)+'<span>'+esc(petName(p))+'</span><small>'+(st?'Lv.'+petLv(p):'待孵化')+(p.uid===g.partner?' ❤':'')+'</small>'+(ev?'<i class="nb">可進化</i>':'')+'</button>'}).join(''):'<p class="hint">還沒有寵物。到「抽蛋」抽一顆吧！</p>';PL.scrollLeft=px;
+  PL.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{selP=b.dataset.p;renderPets()});renderEx();
   const p=g.pets.find(x=>x.uid===selP);
   if(p){const sp=SPM[p.sp],st=stageOf(p),T=thr(p),lo=st?T[st-1]:0,hi=st<3?T[st]:T[2],pct=st<3?Math.round((p.gp-lo)/(hi-lo)*100):100;
     const moodTxt=st===0?'蛋在等你餵飼料，餵到 '+T[0]+' 點就會孵化。':mood===2?'牠睡著了……做一次測驗叫醒牠吧！':mood===1?'牠有點想你，今天去做一次測驗吧。':'牠今天很開心！';
-    $('p-detail').innerHTML='<div class="card pdet"><div class="dollbox">'+petDoll(p,150,st?mood:0)+'</div>'+'<div><div><span class="rar r'+sp.r+'">'+sp.r+' '+RN[sp.r]+'</span> <span class="tag">'+sp.t+'屬性</span> <span class="tag">'+STG[st]+'</span> <span class="tag">Lv.'+petLv(p)+'</span></div><h3 style="margin-top:8px;font-size:24px">'+esc(petName(p))+'</h3><div class="hint" style="margin:2px 0 8px">No.'+String(sp.no).padStart(4,'0')+'・進化路線：'+sp.n.join(' → ')+'</div><div style="margin:0 0 8px">'+skillsOf(sp).map((k,i)=>'<div>'+(st>=i+1?'✅':'🔒')+' <b>小技能'+(i+1)+'「'+k.name+'」</b>：'+k.desc+(st>=i+1?'':'（'+STG[i+1]+'解鎖）')+'</div>').join('')+'<div>'+(st>=3?'🌟':'🔒')+' <b>絕招「'+ultOf(sp).name+'」</b>：'+ultOf(sp).desc+(st>=3?'':'（'+STG[3]+'解鎖）')+'</div>'+(st?'　<span class="tag">戰鬥力 '+petPower(p)+'</span>':'　<span class="tag">孵化後才能出戰</span>')+'</div><div class="gp"><i style="width:'+pct+'%"></i></div><div class="hint" style="margin:0">'+(st===0?'成長 '+p.gp+' / '+hi+'，還要 '+Math.ceil((hi-p.gp)/10)+' 個飼料孵化':st<3?(rawStage(p)>st?'✨ 可以進化了！需要 '+evoNeed(p)+' 個'+STONE.s2.n+'（你有 '+inv().s2+' 個）':'成長 '+p.gp+' / '+hi+'，再 '+Math.ceil((hi-p.gp)/10)+' 個飼料，加上 '+evoNeed(p)+' 個'+STONE.s2.n+'就能進化'):'已經是完全體！')+'　'+(petLv(p)<PMAX?'再 '+Math.ceil((lvGp(petLv(p)+1)-p.gp)/10)+' 個飼料升到 Lv.'+(petLv(p)+1):'已經滿級 Lv.'+PMAX)+'</div><p style="margin:10px 0">'+moodTxt+'</p><div class="hint" style="margin:0 0 4px">🍎 今天還能吃 <b>'+feedLeft(p)+'</b> 個（每天最多 '+FEEDCAP+' 個）</div><div class="gp" style="margin-bottom:10px"><i style="width:'+Math.round((FEEDCAP-feedLeft(p))/FEEDCAP*100)+'%;background:linear-gradient(90deg,#ffd08a,#f0883e)"></i></div><div class="eqslots">'+SLOTS.map(k=>{const e=eqOf(p,k);return '<label class="eqsl"><span class="eqsi">'+(e?eqImgE(e):'<span class="eqe">'+EQK[k][0]+'</span>')+'</span><span class="eqst"><b>'+SLOTN[k]+'</b><select data-slot="'+k+'" class="btn"></select></span></label>'}).join('')+'</div><div class="row">'+(st>0&&st<3&&rawStage(p)>st?'<button class="pri" id="pev">✨ 進化</button>':'')+'<button class="pri" id="f1"'+(g.food<1||feedLeft(p)<1?' disabled':'')+'>餵 1 個 🍎</button><button id="f5"'+(g.food<1||feedLeft(p)<1?' disabled':'')+'>餵 5 個</button>'+(p.uid!==g.partner?'<button id="pt">設為夥伴</button>':'')+(st?'<button id="ptm">'+(team().includes(p)?'✓ 已在出戰隊伍（點一下移出）':'⚔️ 加入出戰隊伍')+'</button>':'')+'<button id="nm">取名字</button></div></div></div><div class="card" style="margin-top:12px">'+storyHTML(sp,st)+'</div>';
-    $('f1').onclick=()=>feed(p.uid,1);$('f5').onclick=()=>feed(p.uid,5);if($('pev'))$('pev').onclick=()=>evolve(p.uid);
+    $('p-detail').innerHTML='<div class="card pdet"><div class="dollbox">'+petDoll(p,150,st?mood:0)+'</div>'+'<div><div><span class="rar r'+sp.r+'">'+sp.r+' '+RN[sp.r]+'</span> <span class="tag">'+sp.t+'屬性</span> <span class="tag">'+STG[st]+'</span> <span class="tag">Lv.'+petLv(p)+'</span>'+(st?' <span class="tag">戰鬥力 '+petPower(p).toLocaleString()+'</span>':' <span class="tag">孵化後才能出戰</span>')+'</div><h3 style="margin-top:8px;font-size:24px">'+esc(petName(p))+'</h3><div class="hint" style="margin:2px 0 8px">No.'+String(sp.no).padStart(4,'0')+'・進化路線：'+sp.n.join(' → ')+'</div><details class="pskl"><summary>技能和絕招</summary>'+skillsOf(sp).map((k,i)=>'<div>'+(st>=i+1?'✅':'🔒')+' <b>小技能'+(i+1)+'「'+k.name+'」</b>：'+k.desc+(st>=i+1?'':'（'+STG[i+1]+'解鎖）')+'</div>').join('')+'<div>'+(st>=3?'🌟':'🔒')+' <b>絕招「'+ultOf(sp).name+'」</b>：'+ultOf(sp).desc+(st>=3?'':'（'+STG[3]+'解鎖）')+'</div>'+'</details><div class="gp"><i style="width:'+pct+'%"></i></div><div class="hint" style="margin:0">'+(st===0?'成長 '+p.gp+' / '+hi+'，還要 '+Math.ceil((hi-p.gp)/10)+' 個飼料孵化':st<3?(rawStage(p)>st?'✨ 可以進化了！需要 '+evoNeed(p)+' 個'+STONE.s2.n+'（你有 '+inv().s2+' 個）':'成長 '+p.gp+' / '+hi+'，再 '+Math.ceil((hi-p.gp)/10)+' 個飼料，加上 '+evoNeed(p)+' 個'+STONE.s2.n+'就能進化'):'已經是完全體！')+'　'+(petLv(p)<PMAX?'再 '+Math.ceil((lvGp(petLv(p)+1)-p.gp)/10)+' 個飼料升到 Lv.'+(petLv(p)+1):'已經滿級 Lv.'+PMAX)+'</div><p style="margin:10px 0">'+moodTxt+'</p><div class="hint" style="margin:0 0 4px">🍎 今天還能吃 <b>'+feedLeft(p)+'</b> 個（每天最多 '+FEEDCAP+' 個）</div><div class="gp" style="margin-bottom:10px"><i style="width:'+Math.round((FEEDCAP-feedLeft(p))/FEEDCAP*100)+'%;background:linear-gradient(90deg,#ffd08a,#f0883e)"></i></div><div class="eqslots">'+SLOTS.map(k=>{const e=eqOf(p,k);return '<label class="eqsl"><span class="eqsi">'+(e?eqImgE(e):'<span class="eqe">'+EQK[k][0]+'</span>')+'</span><span class="eqst"><b>'+SLOTN[k]+'</b><select data-slot="'+k+'" class="btn"></select></span></label>'}).join('')+'</div><div class="row">'+(st>0&&st<3&&rawStage(p)>st?'<button class="pri" id="pev">✨ 進化</button>':'')+'<button id="f1"'+(g.food<1||feedLeft(p)<1?' disabled':'')+'>餵 1 個 🍎</button><button class="pri" id="f5"'+(g.food<1||feedLeft(p)<1?' disabled':'')+'>'+(feedLeft(p)<1?'今天吃飽了':'餵飽 ×'+Math.max(1,Math.min(g.food,feedLeft(p))))+'</button><button id="fall">🍖 全部餵飽</button>'+(p.uid!==g.partner?'<button id="pt">設為夥伴</button>':'')+(st?'<button id="ptm">'+(team().includes(p)?'✓ 出戰中（點一下移出）':'⚔️ 加入出戰隊伍')+'</button>':'')+'<button id="nm">取名字</button></div></div></div><details class="card stbox"><summary>📖 牠的故事</summary>'+storyHTML(sp,st)+'</details>';
+    $('f1').onclick=()=>feed(p.uid,1);$('f5').onclick=()=>feed(p.uid,FEEDCAP);$('fall').onclick=feedAll;{const D=document.querySelector('#p-detail .dollbox');if(D){D.onclick=()=>patPet(p);D.title='摸摸牠'}}if($('pev'))$('pev').onclick=()=>evolve(p.uid);
     {const I=inv();document.querySelectorAll('#p-detail [data-slot]').forEach(sel=>{const k=sel.dataset.slot,cur=eqOf(p,k),free=I.eq.filter(e=>e.k===k&&!wornBy(e.id)).sort((a,b)=>b.t-a.t||(b.pl||0)-(a.pl||0));sel.innerHTML='<option value="">（空）</option>'+(cur?'<option value="'+cur.id+'" selected>'+eqName(cur)+'（'+eqDesc(cur)+'）</option>':'')+free.map(e=>'<option value="'+e.id+'">'+eqName(e)+'（'+eqDesc(e)+'）</option>').join('');sel.onchange=()=>{const m=eqMap(p);if(sel.value)m[k]=sel.value;else delete m[k];save();renderPets();try{sfxBurst()}catch(x){}}})}
     if($('pt'))$('pt').onclick=()=>{g.partner=p.uid;save();renderPets()};if($('ptm'))$('ptm').onclick=async()=>{await teamToggle(p.uid);renderPets()};
     $('nm').onclick=async()=>{const v=await uiPrompt('幫牠取名字（最多 8 個字，空白就用原本的名字）',p.nick||'');if(v===null)return;p.nick=v.trim().slice(0,8);save();renderPets()};
@@ -10500,23 +10505,23 @@ function mixTxt(m){return ['基礎','進階','競賽'].map((n,i)=>m[i]?n+' '+m[i
 function bossLv(){return state.g.boss||1}
 let bSort='pw';
 function setTeam(cur){state.g.team=cur.slice(0,3);state.g.tmset=1;save();if(typeof renderBoss==='function')renderBoss()}
-function autoTeam(){const g=state.g,bsp=bossSpecies(bossLv());return g.pets.filter(p=>stageOf(p)>0).sort((a,b)=>petPower(b)*typeMul(SPM[b.sp].t,bsp.t)-petPower(a)*typeMul(SPM[a.sp].t,bsp.t)).slice(0,3).map(p=>p.uid)}
+function autoTeam(){const g=state.g,bsp=bossSpecies(bSel());return g.pets.filter(p=>stageOf(p)>0).sort((a,b)=>petPower(b)*typeMul(SPM[b.sp].t,bsp.t)-petPower(a)*typeMul(SPM[a.sp].t,bsp.t)).slice(0,3).map(p=>p.uid)}
 async function teamToggle(u){const g=state.g;let cur=team().map(p=>p.uid);if(cur.includes(u)){cur=cur.filter(x=>x!==u)}else{if(cur.length>=3){await uiAlert('隊伍已經有 3 隻了。\n先在上面的隊伍格子按「✕ 移出」一隻，再加入新的。');return}cur.push(u)}setTeam(cur)}
 function renderBoss(){
   cardRefund();
-  const g=state.g,L=bossLv(),bp=bossPower(L),bsp=bossSpecies(L);
+  const g=state.g,L=bSel(),rpl=L<bossLv(),bp=bossPower(L),bsp=bossSpecies(L);renderMap();
   const t=team(),ts=teamStats(t);
   const eff=Math.round(bp*(1-ts.weaken/100));
   const wp=t.length?simWin(t,L,.8):0,wp9=t.length?simWin(t,L,.9):0,cc=wp>=60?'ok-t':wp>=25?'':'bad-t';
   const hatched=g.pets.filter(p=>stageOf(p)>0).sort((a,b)=>bSort==='ty'?(typeMul(SPM[b.sp].t,bsp.t)-typeMul(SPM[a.sp].t,bsp.t))||petPower(b)-petPower(a):bSort==='lv'?petLv(b)-petLv(a):petPower(b)-petPower(a));
-  $('b-head').innerHTML='<div class="pdet"><div style="filter:drop-shadow(0 0 10px rgba(200,60,60,.45))">'+petSVG(bsp,3,0)+'</div><div><span class="tag">第 '+L+' 關</span> <span class="rar rSSR">BOSS</span><h3 style="font-size:24px;margin:8px 0 4px">暴走的'+bsp.n[2]+'</h3><div class="hint" style="margin:0 0 6px">BOSS 屬性：<b>'+bsp.t+'</b>　怕：<b class="ok-t">'+(weakTo(bsp.t).join('、')||'無')+'</b>（克制傷害 ×1.5，被克 ×0.7）</div><div class="chips"><span class="chip">⚔️ BOSS 戰鬥力 <b>'+bp.toLocaleString()+'</b>'+(ts.weaken?'（削弱後 '+eff.toLocaleString()+'）':'')+'</span><span class="chip">💰 打贏得 <b>'+(CASH_STEP*L)+'</b> 元現金券</span><span class="chip">📝 題目難度：'+mixTxt(bossMix(L))+'</span></div>'+(L===1?'<p class="hint" style="margin:8px 0 0">💡 第 1 關：把新手寵物餵到 Lv.10 左右（每天每隻餵滿 '+FEEDCAP+' 個飼料），認真練習大約 2 天就很有機會打贏！第 2 關開始會變很強，要 3 隻寵物一起養到 Lv.25 左右。</p>':'')+'</div></div>';
+  $('b-head').innerHTML='<div class="pdet"><div style="filter:drop-shadow(0 0 10px rgba(200,60,60,.45))">'+petSVG(bsp,3,0)+'</div><div><span class="tag">第 '+L+' 關</span> <span class="rar rSSR">BOSS</span><h3 style="font-size:24px;margin:8px 0 4px">暴走的'+bsp.n[2]+'</h3><div class="hint" style="margin:0 0 6px">BOSS 屬性：<b>'+bsp.t+'</b>　怕：<b class="ok-t">'+(weakTo(bsp.t).join('、')||'無')+'</b></div><div class="chips"><span class="chip">⚔️ BOSS 戰鬥力 <b>'+bp.toLocaleString()+'</b>'+(ts.weaken?'（削弱後 '+eff.toLocaleString()+'）':'')+'</span>'+(rpl?'':'<span class="chip">💰 打贏得 <b>'+(CASH_STEP*L)+'</b> 元現金券</span>')+'<span class="chip">📝 題目難度：'+mixTxt(bossMix(L))+'</span></div>'+(rpl?repInfo(L):'')+(L===1&&!rpl?'<p class="hint" style="margin:8px 0 0">💡 第 1 關：把新手寵物餵到 Lv.10 左右（每天每隻餵滿 '+FEEDCAP+' 個飼料），認真練習大約 2 天就很有機會打贏！第 2 關開始會變很強，要 3 隻寵物一起養到 Lv.25 左右。</p>':'')+'</div></div>';
   const slot=i=>{const p=t[i];if(!p)return '<div class="tm-s empty"><span class="no">'+(i+1)+'號</span><div style="font-size:28px">＋</div>空位<br>從下面點寵物加入</div>';const sp=SPM[p.sp];return '<div class="tm-s"><span class="no">'+(i+1)+'號</span><button type="button" class="x" data-rm="'+p.uid+'" aria-label="移出">✕ 移出</button>'+petDoll(p,90)+'<div class="nm">'+esc(petName(p))+'</div><div class="st">Lv.'+petLv(p)+'・戰鬥力 '+petPower(p).toLocaleString()+'</div><div class="st">'+sp.t+'・'+mulTag(typeMul(sp.t,bsp.t))+'</div></div>'};
   const pct=Math.min(100,Math.round(ts.power/Math.max(1,eff)*100));
-  $('b-tm').innerHTML='<div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">⚔️ 出戰隊伍 <span class="tag">'+t.length+' / 3</span></h3><div class="row" style="gap:6px"><button type="button" id="tm-auto">⚡ 自動組最強隊</button><button type="button" id="tm-clr"'+(t.length?'':' disabled')+'>清空</button></div></div><div class="tm-slots">'+[0,1,2].map(slot).join('')+'</div>'+(t.length?'<div class="hint" style="margin:6px 0 0">隊伍戰鬥力 <b>'+ts.power.toLocaleString()+'</b>　vs　BOSS <b>'+eff.toLocaleString()+'</b></div><div class="tm-vs"><i style="width:'+pct+'%"></i></div><p style="margin:4px 0 0">預估勝率：<b class="'+cc+'">'+wp+'%（答對 8 成）、'+wp9+'%（答對 9 成）</b></p>':'<p class="hint" style="margin:6px 0 0">'+(hatched.length?'點下面的寵物加入隊伍，或按「⚡ 自動組最強隊」。':'還沒有孵化的寵物，先去「寵物」頁餵蛋孵化。')+'</p>')+'<div class="row gobar"><button class="pri" id="b-go"'+(t.length?'':' disabled')+'>開始挑戰</button></div>';
+  $('b-tm').innerHTML='<div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">⚔️ 出戰隊伍 <span class="tag">'+t.length+' / 3</span></h3><div class="row" style="gap:6px"><button type="button" id="tm-auto">⚡ 自動組最強隊</button><button type="button" id="tm-clr"'+(t.length?'':' disabled')+'>清空</button></div></div><div class="tm-slots">'+[0,1,2].map(slot).join('')+'</div>'+(t.length?'<div class="hint" style="margin:6px 0 0">隊伍戰鬥力 <b>'+ts.power.toLocaleString()+'</b>　vs　BOSS <b>'+eff.toLocaleString()+'</b></div><div class="tm-vs"><i style="width:'+pct+'%"></i></div><p style="margin:4px 0 0">預估勝率：<b class="'+cc+'">'+wp+'%（答對 8 成）、'+wp9+'%（答對 9 成）</b></p>':'<p class="hint" style="margin:6px 0 0">'+(hatched.length?'點下面的寵物加入隊伍，或按「⚡ 自動組最強隊」。':'還沒有孵化的寵物，先去「寵物」頁餵蛋孵化。')+'</p>')+'<div class="row gobar"><button class="pri" id="b-go"'+(t.length&&(!rpl||rpLeft()>0)?'':' disabled')+'>'+(rpl?(rpLeft()>0?'重打第 '+L+' 關（今天剩 '+rpLeft()+' 次）':'今天重打次數用完了'):'挑戰第 '+L+' 關')+'</button></div>';
   $('b-tm').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>teamToggle(b.dataset.rm));
   $('tm-auto').onclick=()=>{const a=autoTeam();if(!a.length){uiAlert('還沒有孵化的寵物。');return}setTeam(a)};
   $('tm-clr').onclick=()=>setTeam([]);
-  if($('b-go'))$('b-go').onclick=()=>startBattle();renderReplay();
+  if($('b-go'))$('b-go').onclick=()=>startBattle(rpl?L:0);$('b-rep').hidden=true;
   $('b-sort').innerHTML=hatched.length?'<span class="hint" style="margin:0">排序：</span>'+[['pw','戰鬥力高→低'],['ty','克制 BOSS 優先'],['lv','等級高→低']].map(([k,n])=>'<button type="button" data-so="'+k+'" aria-pressed="'+(bSort===k)+'">'+n+'</button>').join(''):'';
   $('b-sort').querySelectorAll('[data-so]').forEach(b=>b.onclick=()=>{bSort=b.dataset.so;renderBoss()});
   const MAXL=60;
@@ -10565,7 +10570,7 @@ function cbNew(t,L){const ts=teamStats(t),bp=Math.round(bossPower(L)*(1-ts.weake
   return S}
 function cbPet(c){return state.g.pets.find(p=>p.uid===c.uid)}
 function cbSummon(S,c){const p=cbPet(c);if(!p||S.field.length>=3)return false;S.hand.splice(S.hand.indexOf(c),1);S.field.push({p,hp:pHP(p),max:pHP(p)});return true}
-function cbAtkOf(S,f){return petPower(f.p)*(1+S.ts.atk/100)*typeMul(SPM[f.p.sp].t,S.bty)}
+function cbAtkOf(S,f){return petPower(f.p)*(1+S.ts.atk/100)*typeMul(SPM[f.p.sp].t,S.bty)*windMul(S,SPM[f.p.sp].t)}
 function cbPlay(S,c){/* 回傳說明文字，無法出牌回傳 null */
   if(c.k==='pet'){return cbSummon(S,c)?'召喚 '+esc(petName(cbPet(c)))+' 上場！':null}
   const d=SKC[c.k];S.hand.splice(S.hand.indexOf(c),1);
@@ -10608,7 +10613,7 @@ function cbAuto(S){const h=S.hand;const pet=h.filter(c=>c.k==='pet').sort((a,b)=
   if((S.lp<S.lpMax*.5||S.field.some(f=>f.hp<f.max*.4))&&has('heal'))return has('heal');
   if(!S.traps.length&&(has('mirror')||has('guard')))return has('mirror')||has('guard');if(has('pow')&&S.field.length)return has('pow');return null}
 function simWin(t,L,acc,n){n=n||300;if(!t.length)return 0;let w=0;const turns=CB.turns;
-  for(let k=0;k<n;k++){const S=cbNew(t,L);
+  for(let k=0;k<n;k++){const S=cbNew(t,L);S.rep=L<bossLv();
     for(let i=0;i<turns&&S.hp>0&&S.lp>0;i++){if(i)cbDraw(S);const chg=isChg(i),ok=chg?Math.random()<acc:true;
       if(ok){S.streak++;S.en=Math.min(3,S.en+1);const c=cbAuto(S);if(c)cbPlay(S,c);const f=cbBestUlt(S);if(f&&S.hp>0){if(Math.random()<acc)cbUlt(S,f);else{S.en=0;S.deb=1;S.streak=0}}}else S.streak=0;
       cbAttack(S,ok,chg);if(ok&&S.ts.heal<99&&S.streak%S.ts.heal===0)S.field.forEach(f=>f.hp=Math.min(f.max,f.hp+Math.round(f.max*.3)));
@@ -10623,8 +10628,8 @@ function cCard(c,opt){opt=opt||{};const dis=opt.dis?' disabled':'',btn=opt.btn;
 function fCard(f,j){const sp=SPM[f.p.sp],r=f.hp/f.max;return '<div class="ccard fld" id="tp'+j+'" style="--cc:'+typeCol(sp.t)+'"><div class="art">'+petDoll(f.p,58)+'</div><div class="nm">'+esc(petName(f.p))+'</div><div class="hpb"><i style="width:'+Math.round(r*100)+'%;background:'+(r>.5?'#4cb860':r>.25?'#f5b400':'#e5534b')+'"></i></div><div class="stt"><span>⚔️'+Math.round(cbAtkOf(bt,f)).toLocaleString()+'</span><span>❤️'+f.hp+'</span></div><div class="ty">'+mulTag(typeMul(sp.t,bt.bty))+'</div></div>'}
 function mCard(m){const r=m.hp/m.max;return '<div class="ccard min"><div class="art">'+petSVG(bt.bsp,1,0)+'</div><div class="nm">小弟 #'+m.id+'</div><div class="hpb"><i style="width:'+Math.round(r*100)+'%;background:#e5534b"></i></div><div class="stt"><span>⚔️'+m.atk.toLocaleString()+'</span><span>❤️'+m.hp.toLocaleString()+'</span></div></div>'}
 function cbBoard(){const S=bt,q=S.cur;const lr=S.lp/S.lpMax;
-  $('bf-top').innerHTML='<div class="cb-zone en"><div class="cb-lab">👹 BOSS 場地</div><div class="cb-row"><div class="ccard boss"><div class="art bbox" id="bf-boss">'+petSVG(S.bsp,3,0)+'</div><div class="nm">第 '+S.L+' 關・暴走的'+S.bsp.n[2]+'</div><div class="ty">'+S.bty+'屬性</div></div>'+(S.mins.length?S.mins.map(mCard).join(''):'<div class="cslot">（沒有小弟）</div>')+'</div><div class="hint" style="margin:4px 0 2px">BOSS 血量 '+Math.max(0,Math.round(S.hp)).toLocaleString()+' / '+S.max.toLocaleString()+'</div>'+bar(S.hp,S.max)+'</div>'+
-  '<div class="cb-zone me"><div class="cb-lab">🧒 我的場地 <span class="tag">場上最多 3 隻</span>'+(S.traps.length?' <span class="tag">🂠 蓋著 '+S.traps.length+' 張陷阱</span>':'')+(S.shield?' <span class="tag">🛡️ 護盾 ×'+S.shield+'</span>':'')+'</div><div class="cb-row">'+[0,1,2].map(j=>S.field[j]?fCard(S.field[j],j):'<div class="cslot">空位</div>').join('')+'</div><div class="hint" style="margin:4px 0 2px">❤️ 我的生命值 '+S.lp.toLocaleString()+' / '+S.lpMax.toLocaleString()+'（場上沒有寵物時，攻擊會直接打到生命值）</div><div class="gp" style="height:12px"><i style="width:'+Math.round(lr*100)+'%;background:linear-gradient(90deg,#8fd3a0,#2e8b57)"></i></div></div>'+
+  $('bf-top').innerHTML='<div class="cb-zone en"><div class="cb-lab">👹 BOSS 場地</div><div class="cb-row"><div class="ccard boss"><div class="art bbox" id="bf-boss">'+petSVG(S.bsp,3,0)+'</div><div class="nm">第 '+S.L+' 關・暴走的'+S.bsp.n[2]+'</div><div class="ty">'+S.bty+'屬性</div></div>'+(S.mins.length?S.mins.map(mCard).join(''):'')+'</div><div class="hint" style="margin:4px 0 2px">BOSS 血量 '+Math.max(0,Math.round(S.hp)).toLocaleString()+' / '+S.max.toLocaleString()+'</div>'+bar(S.hp,S.max)+'</div>'+
+  '<div class="cb-zone me"><div class="cb-lab">🧒 我的隊伍'+(S.traps.length?' <span class="tag">🂠 蓋著 '+S.traps.length+' 張陷阱</span>':'')+(S.shield?' <span class="tag">🛡️ 護盾 ×'+S.shield+'</span>':'')+'</div><div class="cb-row">'+[0,1,2].map(j=>S.field[j]?fCard(S.field[j],j):'<div class="cslot">空位</div>').join('')+'</div><div class="hint" style="margin:4px 0 2px">❤️ 我的生命值 '+S.lp.toLocaleString()+' / '+S.lpMax.toLocaleString()+'</div><div class="gp" style="height:12px"><i style="width:'+Math.round(lr*100)+'%;background:linear-gradient(90deg,#8fd3a0,#2e8b57)"></i></div></div>'+
   '<div class="hint" style="margin-top:6px">第 '+(S.i+1)+' / '+S.qs.length+' 回合'+(S.streak>1?'　🔥 連擊 '+S.streak:'')+'　⚡ 氣 '+'●'.repeat(S.en)+'○'.repeat(3-S.en)+(q&&q.app?'　應用題':'')+'</div>';cbHand()}
 function cbHand(){const S=bt,can=S.phase==='play'&&S.ok&&!S.played;const el=$('bf-hand');if(!el)return;
   const ub=S.phase==='play'&&S.ok?cbUltBar():'';el.innerHTML=ub||'<p class="hint" style="margin:0">⚡ 每回合累積 1 格氣，集滿 3 格就能放絕招（要答 1 題競賽題）。</p>';
@@ -10652,7 +10657,7 @@ function startBattle(Lr){
 function bar(v,m){return '<div class="gp" style="height:16px"><i style="width:'+Math.max(0,Math.round(v/m*100))+'%;background:linear-gradient(90deg,#f6a6a0,#e5534b)"></i></div>'}
 function topBar(){cbBoard()}
 function showBQ(){/* 回合開始：一般回合直接出牌攻擊；BOSS 蓄力回合先答競賽題 */
-  const S=bt;S.ok=false;S.played=0;S.playTxt='';S.ultTxt='';S.choice=null;S.drew=null;S.cur=null;
+  const S=bt;S.ok=false;S.wait=0;S.played=0;S.playTxt='';S.ultTxt='';S.choice=null;S.drew=null;S.cur=null;
   if(S.i>0)S.drew=cbDraw(S);
   const chg=isChg(S.i);
   let pre=(sumTurns(S.L).includes(S.i)&&S.mins.length<CB.minMax?'<div class="chg">👹 BOSS 準備補召喚小弟！小弟會擋在 BOSS 前面，我方攻擊會先打到小弟。</div>':'');
@@ -10662,7 +10667,7 @@ function showBQ(){/* 回合開始：一般回合直接出牌攻擊；BOSS 蓄力
   S.ok=true;S.streak++;S.en=Math.min(3,S.en+1);S.phase='play';
   $('bf-q').innerHTML='⚔️ 第 '+(S.i+1)+' 回合：'+(S.en>=3?'氣滿了！可以先放<b>絕招</b>（要答 1 題競賽題），':'')+'按「⚔️ 攻擊！」讓寵物一起攻擊';$('bf-q').classList.remove('zy');
   $('bf-form').innerHTML='';$('bf-fb').innerHTML=pre;
-  $('bf-go').textContent='⚔️ 攻擊！';$('bf-go').disabled=false;cbBoard();
+  $('bf-go').textContent='⚔️ 攻擊！';$('bf-go').disabled=false;cbBoard();autoTick(900);
 }
 function askQ(q,pre){const S=bt;S.cur=q;S.phase='q';S.choice=null;cbBoard();
   $('bf-q').innerHTML=zyQ(q,q.q);$('bf-q').classList.toggle('zy',zyUse(q));
@@ -10689,7 +10694,7 @@ function bSubmit(){
   const ok=check(q,vals);$('bf-form').querySelectorAll('input,button').forEach(x=>x.disabled=true);
   S.asked.push(q);if(ok)S.right++;else S.log.push(q.tag);
   const expl='<div style="margin-top:6px"'+(zyUse(q)?' class="zy"':'')+'>'+zyQ(q,q.exp)+'</div>';
-  S.phase='play';
+  S.phase='play';S.wait=1;
   if(S.qk==='chg'){S.ok=ok;if(ok){S.streak++;S.en=Math.min(3,S.en+1)}else S.streak=0;
     $('bf-fb').innerHTML=(ok?'<div class="fb ok"><b class="ok-t">答對了！閃避準備完成！</b> 氣滿了也可以放絕招，再按「⚔️ 攻擊」反擊。':'<div class="fb no"><b class="bad-t">答錯了，正確答案是 '+ansText(q)+'。</b> 這回合不能攻擊，只能防守。')+expl+'</div>';
     $('bf-go').textContent=ok?'⚔️ 攻擊！':'🛡️ 防守，換 BOSS 回合'}
@@ -10711,9 +10716,9 @@ function cbResolve(){const S=bt,i=S.i,chg=isChg(i),ok=S.ok,nm=p=>esc(petName(p))
   $('bf-fb').insertAdjacentHTML('beforeend','<div class="fb"><div class="tl me"><span class="who">🧒 我方</span>'+(S.playTxt?'🃏 '+S.playTxt+'<br>':'')+(S.ultTxt?S.ultTxt+'<br>':'')+me+'</div>'+heal+(S.hp>0?'<div class="tl bs"><span class="who">👹 敵方</span>'+(evTxt||'—')+'</div>':'<div class="tl me">🎉 BOSS 被打倒了！</div>')+(S.lp<=0?'<div class="bad-t">我的生命值歸零了……</div>':'')+'</div>');
   S.phase='res';cbBoard();turnBanner('me',ok?'⚔️ 我方攻擊！':'🛡️ 防守回合');
   if(S.hp>0&&ev.length)setTimeout(()=>{turnBanner('bs',chg&&!ok?'👹 BOSS 蓄力大招「'+SKW[S.bty]+'爆發」！':ev.some(e=>e.sum)?'👹 BOSS 召喚小弟！':'👹 敵方的回合！');const b=$('bf-boss');if(b){b.classList.remove('lunge','charging');void b.offsetWidth;b.classList.add('lunge')}const f=$('b-fight');if(chg&&!ok&&f){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}},750);
-  const end=S.hp<=0||S.lp<=0||S.i+1>=S.qs.length;$('bf-go').textContent=end?'看結果':'下一回合';$('bf-go').disabled=false;$('bf-go').focus()}
+  const end=S.hp<=0||S.lp<=0||S.i+1>=S.qs.length;$('bf-go').textContent=end?'看結果':'下一回合';$('bf-go').disabled=false;$('bf-go').focus({preventScroll:true});S.wait=0;autoTick(end?1500:2100)}
 function endBattle(){
-  bt.done=true;const g=state.g,win=bt.hp<=0,L=bt.L;
+  clearTimeout(bAT);bt.done=true;const g=state.g,win=bt.hp<=0,L=bt.L,stH=win?starWin(bt):'';
   const gx=bt.right*20+Math.min(bt.i+1,CB.turns)*4;g.xp+=gx;
   const day=ymd(new Date());if(!g.days.includes(day))g.days=g.days.concat(day).slice(-400);
   state.seen=state.seen.concat(bt.asked.map(q=>q.k)).slice(-5000);
@@ -10723,19 +10728,98 @@ function endBattle(){
     if(bc&&rbp)bc=Math.round(bc*(1+rbp/100));if(bc)g.coin=(g.coin||0)+bc;
     const dh='<p>⛏️ 掉落材料：<b>'+dropTxt(dr)+'</b>'+(rbp?' <span class="tag">🏆 排行榜加成 +'+rbp+'%</span>':'')+'（到寵物頁的鐵匠鋪打造、強化裝備）</p>'+(bc?'<p>🪙 打贏獎勵：<b>+'+bc+' 金幣</b>'+(bt.rep?'（重打每天前 3 場有金幣，今天第 '+g.bcn+' 場）':'（第一次打贏這一關）')+'</p>':bcCap?'<p class="hint">🪙 今天重打的金幣已拿滿 3 場，明天再來。材料還是照掉。</p>':'');
     if(bt.rep){let ch='';if(false){const ks=Object.keys(SKC),w=ks.map(k=>1/SKC[k].p),tw=w.reduce((a,b)=>a+b,0);let r=Math.random()*tw,ck=ks[0];for(let i=0;i<ks.length;i++){if(r<w[i]){ck=ks[i];break}r-=w[i]}const C=cardsOf();C[ck]=(C[ck]||0)+1;ch='<p>🃏 還掉了一張技能卡：<b>'+SKC[ck].ic+' '+SKC[ck].n+'</b>！</p>'}
-      html='<h3>🎉 重打第 '+L+' 關成功！</h3><div class="pop" style="font-size:56px">⛏️</div>'+dh+ch+'<div class="rw"><span>⭐ 經驗 +'+gx+'</span></div>'}
+      html='<h3>🎉 重打第 '+L+' 關成功！</h3>'+stH+dh+ch+'<div class="rw"><span>⭐ 經驗 +'+gx+'</span></div>'}
     else{const amt=CASH_STEP*L;g.vouchers=(g.vouchers||[]).concat({id:Date.now().toString(36),lv:L,amt,d:day,paid:false});g.boss=L+1;
-    html='<h3>🎉 打贏第 '+L+' 關 BOSS！</h3><div class="pop" style="font-size:56px">💰</div><p>得到 <b>'+amt+' 元現金券</b>！請家長在「闖關」頁確認兌換。</p>'+dh+'<div class="rw"><span>⭐ 經驗 +'+gx+'</span></div><p class="hint">下一關 BOSS 戰鬥力 '+bossPower(L+1).toLocaleString()+'，獎勵 '+(CASH_STEP*(L+1))+' 元。</p>'}}
-  else html='<h3>這次沒打贏</h3><p>競賽題答對 '+bt.right+' / '+bt.asked.length+' 題，BOSS 還剩 '+Math.max(1,Math.round(bt.hp/bt.max*100))+'% 血量。</p><div class="rw"><span>⭐ 經驗 +'+gx+'</span></div><p class="hint">變強的方法：測驗考 90 分以上賺金幣，買飼料把寵物升級、進化；到鐵匠鋪打造、強化裝備；競賽題答對率更高（大招答對才能發動、BOSS 蓄力時答對才能閃避反擊）。</p>';
+    html='<h3>🎉 打贏第 '+L+' 關 BOSS！</h3>'+stH+'<p>💰 得到 <b>'+amt+' 元現金券</b>！請家長在「闖關」頁確認兌換。</p>'+dh+'<div class="rw"><span>⭐ 經驗 +'+gx+'</span></div><p class="hint">下一關 BOSS 戰鬥力 '+bossPower(L+1).toLocaleString()+'，獎勵 '+(CASH_STEP*(L+1))+' 元。</p>'}}
+  else html='<h3>這次沒打贏</h3><p>競賽題答對 '+bt.right+' / '+bt.asked.length+' 題，BOSS 還剩 '+Math.max(1,Math.round(bt.hp/bt.max*100))+'% 血量。</p><div class="rw"><span>⭐ 經驗 +'+gx+'</span></div>'+loseTips(bt)+'<div class="row lsb"><button type="button" id="ls-pet">🐾 去養寵物</button>'+(!bt.rep||rpLeft()>0?'<button type="button" id="ls-re">⚔️ 再打一次</button>':'')+'</div>';
   g.battles=(g.battles||0)+1;
   const nb=checkBadges();if(nb.length)html+='<p>'+nb.map(b=>b.i+' 新徽章：'+b.n).join('<br>')+'</p>';
   save();
-  $('b-fight').hidden=true;$('b-main').hidden=false;renderBoss();modal(html);
+  $('b-fight').hidden=true;$('b-main').hidden=false;bPick=bt.rep?L:0;renderBoss();window.scrollTo(0,0);modal(html);
+  if($('ls-pet'))$('ls-pet').onclick=()=>{$('mclose').click();location.hash='#pet'};if($('ls-re'))$('ls-re').onclick=()=>{$('mclose').click();$('b-go').click()};
 }
-$('bf-go').onclick=bSubmit;
+$('bf-go').onclick=bSubmit;$('bf-auto').onclick=()=>{bAuto=!bAuto;autoBtn();autoTick(150)};
 $('bf-form').onsubmit=e=>{e.preventDefault();bSubmit()};
 $('bf-form').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();bSubmit()}});
 $('bf-quit').onclick=async()=>{if(!await uiConfirm('現在投降這場就算輸，確定嗎？'))return;bt.lp=0;endBattle()};
+
+/* ---------- 探險隊：答對題目＝往前走一步 ---------- */
+const EXN=40,EXCAP=80,ISLE=[
+{n:'潮汐海岸',ic:'🏖️',t:['水','花'],at:0,s:[['🐚','螺旋貝殼','貝殼是軟體動物用碳酸鈣慢慢做出來的，會跟著身體一起長大。'],['🦀','蛻下的蟹殼','螃蟹長大時要脫殼，再長出更大的新殼。'],['🪸','珊瑚碎片','珊瑚是動物！它由很多小小的珊瑚蟲聚在一起長成。'],['🌊','瓶中海水','每 1 公斤海水裡，平均大約有 35 公克的鹽。'],['🐙','章魚墨水瓶','章魚有三顆心臟，血是藍色的。'],['🧭','老船長羅盤','羅盤的指針是一根小磁鐵，會指向南北方。']]},
+{n:'蕨影森林',ic:'🌳',t:['草','風'],at:3,s:[['🍄','紅點蘑菇','蘑菇不是植物，是真菌，不會行光合作用。'],['🌿','捲捲蕨葉','蕨類不會開花，靠孢子繁殖。'],['🪶','藍色羽毛','現在活著的動物裡，只有鳥類有羽毛。'],['🌰','松鼠的橡實','松鼠會把橡實埋起來過冬，忘記挖的可能會長成大樹。'],['🍁','第一片楓葉','天氣變冷，葉子裡的葉綠素變少，其他顏色就露出來了。'],['🕸️','銀色蛛絲','跟一樣重的鋼比起來，有些蜘蛛絲更強韌。']]},
+{n:'火紋山',ic:'🌋',t:['火','岩'],at:8,s:[['🪨','黑曜石','岩漿冷得太快，來不及長出結晶，就變成像玻璃的黑曜石。'],['🏺','火山灰瓶','火山灰經過長時間風化，會變成肥沃的土壤。'],['💎','山心紅寶石','紅寶石和藍寶石是同一種礦物，叫做剛玉。'],['♨️','溫泉石','地下水被地底的熱加溫，再流到地面，就是溫泉。'],['🦴','小恐龍化石','生物的遺骸被泥沙埋住，經過很久很久才會變成化石。'],['🔥','不滅火種','燃燒要三個條件：可燃物、氧氣，還有夠高的溫度。']]},
+{n:'霜白谷',ic:'🏔️',t:['冰','光'],at:14,s:[['❄️','六角雪花','水結冰時會排成六角形，所以雪花大多有六個角。'],['🧊','千年冰塊','水結成冰體積會變大，所以冰會浮在水上。'],['🐧','企鵝明信片','野生的企鵝幾乎都住在南半球。'],['🧣','雪人的圍巾','圍巾不會發熱，它是把空氣留住，讓身體的熱散得比較慢。'],['🌈','彩虹稜鏡','陽光裡有很多顏色的光，稜鏡可以把它們分開。'],['☀️','古代日晷','太陽的位置改變，影子也跟著移動，古人用它看時間。']]},
+{n:'雷鳴高原',ic:'🌩️',t:['電','鋼'],at:20,s:[['⚡','雷擊砂管','閃電打到沙地，高溫會把沙子熔成像玻璃的管子。'],['🔩','生鏽螺絲','鐵碰到水和氧氣，會慢慢生鏽。'],['🧲','雙面磁鐵','把磁鐵切成兩半，每一半還是都有 N 極和 S 極。'],['💡','舊燈泡','老式燈泡是讓電流通過細細的鎢絲，熱到發光。'],['⚙️','大小齒輪','大齒輪帶動小齒輪時，大的轉一圈，小的會轉不只一圈。'],['🪁','雲頂風箏','風吹在斜斜的風箏上，會把它往上推。']]},
+{n:'星夢天空島',ic:'🌌',t:['夢','暗'],at:26,s:[['🌠','流星碎片','流星是太空裡的小顆粒衝進大氣層時發出的光。'],['🌙','月亮石','月亮自己不會發光，它是反射太陽的光。'],['🪐','土星光環','土星環主要是由很多冰塊和岩石組成的。'],['🔭','守夜人望遠鏡','你看到的星光，可能是很多年前就出發的。'],['🦇','蝙蝠徽章','蝙蝠是唯一真正會飛行的哺乳類。'],['💤','裝夢的瓶子','睡覺時大腦會整理白天學的東西，睡飽記得更牢。']]}];
+function exS(){const g=state.g;if(!g.ex||typeof g.ex!=='object')g.ex={on:0,i:0,t:[],s:0,d:'',dn:0};if(!g.sv||typeof g.sv!=='object')g.sv={};const d=ymd(new Date());if(g.ex.d!==d){g.ex.d=d;g.ex.dn=0}return g.ex}
+function svN(){exS();return Object.keys(state.g.sv).length}
+function exAdd(n){const e=exS();if(!e.on||e.s>=EXN)return e.on?{full:1}:null;const a=Math.max(0,Math.min(n,EXCAP-e.dn,EXN-e.s));e.s+=a;e.dn+=a;return{a,done:e.s>=EXN,cap:!a&&e.dn>=EXCAP}}
+function exLuck(i,t){return t.filter(u=>{const p=state.g.pets.find(x=>x.uid===u);return p&&ISLE[i].t.includes(SPM[p.sp].t)}).length}
+function exGo(i,t){const e=exS();e.on=1;e.i=i;e.t=t.slice(0,3);e.s=0;save();renderPets()}
+function exClaim(){const e=exS(),g=state.g;if(!e.on||e.s<EXN)return;const I=ISLE[e.i],have=I.s.map((_,k)=>e.i+'-'+k).filter(k=>g.sv[k]),miss=I.s.map((_,k)=>e.i+'-'+k).filter(k=>!g.sv[k]);
+  const pn=Math.min(1,.65+.12*exLuck(e.i,e.t)),isNew=miss.length&&(!have.length||Math.random()<pn),pool=isNew?miss:have,key=pool[Math.floor(Math.random()*pool.length)],it=I.s[+key.split('-')[1]];
+  g.sv[key]=(g.sv[key]||0)+1;const food=4;g.food=(g.food||0)+food;let ex='';if(!isNew){g.coin=(g.coin||0)+20;ex='<span>🪙 重複了，換成金幣 +20</span>'}
+  const cap=Math.ceil(lvGp(PMAX));e.t.forEach(u=>{const p=g.pets.find(x=>x.uid===u);if(p&&p.gp<cap)p.gp=Math.min(cap,p.gp+10)});
+  const all=I.s.every((_,k)=>g.sv[e.i+'-'+k]);let full='';if(isNew&&all){inv().s2+=2;full='<p><b>🎊 「'+I.n+'」的紀念品全部集滿了！</b>獎勵進化石 ×2</p>'}
+  const n0=svN(),op=isNew&&ISLE.find(x=>x.at===n0);e.on=0;e.s=0;save();renderPets();try{sfxBurst();if(isNew)sfxFan('SR')}catch(x){}
+  modal('<h3>'+(isNew?'✨ 發現新的紀念品！':'🎒 探險隊回來了！')+'</h3><div class="pop svpop">'+it[0]+'</div><p style="font-size:20px;margin:6px 0"><b>'+it[1]+'</b></p><p class="svk">💡 '+it[2]+'</p>'+full+(op?'<p><b>🗺️ 新的島開放了：'+op.ic+' '+op.n+'</b></p>':'')+'<div class="rw"><span>🍎 飼料 +'+food+'</span><span>🐾 隊員經驗 +10</span>'+ex+'</div>')}
+let exI=null,exT=null;
+function renderEx(){const el=$('p-ex');if(!el)return;const g=state.g,e=exS(),n=svN(),hat=g.pets.filter(p=>stageOf(p)>0);
+  const dot=document.querySelector('[data-pt=trip]');if(dot)dot.classList.toggle('dot',!!(e.on&&e.s>=EXN));
+  let h='';
+  if(e.on){const I=ISLE[e.i],pc=Math.round(e.s/EXN*100),ps=e.t.map(u=>g.pets.find(x=>x.uid===u)).filter(Boolean);
+    h='<div class="card exnow is'+e.i+'"><h3>'+I.ic+' '+I.n+'</h3><div class="extrk"><div class="exw" style="left:'+pc+'%">'+ps.map(p=>petSVG(SPM[p.sp],stageOf(p)||1,0)).join('')+'</div><i style="width:'+pc+'%"></i><span>🎁</span></div>'+
+     (e.s>=EXN?'<p><b>到終點了！看看找到什麼。</b></p><button type="button" class="pri exb" id="ex-claim">🎁 打開寶物</button>':'<p>走了 <b>'+e.s+'</b> / '+EXN+' 步，再答對 <b>'+(EXN-e.s)+'</b> 題就到了！</p>'+(e.dn>=EXCAP?'<p class="hint">今天已經走了 '+EXCAP+' 步，隊員要休息了，明天再出發。</p>':'<button type="button" class="pri exb" id="ex-quiz">✏️ 去答題，幫牠們前進</button>'))+'</div>'}
+  else{const open=ISLE.map((x,i)=>n>=x.at?i:-1).filter(i=>i>=0);if(exI==null||!open.includes(exI))exI=open.find(i=>ISLE[i].s.some((_,k)=>!g.sv[i+'-'+k]))??open[0];
+    if(!exT)exT=[];exT=exT.filter(u=>hat.some(p=>p.uid===u));
+    const srt=hat.slice().sort((a,b)=>(ISLE[exI].t.includes(SPM[b.sp].t)?1:0)-(ISLE[exI].t.includes(SPM[a.sp].t)?1:0)||petLv(a)-petLv(b));
+    h='<div class="card"><h3>① 選一座島</h3><div class="exis">'+ISLE.map((x,i)=>{const ok=n>=x.at,c=x.s.filter((_,k)=>g.sv[i+'-'+k]).length;return '<button type="button" class="is'+i+'" data-ei="'+i+'" aria-pressed="'+(i===exI)+'"'+(ok?'':' disabled')+'><b>'+(ok?x.ic:'🔒')+'</b><span>'+x.n+'</span><small>'+(ok?c+' / 6':'集 '+x.at+' 個開放')+'</small></button>'}).join('')+'</div>'+
+     '<h3 style="margin-top:18px">② 選隊員 <span class="tag">'+exT.length+' / 3</span></h3><p class="hint" style="margin:0 0 8px"><b>'+ISLE[exI].t.join('、')+'</b>屬性的寵物熟悉這座島，更容易找到新的紀念品。出戰中的寵物也可以去。</p>'+
+     (hat.length?'<div class="strip">'+srt.slice(0,40).map(p=>{const s=SPM[p.sp];return '<button type="button" class="pmini" data-eu="'+p.uid+'" aria-pressed="'+exT.includes(p.uid)+'">'+petSVG(s,stageOf(p),0)+'<span>'+esc(petName(p))+'</span><small>'+s.t+(ISLE[exI].t.includes(s.t)?' 🍀':'')+'</small></button>'}).join('')+'</div>':'<p class="hint">還沒有孵化的寵物，先去餵蛋吧。</p>')+
+     '<button type="button" class="pri exb" id="ex-go"'+(exT.length?'':' disabled')+'>🚩 '+(exT.length?'出發！答對 '+EXN+' 題就到終點':'先選 1 到 3 隻寵物')+'</button></div>'}
+  h+='<h2>紀念品收藏 <span class="tag">'+n+' / 36</span></h2>'+ISLE.map((x,i)=>'<div class="svr"><b>'+x.ic+' '+x.n+'</b><div>'+x.s.map((q,k)=>{const c=g.sv[i+'-'+k];return c?'<button type="button" data-sv="'+i+'-'+k+'" aria-label="'+q[1]+'">'+q[0]+'</button>':'<span aria-label="還沒找到">?</span>'}).join('')+'</div></div>').join('');
+  el.innerHTML=h;const on=(q,f)=>el.querySelectorAll(q).forEach(b=>b.onclick=()=>f(b));
+  on('#ex-claim',exClaim);on('#ex-quiz',()=>{location.hash='#quiz'});on('#ex-go',()=>exGo(exI,exT));
+  on('[data-ei]',b=>{exI=+b.dataset.ei;renderEx()});
+  on('[data-eu]',b=>{const u=b.dataset.eu,sc=el.querySelector('.strip').scrollLeft;if(exT.includes(u))exT=exT.filter(x=>x!==u);else if(exT.length<3)exT=exT.concat(u);else exT=exT.slice(1).concat(u);renderEx();el.querySelector('.strip').scrollLeft=sc});
+  on('[data-sv]',b=>{const [i,k]=b.dataset.sv.split('-'),q=ISLE[i].s[k];modal('<h3>'+q[1]+'</h3><div class="pop svpop">'+q[0]+'</div><p class="svk">💡 '+q[2]+'</p><p class="hint">在「'+ISLE[i].n+'」找到，共 '+state.g.sv[i+'-'+k]+' 個</p>')});}
+/* ---------- 寵物互動 ---------- */
+const SAY=['摸摸頭～好舒服！','今天也一起加油！','你最棒了！','肚子有點餓……','我們去探險好不好？','答錯沒關係，再想一次！','嘿嘿，癢癢的！','我又長大了一點喔！'];
+function patPet(p){const b=document.querySelector('#p-detail .dollbox');if(!b||!stageOf(p))return;b.classList.remove('pat');void b.offsetWidth;b.classList.add('pat');const o=b.querySelector('.say');if(o)o.remove();const s=document.createElement('span');s.className='say';s.textContent=SAY[Math.floor(Math.random()*SAY.length)];b.appendChild(s);setTimeout(()=>s.remove(),1900);try{tone(720,0,.09,'triangle',.1);tone(960,.08,.12,'triangle',.1)}catch(e){}}
+function feedAll(){const g=state.g,cap=Math.ceil(lvGp(PMAX)),tm=team().map(p=>p.uid),L=g.pets.filter(p=>stageOf(p)>0&&feedLeft(p)>0&&p.gp<cap).sort((a,b)=>tm.includes(b.uid)-tm.includes(a.uid)||petPower(b)-petPower(a));
+  if(!L.length){modal('<h3>🍖 大家都吃飽了！</h3><p>明天再來餵吧。</p>');return}if(g.food<1){modal('<h3>飼料不夠</h3><p>到「商店」用金幣買飼料，或派寵物去探險帶飼料回來。</p>');return}
+  const R=[];for(const p of L){if(g.food<1)break;const n=Math.min(g.food,feedLeft(p),Math.ceil((cap-p.gp)/10));if(n<1)continue;const l0=petLv(p),s0=stageOf(p),f0=fullOf(p);g.food-=n;p.gp+=n*10;p.full=f0+n*10;p.fd=ymd(new Date());R.push([p,n,l0,petLv(p),s0!==stageOf(p)])}
+  checkBadges();save();renderPets();modal('<h3>🍖 開飯囉！</h3><div class="fdl">'+R.slice(0,12).map(([p,n,a,b,ev])=>'<div>'+petSVG(SPM[p.sp],stageOf(p),0)+'<span><b>'+esc(petName(p))+'</b><small>吃了 '+n+' 個'+(b>a?'・<em>Lv.'+a+' → '+b+'</em>':'・Lv.'+b)+(ev?'・✨ 進化了！':'')+'</small></span></div>').join('')+'</div><p class="hint">出戰隊伍先吃。還剩 '+g.food+' 個飼料。</p>')}
+/* ---------- 關卡地圖與三顆星 ---------- */
+let bPick=0;
+function bSel(){const M=bossLv();return bPick>0&&bPick<=M?bPick:M}
+function stBits(L){const s=state.g.star&&state.g.star[L];return L<bossLv()?(s||0)|1:0}
+function stN(b){return (b&1?1:0)+(b&2?1:0)+(b&4?1:0)}
+function windOf(){const K=Object.keys(TSTR),d=ymd(new Date());let h=7;for(const c of d)h=(h*31+c.charCodeAt(0))>>>0;return K[h%K.length]}
+function windMul(S,t){return S&&S.rep&&windOf()===t?1.3:1}
+function starWin(S){const g=state.g,L=S.L;if(!g.star||typeof g.star!=='object')g.star={};const o=S.rep?((g.star[L]||0)|1):0,now=1|(S.field.length>=S.t.length?2:0)|(S.right===S.asked.length?4:0),nw=now&~o;g.star[L]=o|now;const c=stN(nw&6)*30;if(c)g.coin=(g.coin||0)+c;
+  const row=(b,t)=>'<div class="'+((o|now)&b?'on':'')+'"><i>★</i>'+t+((nw&b)&&b>1?' <b>+30 🪙</b>':'')+'</div>';return '<div class="stres">'+row(1,'打贏 BOSS')+row(2,'沒有寵物倒下')+row(4,'沒有答錯題目')+'</div>'}
+function renderMap(){const el=$('b-map');if(!el)return;const M=bossLv(),L=bSel();let tot=0;for(let i=1;i<M;i++)tot+=stN(stBits(i));
+  let h='<div class="maph"><h2>冒險地圖</h2><span class="tag">⭐ '+tot+' / '+((M-1)*3)+'</span></div><div class="mapr">';
+  for(let i=1;i<=M+3;i++){const b=stBits(i),st=i<M?'done':i===M?'cur':'lock';h+='<button type="button" class="mn '+st+'" data-m="'+i+'" aria-pressed="'+(i===L)+'"'+(i>M?' disabled':'')+' aria-label="第 '+i+' 關"><span class="mp">'+(i>M?'<b>🔒</b>':petSVG(bossSpecies(i),3,0))+'</span><small>'+(i===M?'挑戰中':i<M?'<em>'+[1,2,4].map(k=>'<i class="'+(b&k?'on':'')+'">★</i>').join('')+'</em>':'')+'</small><u>'+i+'</u></button>'}
+  const sc=el.querySelector('.mapr'),x=sc?sc.scrollLeft:null;el.innerHTML=h+'</div>';const r=el.querySelector('.mapr'),c=el.querySelector('[aria-pressed=true]');r.scrollLeft=x!=null?x:Math.max(0,c.offsetLeft-r.clientWidth/2+40);
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{bPick=+b.dataset.m;renderBoss()})}
+function repInfo(L){const b=stBits(L),w=windOf(),row=(k,t)=>'<div class="'+(b&k?'on':'')+'"><i>★</i>'+t+'</div>';
+  return '<div class="stres">'+row(1,'打贏 BOSS')+row(2,'沒有寵物倒下')+row(4,'沒有答錯題目')+'</div><p class="hint" style="margin:8px 0 0">新拿到的星星，每顆 30 金幣。今天還能重打 <b>'+rpLeft()+'</b> 次，會掉材料（不給現金券）。</p><p class="wind">🌬️ 今日順風：<b>'+w+'屬性</b>寵物重打時攻擊 +30%</p>'}
+/* 輸了以後，看隊伍缺什麼，給最有用的建議 */
+function loseTips(S){const g=state.g,t=S.t.filter(p=>g.pets.includes(p)),o=[],wk=weakTo(S.bty);
+  const bad=S.asked.length-S.right;if(bad>=2)o.push('這場答錯 '+bad+' 題競賽題。到「測驗」選「競賽」多練，大招就能閃開。');
+  const hv=g.pets.filter(p=>stageOf(p)>0&&!t.includes(p)&&wk.includes(SPM[p.sp].t)).sort((a,b)=>petPower(b)-petPower(a))[0],lo=t.slice().sort((a,b)=>petPower(a)*typeMul(SPM[a.sp].t,S.bty)-petPower(b)*typeMul(SPM[b.sp].t,S.bty))[0];
+  if(hv&&lo&&petPower(hv)*1.5>petPower(lo)*typeMul(SPM[lo.sp].t,S.bty))o.push('把 '+esc(petName(hv))+' 換上場！牠是'+SPM[hv.sp].t+'屬性，剛好克制這隻 BOSS。');
+  if(t.length<3)o.push('隊伍只有 '+t.length+' 隻，湊滿 3 隻會強很多。');
+  const ev=t.find(p=>{const s=stageOf(p);return s>0&&s<3&&rawStage(p)>s});if(ev)o.push(esc(petName(ev))+' 可以進化了，進化後戰鬥力大增。');
+  const hg=t.filter(p=>feedLeft(p)>0);if(hg.length)o.push(hg.map(p=>esc(petName(p))).join('、')+' 今天還沒吃飽，餵一餵就會升級。');
+  const em=t.find(p=>!eqOf(p,'atk'));if(em)o.push(esc(petName(em))+' 還沒裝武器，到商店買一把。');
+  if(!o.length)o.push('你已經準備得很好了，明天餵飽寵物再來一次！');return '<div class="tips"><b>下次這樣做就更接近勝利：</b><ol>'+o.slice(0,3).map(x=>'<li>'+x+'</li>').join('')+'</ol></div>'}
+/* 自動攻擊：一般回合自己打，遇到題目或可以放絕招時停下來 */
+let bAuto=false,bAT=0;
+function autoTick(ms){clearTimeout(bAT);if(!bAuto||!bt||bt.done)return;const S=bt;bAT=setTimeout(()=>{if(!bAuto||bt!==S||S.done||$('b-fight').hidden||!$('modal').hidden||($('dlg')&&!$('dlg').hidden))return autoTick(800);if(S.phase==='q'||S.wait||(S.phase==='play'&&S.en>=3&&S.field.length&&S.hp>0&&S.ok))return;bSubmit()},ms)}
+function autoBtn(){const b=$('bf-auto');if(b){b.textContent=bAuto?'⏸ 停止自動':'⏩ 自動攻擊';b.setAttribute('aria-pressed',bAuto)}}
 
 /* ---------- record ---------- */
 function fmtD(t){const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
@@ -10798,7 +10882,8 @@ function saveWarn(){const el=$('svwarn');if(!el)return;if(window.__lbCloud){el.h
   else if(!own&&has){const d=Math.floor((Date.now()-(g.bkAt||g.bk0||Date.now()))/864e5);if(d>=7){c='yel';h='💾 '+(g.bkAt?'已經 '+d+' 天沒備份了':'你還沒備份過進度')+'。複製備份碼傳給家長保管，換手機也不怕進度不見。'}}
   el.hidden=!h;el.className=c;el.innerHTML=h?'<span style="flex:1;min-width:200px">'+h+'</span><button type="button" id="svw-go">💾 備份</button>':'';
   if(h)$('svw-go').onclick=showBackup}
-const NEWS_V=10,NEWS=[
+const NEWS_V=11,NEWS=[
+ ['🗺️','冒險地圖和寵物探險隊來了','① 寵物頁的「探險」：派 1～3 隻寵物出發，你每答對 1 題牠們就走 1 步，走 40 步帶回紀念品。六座島、36 個紀念品等你收集！② 闖關變成地圖，每關有三顆星：打贏、沒有寵物倒下、沒有答錯題目。③ 重打舊關卡時有「今日順風」，每天換一種屬性變強。④ 戰鬥可以按「自動攻擊」，遇到題目會停下來等你。⑤ 寵物可以一次「全部餵飽」，點牠還會跟你說話。'],
  ['🏝️','介面更好用、答錯可以再想一次','① 首頁多了「接著練」，按一下就回到上次的單元。② 寵物頁分成「我的寵物／抽蛋／商店／鐵匠鋪／合成／圖鑑」，不用一直往下滑。③ 測驗答錯時會先給提示，讓你再想一次；分數一樣算第一次的答案。④ 單元旁邊的數字是你上次的分數。'],
  ['🖨️','測驗可以印成 A4 考卷＋題庫變多','① 選好單元後按「🖨️ 印成 A4 考卷」，會排成正式考卷：有姓名、日期、得分欄，數學題附算式格、兩欄排版，最後一頁是給家長的解答。可以直接列印，或按「下載考卷檔」存起來。② 小一到小六數學每個單元都補到約 25 種題型（基礎、進階、競賽都有），選哪個單元就只考那個單元。'],
  ['🧹','遊戲變簡單了','① 材料只剩 🔩鐵礦、💠魔晶、🌟星核 三種（舊的龍鱗換成魔晶、神之碎片換成星核）。② 成長石和進化石合成一種「💎 進化石」：第一→第二型態 1 份、第二→最終型態 2 份（舊石頭自動換好）。③ 拿掉飽食度和健身房，改成每隻寵物每天最多吃 12 個飼料。④ 首頁多了「⭐ 今天要做的 3 件事」和「💰 怎麼賺」表，其他設定收進下面。⑤ 商店新增「🧿 保護符」：+7 以上強化失敗不碎，只掉 1 級。'],
@@ -10827,4 +10912,4 @@ if(window.claude&&window.claude.use){const tm=setTimeout(()=>{if(!resolveWho.don
 else resolveWho('vis');
 window.__LB={get state(){return state},curGr,save,modal,esc,GRN,showBackup,parentOK,el:$,packState,unpackState,setState:o=>{state=o;normState();try{localStorage.setItem(LKV,JSON.stringify(state))}catch(e){}$('modal').hidden=true;quiz=null;$('q-run').hidden=true;if($('q-setup'))$('q-setup').hidden=false;boot()}};
 }
-</script><script src="ui.js?v=1797979434"></script><script src="lb-config.js?v=1797979434"></script><script type="module" src="lb.js?v=1797979434"></script></body></html>
+</script><script src="ui.js?v=1797979940"></script><script src="lb-config.js?v=1797979940"></script><script type="module" src="lb.js?v=1797979940"></script></body></html>
