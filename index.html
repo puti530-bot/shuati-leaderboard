@@ -102,6 +102,8 @@ td.n{font-family:"Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
 .pc{background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:8px 8px 10px;text-align:center;cursor:pointer;font:inherit;color:inherit;min-height:0}
 .pc[aria-pressed=true]{border-color:var(--sky)}
 .pc svg{width:100%;height:auto;max-width:110px;display:block;margin:0 auto}
+.mbox .pets .pc svg{width:100%;height:auto;max-width:110px;margin:0 auto}
+.mbox .pets .pc{display:flex;flex-direction:column;align-items:center;justify-content:center}
 .pc .nm{font-size:14px;font-weight:700;line-height:1.3}
 .pc .st{font-size:12px;color:var(--mute)}
 .rar{display:inline-block;font:700 11px/1 "Space Grotesk",sans-serif;padding:3px 7px;border-radius:6px;color:#fff;letter-spacing:.04em}
@@ -242,7 +244,7 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
  body.printing .keysheet{break-before:page;page-break-before:always}
  body.printing .sheet{width:auto;min-height:0;margin:0;box-shadow:none;padding:0;zoom:var(--pz,1)!important}
 }
-</style><link rel="stylesheet" href="ui.css?v=1797910250"></head><body><template id="tpl">
+</style><link rel="stylesheet" href="ui.css?v=1797931131"></head><body><template id="tpl">
 <div class="wrap">
 <header><h1 id="h-title">刷題冒險島<small>每天刷題，把每一科、每個單元學懂、做對、會思考。</small></h1>
 <div id="svwarn" hidden></div><nav aria-label="頁面"><a href="#learn" data-v="learn"><span class="ni">🏠</span>學習</a><a href="#quiz" data-v="quiz"><span class="ni">✏️</span>測驗</a><a href="#pet" data-v="pet"><span class="ni">🐣</span>寵物</a><a href="#boss" data-v="boss"><span class="ni">⚔️</span>闖關</a><a href="javascript:void(0)" id="nav-rank" role="button"><span class="ni">🏆</span>排行榜</a><a href="#record" data-v="record"><span class="ni">📈</span>成長</a></nav></header>
@@ -291,7 +293,7 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
 
 <section id="v-pet" hidden>
 <div id="starter" hidden></div>
-<div class="gacha"><div><h3>抽寵物蛋</h3><p style="margin:6px 0 0">你有 <b id="g-tk">0</b> 張抽獎券、<b id="g-food">0</b> 個飼料。抽到的是蛋，餵飼料就會孵化、長大、進化。</p><div class="odds">圖鑑共 1,025 隻原創寵物、12 種屬性。機率：普通 60%、稀有 28%、超稀有 10%、傳說 2%。連續 20 次沒抽到超稀有以上，下一次一定是超稀有以上。抽到重複的寵物，牠會直接長大 60 點。</div></div><div class="row"><button class="pri" id="draw1">抽 1 次</button><button id="draw3">抽 3 次</button></div></div>
+<div class="gacha"><div><h3>抽寵物蛋</h3><p style="margin:6px 0 0">你有 <b id="g-tk">0</b> 張抽獎券、<b id="g-food">0</b> 個飼料。抽到的蛋會直接孵化，餵飼料讓牠長大、進化。</p><div class="odds">圖鑑共 1,025 隻原創寵物、12 種屬性。機率：普通 60%、稀有 28%、超稀有 10%、傳說 2%。連續 20 次沒抽到超稀有以上，下一次一定是超稀有以上。抽到重複的寵物，牠會直接長大 60 點。</div></div><div class="row"><button class="pri" id="draw1">抽 1 次</button><button id="draw3">抽 3 次</button></div></div>
 <h2>🛒 商店</h2>
 <p class="hint">「基礎」「進階」「混合」測驗考 90 分以上賺金幣（100 分全額），在這裡買飼料、進化石、裝備和強化石。稀有以上的裝備要用 BOSS 掉的材料到下面的「鐵匠鋪」打造。裝備在寵物詳細資料裡穿上。</p>
 <div class="card" id="shop"></div>
@@ -9988,7 +9990,7 @@ function drawOne(){
   const sp=pick(SP.filter(s=>s.r===rar));
   const ex=g.pets.find(p=>p.sp===sp.id);
   if(ex){const st0=stageOf(ex);ex.gp+=60;return{sp,dup:true,p:ex,evo:stageOf(ex)>st0}}
-  const p={uid:Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),sp:sp.id,gp:0,nick:'',at:ymd(new Date())};
+  const p={uid:Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),sp:sp.id,gp:0,nick:'',at:ymd(new Date())};p.gp=thr(p)[0];
   g.pets=g.pets.concat(p);if(!g.partner)g.partner=p.uid;
   return{sp,dup:false,p};
 }
@@ -10035,7 +10037,7 @@ function gachaShow(res,nb,fu){
     cks.forEach(c=>c.classList.add('on'));if(hi)q('.grays').classList.add('on');q('.gglow').classList.add('on','big');if(ssr)st.classList.add('gold');
     sfxBurst();sfxFan(R);q('.gflash').classList.add('on');egg.className='gegg bye';
     setTimeout(()=>{egg.hidden=true;const pet=q('.gpet'),s=Math.max(1,stageOf(best.p));pet.innerHTML=petSVG(best.sp,s,0);pet.hidden=false;pet.classList.add('on');
-      txt.innerHTML=Z.t+' '+esc(best.sp.n[s-1])+'<small>'+Z.k+'・'+best.sp.t+'屬性・'+(best.dup?'已經有了，成長 +60'+(best.evo?'，進化了！':''):fu?'合成成功！Lv.'+petLv(best.p):'新寵物！餵飼料讓牠孵化長大')+'</small>';
+      txt.innerHTML=Z.t+' '+esc(best.sp.n[s-1])+'<small>'+Z.k+'・'+best.sp.t+'屬性・'+(best.dup?'已經有了，成長 +60'+(best.evo?'，進化了！':''):fu?'合成成功！Lv.'+petLv(best.p):'新寵物！已經自動孵化，餵飼料讓牠長大')+'</small>';
       q('.gsub').textContent=res.length>1?'點一下看這次抽到的全部 '+res.length+' 隻':'點一下繼續';
       if(!rm){confetti(st,ssr?140:R==='SR'?90:R==='R'?55:30,ssr);if(ssr)setTimeout(()=>confetti(st,100,true),650)}phase=2},rm?120:330)}
   function close(){if(phase<2)return;st.remove();document.removeEventListener('keydown',kd);
@@ -10766,4 +10768,4 @@ if(window.claude&&window.claude.use){const tm=setTimeout(()=>{if(!resolveWho.don
 else resolveWho('vis');
 window.__LB={get state(){return state},curGr,save,modal,esc,GRN,showBackup,parentOK,el:$,packState,unpackState,setState:o=>{state=o;normState();try{localStorage.setItem(LKV,JSON.stringify(state))}catch(e){}$('modal').hidden=true;quiz=null;$('q-run').hidden=true;if($('q-setup'))$('q-setup').hidden=false;boot()}};
 }
-</script><script src="lb-config.js?v=1797910250"></script><script type="module" src="lb.js?v=1797910250"></script></body></html>
+</script><script src="lb-config.js?v=1797931131"></script><script type="module" src="lb.js?v=1797931131"></script></body></html>
