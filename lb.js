@@ -152,7 +152,7 @@ async function fetchAll(lim) {
   const { F, db } = fb, m = new Map();
   const res = await Promise.all([1, 2, 3, 4, 5, 6].map(gr => F.getDocs(F.query(F.collection(db, colName(gr)), F.orderBy('n', 'desc'), F.limit(lim)))));
   res.forEach(qs => qs.forEach(d => { const x = d.data(), o = m.get(d.id); if (o) { o.n += (x.n | 0); if ((x.n | 0) > o.top) { o.top = x.n | 0; o.grade = x.grade } } else m.set(d.id, { id: d.id, nick: x.nick, grade: x.grade, n: x.n | 0, top: x.n | 0 }) }));
-  const rows = [...m.values()].sort((a, b) => b.n - a.n);
+  const rows = [...m.values()].filter(r => r.n > 0).sort((a, b) => b.n - a.n);
   let rk = 0, prev = null; rows.forEach((r, i) => { if (r.n !== prev) { rk = i + 1; prev = r.n } r.rk = rk });
   return rows
 }
