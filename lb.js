@@ -119,7 +119,8 @@ async function loadCloud(user) {
   window.__lbCloud = 1; ready = true;
   { const st = $('status'); if (st) st.textContent = '已登入：' + myNick + '・進度會自動存到雲端' }
   const s = $('svwarn'); if (s) s.hidden = true;
-  await upload(true)
+  await upload(true);
+  refreshBonus(true)
 }
 async function upload(force) {
   if (!ready) return; const st = L.state;
@@ -146,21 +147,36 @@ window.__lbSaved = () => {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && ready) { upload().catch(() => { }); pushLb().catch(() => { }) } });
 
 /* ---------- screens ---------- */
+/* 全年級合併排行：讀 6 個年級榜，同一人加總，取前幾名 */
+async function fetchAll(lim) {
+  const { F, db } = fb, m = new Map();
+  const res = await Promise.all([1, 2, 3, 4, 5, 6].map(gr => F.getDocs(F.query(F.collection(db, colName(gr)), F.orderBy('n', 'desc'), F.limit(lim)))));
+  res.forEach(qs => qs.forEach(d => { const x = d.data(), o = m.get(d.id); if (o) { o.n += (x.n | 0); if ((x.n | 0) > o.top) { o.top = x.n | 0; o.grade = x.grade } } else m.set(d.id, { id: d.id, nick: x.nick, grade: x.grade, n: x.n | 0, top: x.n | 0 }) }));
+  const rows = [...m.values()].sort((a, b) => b.n - a.n);
+  let rk = 0, prev = null; rows.forEach((r, i) => { if (r.n !== prev) { rk = i + 1; prev = r.n } r.rk = rk });
+  return rows
+}
+const bonusOf = rk => (rk >= 1 && rk <= 10) ? 30 - (rk - 1) * 3 : 0;
+let rkT = 0;
+async function refreshBonus(force) {
+  if (!ready) return; if (!force && Date.now() - rkT < 240000) return; rkT = Date.now();
+  try { lastLb = null; await pushLb(); const rows = await fetchAll(12); const r = rows.find(x => x.id === me); window.__rankBonus = (r && r.n > 0) ? bonusOf(r.rk) : 0; window.__rankNo = r ? r.rk : 0 } catch (e) { }
+}
+window.__lbRefresh = () => refreshBonus(false);
+setInterval(() => { if (document.visibilityState === 'visible') refreshBonus(false) }, 300000);
 async function showRank() {
-  const g = L.state.g;
-  if (!g.grade) { modal('<h3>🏆 排行榜</h3><p>先選好年級再來看排行榜喔！</p>'); return }
   if (!ready) { if (window.LB_CFG && window.LB_CFG.apiKey) { gate('in', '要先登入或註冊才能看排行榜喔'); return } modal('<h3>🏆 排行榜</h3><p>排行榜還在準備中，過幾天再來看！</p>'); return }
-  const gn = GRN[g.grade] || ('小' + g.grade), n = weekN();
-  modal('<h3>🏆 ' + gn + '・本週答對題數</h3><p class="hint">每週一 0 點重新開始。你是 <b>' + esc(myNick) + '</b>，本週答對 <b>' + n + '</b> 題</p><div id="lb-list"><p>讀取中…</p></div>');
+  const n = weekN();
+  modal('<h3>🏆 全年級・本週答對題數</h3><p class="hint">不分年級一起排，每週一 0 點重新開始。你是 <b>' + esc(myNick) + '</b>，本週答對 <b>' + n + '</b> 題。<br>🎁 <b>前 10 名</b>闖關掉落材料加成：第 1 名 +30%，每低一名少 3%，第 10 名 +3%。</p><div id="lb-list"><p>讀取中…</p></div>');
   try {
     lastLb = null; try { await pushLb() } catch (e) { }
-    const { F, db } = fb;
-    const qs = await F.getDocs(F.query(F.collection(db, colName(g.grade)), F.orderBy('n', 'desc'), F.limit(50)));
-    const rows = []; qs.forEach(d => rows.push({ id: d.id, ...d.data() }));
+    const all = await fetchAll(30); rkT = Date.now();
+    const rows = all.slice(0, 50), mine = all.find(x => x.id === me);
+    window.__rankBonus = (mine && mine.n > 0) ? bonusOf(mine.rk) : 0; window.__rankNo = mine ? mine.rk : 0;
     if (!$('lb-list')) return;
     if (!rows.length) { $('lb-list').innerHTML = '<p>這週還沒有人上榜，快去做測驗搶第一！</p>'; return }
-    let rk = 0, prev = null;
-    $('lb-list').innerHTML = '<ol style="list-style:none;padding:0;margin:0;text-align:left">' + rows.map((r, i) => { if (r.n !== prev) { rk = i + 1; prev = r.n } const md = rk === 1 ? '🥇' : rk === 2 ? '🥈' : rk === 3 ? '🥉' : rk + '.'; const mine = r.id === me; return '<li style="display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;margin:3px 0;' + (mine ? 'background:#fff4c2;font-weight:700' : 'background:rgba(0,0,0,.03)') + '"><span style="width:2.2em;text-align:center">' + md + '</span><span style="flex:1">' + esc(r.nick) + (mine ? '（你）' : '') + '</span><b>' + (r.n | 0) + ' 題</b></li>' }).join('') + '</ol>'
+    const tip = window.__rankBonus ? '<p style="margin:0 0 8px;font-weight:700;color:#b25a00">你目前第 ' + mine.rk + ' 名，闖關掉落材料 +' + window.__rankBonus + '% 🎁</p>' : '<p class="hint" style="margin:0 0 8px">' + (mine ? '你目前第 ' + mine.rk + ' 名，進前 10 名就有闖關加成！' : '本週還沒上榜，做測驗就會出現。') + '</p>';
+    $('lb-list').innerHTML = tip + '<ol style="list-style:none;padding:0;margin:0;text-align:left">' + rows.map(r => { const rk = r.rk, md = rk === 1 ? '🥇' : rk === 2 ? '🥈' : rk === 3 ? '🥉' : rk + '.', b = bonusOf(rk), me_ = r.id === me; return '<li style="display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;margin:3px 0;' + (me_ ? 'background:#fff4c2;font-weight:700' : 'background:rgba(0,0,0,.03)') + '"><span style="width:2.2em;text-align:center">' + md + '</span><span style="flex:1">' + esc(r.nick) + (me_ ? '（你）' : '') + ' <small style="opacity:.6;font-weight:400">' + esc(GRN[r.grade] || '') + '</small></span>' + (b ? '<small style="color:#b25a00">🎁+' + b + '%</small>' : '') + '<b>' + r.n + ' 題</b></li>' }).join('') + '</ol>'
   } catch (e) {
     if ($('lb-list')) $('lb-list').innerHTML = '<p>連不上排行榜（' + esc(e.code || e.message || e) + '），等一下再試試。</p>'
   }
