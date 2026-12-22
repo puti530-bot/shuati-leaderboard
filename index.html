@@ -247,7 +247,7 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
  body.printing .keysheet{break-before:page;page-break-before:always}
  body.printing .sheet{width:auto;min-height:0;margin:0;box-shadow:none;padding:0;zoom:var(--pz,1)!important}
 }
-</style><link rel="stylesheet" href="ui.css?v=1797935930"></head><body><template id="tpl">
+</style><link rel="stylesheet" href="ui.css?v=1797943474"></head><body><template id="tpl">
 <div class="wrap">
 <header><h1 id="h-title">刷題冒險島<small>每天刷題，把每一科、每個單元學懂、做對、會思考。</small></h1>
 <div id="svwarn" hidden></div><nav aria-label="頁面"><a href="#learn" data-v="learn"><span class="ni">🏠</span>學習</a><a href="#quiz" data-v="quiz"><span class="ni">✏️</span>測驗</a><a href="#pet" data-v="pet"><span class="ni">🐣</span>寵物</a><a href="#boss" data-v="boss"><span class="ni">⚔️</span>闖關</a><a href="javascript:void(0)" id="nav-rank" role="button"><span class="ni">🏆</span>排行榜</a><a href="#record" data-v="record"><span class="ni">📈</span>成長</a></nav></header>
@@ -4972,6 +4972,34 @@ soc6l:[
 [3,'競賽：永續發展',1,'某社區想實踐「永續發展」：既要讓現在的人生活得好，也不能讓下一代沒有資源可用。下列哪一項計畫最符合這個精神？',['設立社區菜園和雨水回收系統','把公園改成停車場','砍光山坡上的樹蓋房子','把廢水直接排進河裡'],'①社區菜園：自產蔬菜，減少運輸。②雨水回收：重複利用水資源。③兼顧現在生活和未來環境，最符合永續發展。']]
 });
 }
+{/* ===== 補齊：每個單元至少 25 種題型 ===== */
+(function(){
+function A(u,lv,tag,f,app){if(!G[u]){console.warn('FILL no unit',u);return}G[u].push({lv:lv,tag:(lv===3?'競賽：':'')+tag,app:app?1:(lv===3?1:0),ctx:lv===3?1:0,nx:1,u:u,f:function(){for(var i=0;i<500;i++){var r=f();if(r&&r.ans!=null&&(Array.isArray(r.ans)||r.ans===r.ans))return r}throw new Error('FILL fail '+u+' '+tag)}})}
+function I(q,ans,exp){return{q:q,t:'int',ans:ans,exp:exp}}
+function N2(q,v100,exp){return{q:q,t:'num',ans:[Math.round(v100),100],exp:exp}}
+function gcd(a,b){return b?gcd(b,a%b):a}
+var NUM=['','一','二','三','四','五','六','七','八','九'];
+A('g2div',2,'裝袋最多幾袋',function(){var k=pick([3,4,5,6]),q=R(3,8),r=R(1,k-1),n=k*q+r;return I(n+' 顆糖，每 '+k+' 顆裝成一袋，最多可以裝滿幾袋？',q,W(n+' ÷ '+k+' ＝ '+q+' 餘 '+r+'，最多裝滿 '+q+' 袋，剩下的不夠裝一袋。'))});
+A('g2m',2,'公尺公分合起來',function(){var a=R(1,5),b=R(10,90);return I('一條繩子長 '+a+' 公尺 '+b+' 公分，一共是幾公分？',a*100+b,W(a+' 公尺 ＝ '+a*100+' 公分，再加 '+b+' 公分，是 '+(a*100+b)+' 公分。'))});
+A('g2frac',1,'平分後的一份',function(){var d=pick([3,4,5,6,8]);return CH('把一個蛋糕平分成 '+d+' 份，其中 1 份是這個蛋糕的幾分之幾？',NUM[d]+'分之一',[NUM[d+1]+'分之一',NUM[d]+'分之二',NUM[d-1]+'分之一'],W('平分成 '+d+' 份，1 份就是 '+NUM[d]+'分之一。'))});
+A('g2stat',1,'哪一班比較多',function(){var a=R(12,30),b=R(12,30);if(a===b)return null;var w=a>b?'甲班':'乙班';return CH('甲班有 '+a+' 人，乙班有 '+b+' 人，哪一班的人比較多？',w,[a>b?'乙班':'甲班','一樣多','不一定'],W('比較 '+a+' 和 '+b+'，'+w+'比較多。'))});
+A('g2stat',2,'最多和最少差幾',function(){var v=[R(4,15),R(4,15),R(4,15)];var mx=Math.max.apply(null,v),mn=Math.min.apply(null,v);if(mx===mn)return null;return I('三種水果的票數分別是 '+v[0]+'、'+v[1]+'、'+v[2]+' 票，票數最多的比最少的多幾票？',mx-mn,W('最多 '+mx+'，最少 '+mn+'，相差 '+(mx-mn)+'。'))});
+A('g5sym',2,'正多邊形軸數',function(){var n=R(3,8);return I('正 '+n+' 邊形有幾條對稱軸？',n,W('正多邊形有幾個邊，就有幾條對稱軸，所以是 '+n+' 條。'))});
+A('g5mdec',2,'兩位小數加法',function(){var a=R(120,899),b=R(120,899);return N2((a/100).toFixed(2)+' ＋ '+(b/100).toFixed(2)+' ＝ ？',a+b,W('位值對齊再相加：'+((a+b)/100).toFixed(2)+'。'))});
+A('g5est',2,'至少要幾個箱子',function(){var k=R(6,12),n=R(50,200);if(n%k===0)return null;var c=Math.ceil(n/k);return I(n+' 個玩具，每個箱子最多裝 '+k+' 個，至少需要幾個箱子？',c,W(n+' ÷ '+k+' 有餘數，要無條件進入，所以是 '+c+' 個箱子。'))});
+A('g5cap',1,'公升換毫升',function(){var a=R(2,9);return I('一個水壺的容量是 '+a+' 公升，等於幾毫升？',a*1000,W('1 公升 ＝ 1000 毫升，'+a+' 公升 ＝ '+a*1000+' 毫升。'))});
+A('g5pct',2,'折扣價',function(){var p=pick([200,300,400,500,600,800]),n=pick([6,7,8,9]);return I('原價 '+p+' 元的書打 '+n+' 折，要付幾元？',p*n/10,W('打 '+n+' 折就是原價的 '+n+'/10，'+p+' × '+n+' ÷ 10 ＝ '+p*n/10+'。'))});
+A('g5big',1,'公頃換平方公尺',function(){var a=R(2,9);return I(a+' 公頃是幾平方公尺？',a*10000,W('1 公頃 ＝ 10000 平方公尺，'+a+' 公頃 ＝ '+a*10000+' 平方公尺。'))});
+A('g6prime',2,'範圍內的質數',function(){var lo=R(10,40),hi=lo+R(8,12),c=0;for(var x=lo;x<=hi;x++){var p=x>1;for(var d=2;d*d<=x;d++)if(x%d===0){p=false;break}if(p)c++}if(!c)return null;return I(lo+' 到 '+hi+'（含 '+lo+' 和 '+hi+'）之間有幾個質數？',c,W('一個一個檢查，只有 1 和自己兩個因數的才是質數，共 '+c+' 個。'))});
+A('g6gcd',2,'平均分組',function(){var g=R(2,9),pr=pick([[2,3],[3,4],[2,5],[3,5],[4,5],[5,7]]),a=g*pr[0],b=g*pr[1];return I('有 '+a+' 本故事書和 '+b+' 本漫畫，要分給同學，每人拿到的故事書數量一樣、漫畫數量也一樣，而且書都分完。最多可以分給幾位同學？',g,W(a+' 和 '+b+' 的最大公因數是 '+g+'，所以最多分給 '+g+' 位。'))});
+A('g6scale',2,'比例尺換實際',function(){var n=pick([100,200,500,1000]),x=R(2,9);return I('比例尺是 1：'+n+'，地圖上量得兩地相距 '+x+' 公分，實際距離是幾公尺？',x*n/100,W('實際 ＝ '+x+' × '+n+' ＝ '+x*n+' 公分 ＝ '+x*n/100+' 公尺。'))});
+A('g6prop',2,'正比求值',function(){var k=R(2,9),a=R(2,6),c=R(7,12);return I('y 和 x 成正比，x ＝ '+a+' 時 y ＝ '+k*a+'。當 x ＝ '+c+' 時，y 是多少？',k*c,W('y ÷ x 固定是 '+k+'，所以 y ＝ '+c+' × '+k+' ＝ '+k*c+'。'))});
+A('g6base',2,'比較量',function(){var n=pick([20,25,40,50]),p=pick([20,40,60,80]);return I('班上有 '+n+' 位同學，其中 '+p+'% 的人有帶雨傘，帶雨傘的有幾人？',n*p/100,W('比較量 ＝ 基準量 × 百分率 ＝ '+n+' × '+p+'% ＝ '+n*p/100+'。'))});
+A('g6prism',2,'柱體體積',function(){var a=R(10,40),h=R(3,12);return I('一個柱體的底面積是 '+a+' 平方公分，高是 '+h+' 公分，體積是幾立方公分？',a*h,W('柱體體積 ＝ 底面積 × 高 ＝ '+a+' × '+h+' ＝ '+a*h+'。'))});
+A('g6pie',2,'扇形角度換人數',function(){var n=pick([48,72,96,120,144,360]),ang=pick([30,60,90,120]);return I('全班共 '+n+' 人，圓形圖中「喜歡游泳」的扇形是 '+ang+' 度，喜歡游泳的有幾人？',n*ang/360,W('圓一圈是 360 度，'+ang+'/360 的人，'+n+' × '+ang+' ÷ 360 ＝ '+n*ang/360+'。'))});
+A('g6alg',2,'兩步驟方程',function(){var x=R(2,12),m=R(2,6),a=R(1,10);return I('解方程式：'+m+'x － '+a+' ＝ '+(m*x-a)+'，x ＝ ？',x,W('兩邊同時加 '+a+'，得 '+m+'x ＝ '+(m*x)+'；再同除以 '+m+'，x ＝ '+x+'。'))});
+})();
+}
 {/* ===== 小一數學題庫擴充：每單元補到約 25 種題型 ===== */
 (function(){
 var NM=['小明','小美','阿傑','小安','小芸','阿哲','小涵','阿凱','小宇','小晴'];
@@ -9582,7 +9610,7 @@ function renderSetup(){
 const GW={};Object.keys(G).forEach(k=>G[k].forEach(g=>{g.u=k;GW[k+g.tag]=g}));
 function poolFor(u,lv){const gr=curGr();let us;if(u==='every')us=subjsOf(gr).flatMap(sj=>unitsOf(sj,gr).map(x=>x.id));else if(u==='all')us=GB[gr].units.map(x=>x.id);else if(/all$/.test(u))us=unitsOf(u.slice(0,-3),gr).map(x=>x.id);else us=[u];const out=[];us.forEach(k=>G[k].forEach(g=>{if(g.lv===lv)out.push(g)}));return out}
 function draw(pool,n){const out=[];let bag=[];for(let i=0;i<n;i++){if(!bag.length)bag=pool.slice().sort(()=>Math.random()-.5);out.push(bag.pop())}return out}
-const QN={math:{mix:25,'1':40,'2':27,'3':16},other:{mix:40,'1':45,'2':40,'3':30}};
+const QN={math:{mix:25,'1':40,'2':27,'3':25},other:{mix:40,'1':45,'2':40,'3':30}};
 function qCount(u,lv){const sj=u==='every'?'other':subjOfUnit(u)==='math'?'math':'other';return Math.min(QMAX,QN[sj][lv]||25)}
 function qShape(t){return String(t).replace(/<[^>]+>/g,'').replace(/[0-9０-９]+(?:[.,/][0-9]+)*/g,'#').replace(/\s+/g,'')}
 function makeQuiz(u,lv,gens,nFix){
@@ -9609,20 +9637,20 @@ function makeQuiz(u,lv,gens,nFix){
     if(!r)r=tryGen(g,false);if(!r){if(!gens)return null;const q=g.f();r={q,k:sig(q.q),tl:tailOf(q),sh:qShape(q.q)}}
     usedF.add(gg.f);shapes.add(r.sh);now.add(r.k);if(tails.size>=10)tails.clear();if(r.tl!=null)tails.add(r.tl);return Object.assign(r.q,{tag:gg.tag,g:gg,lv:gg.lv,k:r.k,app:gg.app,tl:r.tl,sh:r.sh})}
   if(!gens&&!nFix&&u!=='every')topUp(qs);
-  function topUp(qs){const sj=subjOfUnit(u)||'math',isMath=sj==='math',gr=curGr(),T=QTIME;let tot=qs.reduce((a,q)=>a+qSec(q,gr),0);if(tot>=T&&qs.length>=Math.min(QMAX,15))return;
+  function topUp(qs){const sj=subjOfUnit(u)||'math',isMath=sj==='math',gr=curGr(),T=QTIME;let tot=qs.reduce((a,q)=>a+qSec(q,gr),0);if(tot>=T&&qs.length>=QMIN)return;
     const lvs=lv==='mix'||Array.isArray(lv)?[1,2,3]:[+lv],other=[1,2,3].filter(x=>!lvs.includes(x));
     const one=u!=='all'&&!/all$/.test(u);const tiers=one?[[lvs.flatMap(l=>poolFor(u,l)),0],[lvs.flatMap(l=>poolFor(u,l)),1],[other.flatMap(l=>poolFor(u,l)),0],[other.flatMap(l=>poolFor(u,l)),1]]:[[lvs.flatMap(l=>poolFor(u,l)),0],[lvs.flatMap(l=>poolFor(allId(sj),l)),0],[other.flatMap(l=>poolFor(u,l)),0],[other.flatMap(l=>poolFor(allId(sj),l)),0]];
     const cnt=new Map();qs.forEach(q=>cnt.set(q.g,(cnt.get(q.g)||0)+1));
     const tryRep=g=>{if((cnt.get(g)||0)>=3)return null;for(let t=0;t<120;t++){const q=g.f(),k=sig(q.q);if(now.has(k))continue;if(t<60&&seen.has(k))continue;return{q,k,tl:tailOf(q),sh:qShape(q.q)}}return null};
-    for(let ti=0;ti<tiers.length&&tot<T&&qs.length<QMAX;ti++){const [P,rep]=tiers[ti];if(!P.length)continue;const pool=shuf(P);let miss=0;
-      for(let i=0;tot<T&&qs.length<QMAX&&miss<pool.length*2;i++){const g=pool[i%pool.length];const r=rep?tryRep(g):tryGen(g,false);if(!r){miss++;continue}now.add(r.k);usedF.add(g.f);shapes.add(r.sh);cnt.set(g,(cnt.get(g)||0)+1);
+    for(let ti=0;ti<tiers.length&&(tot<T||qs.length<QMIN)&&qs.length<QMAX;ti++){const [P,rep]=tiers[ti];if(!P.length)continue;const pool=shuf(P);let miss=0;
+      for(let i=0;(tot<T||qs.length<QMIN)&&qs.length<QMAX&&miss<pool.length*2;i++){const g=pool[i%pool.length];const r=rep?tryRep(g):tryGen(g,false);if(!r){miss++;continue}now.add(r.k);usedF.add(g.f);shapes.add(r.sh);cnt.set(g,(cnt.get(g)||0)+1);
         const q=Object.assign(r.q,{tag:g.tag,g,lv:g.lv,k:r.k,app:g.app,tl:r.tl,sh:r.sh,ext:!one&&ti>0?1:0});qs.push(q);tot+=qSec(q,gr);if(!isMath&&!rep&&i>=pool.length)break}}
     if(one){const B=[];qs.sort((a,b)=>a.lv-b.lv).forEach(q=>B.push(q));for(let k=1;k<B.length;k++)if(B[k].g===B[k-1].g){const m=B.findIndex((x,z)=>z>k&&x.g!==B[k].g&&x.lv===B[k].lv);if(m>0){const t=B[k];B[k]=B[m];B[m]=t}}qs.length=0;B.forEach(q=>qs.push(q))}
     if(!isMath)qs.sort((a,b)=>a.lv-b.lv)}
   const oneU=u!=='every'&&u!=='all'&&!/all$/.test(u),need=lv==='mix'||Array.isArray(lv)?qCount(u,'mix'):qCount(u,lv);
   return{u,lv,i:0,right:0,qs,wrong:[],answered:false,full:!gens&&!nFix&&oneU&&qs.length<need?qs.length:0};
 }
-const QTIME=2400,QMAX=25;
+const QTIME=2400,QMAX=25,QMIN=25;
 function qSec(q,gr){if(subjOfUnit(q.g&&q.g.u||'')==='math'||(!q.opts&&q.t!=='txt'))return [0,60,90,150][q.lv]||90;const len=String(q.q).replace(/<[^>]+>/g,'').length+(q.opts||[]).join('').length;return (q.t==='txt'?45:25)+(q.lv===3?15:0)+len/(2+gr*0.6)}
 function startQuiz(gens,label){if(window.__needLogin&&window.__needLogin('做測驗'))return;
   quiz=makeQuiz(selU,selL,gens);quiz.label=label||'';
@@ -10772,4 +10800,4 @@ if(window.claude&&window.claude.use){const tm=setTimeout(()=>{if(!resolveWho.don
 else resolveWho('vis');
 window.__LB={get state(){return state},curGr,save,modal,esc,GRN,showBackup,parentOK,el:$,packState,unpackState,setState:o=>{state=o;normState();try{localStorage.setItem(LKV,JSON.stringify(state))}catch(e){}$('modal').hidden=true;quiz=null;$('q-run').hidden=true;if($('q-setup'))$('q-setup').hidden=false;boot()}};
 }
-</script><script src="lb-config.js?v=1797935930"></script><script type="module" src="lb.js?v=1797935930"></script></body></html>
+</script><script src="lb-config.js?v=1797943474"></script><script type="module" src="lb.js?v=1797943474"></script></body></html>
