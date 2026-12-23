@@ -25,7 +25,7 @@ service cloud.firestore {
       return request.auth != null && exists(/databases/$(database)/documents/links/$(kid + '_' + request.auth.uid));
     }
 
-    // 連結碼：孩子帳號產生，24 小時內有效；要知道完整的碼才查得到，不能列出全部
+    // 連結碼：孩子帳號產生，24 小時內有效，只能用一次；要知道完整的碼才查得到，不能列出全部
     match /codes/{code} {
       allow get: if request.auth != null;
       allow create: if request.auth != null
@@ -36,12 +36,13 @@ service cloud.firestore {
         && request.resource.data.exp is timestamp
         && request.resource.data.exp > request.time
         && request.resource.data.exp < request.time + duration.value(25, 'h');
-      allow delete: if request.auth != null && resource.data.kid == request.auth.uid;
+      allow delete: if request.auth != null && (resource.data.kid == request.auth.uid
+        || existsAfter(/databases/$(database)/documents/links/$(resource.data.kid + '_' + request.auth.uid)));
     }
 
-    // 家長和孩子的連結：可以多對多。要有孩子的有效連結碼才能建立；兩邊都能看、都能解除，不能改
+    // 家長和孩子的連結：可以多對多。要有孩子的有效連結碼才能建立，而且建立的同時碼就作廢；兩邊都能看、都能解除，不能改
     match /links/{id} {
-      allow get, list: if request.auth != null && (resource.data.par == request.auth.uid || resource.data.kid == request.auth.uid);
+      allow get, list: if request.auth != null && (resource.data.par == request.auth.uid || resource.data.kid == request.auth.uid || isParentOf(resource.data.kid));
       allow create: if request.auth != null
         && request.resource.data.keys().hasOnly(['kid', 'par', 'who', 'code', 't'])
         && request.resource.data.par == request.auth.uid
@@ -51,7 +52,8 @@ service cloud.firestore {
         && request.resource.data.who is string && request.resource.data.who.size() >= 1 && request.resource.data.who.size() <= 8
         && request.resource.data.t == request.time
         && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.kid == request.resource.data.kid
-        && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.exp > request.time;
+        && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.exp > request.time
+        && !existsAfter(/databases/$(database)/documents/codes/$(request.resource.data.code));
       allow delete: if request.auth != null && (resource.data.par == request.auth.uid || resource.data.kid == request.auth.uid);
     }
 

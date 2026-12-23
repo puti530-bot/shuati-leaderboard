@@ -27,7 +27,8 @@ function login(reg) {
 }
 
 async function readKid(k) {
-  try { const d = await F.getDoc(F.doc(db, 'users', k.id)); if (!d.exists()) { k.err = '這個孩子的帳號已經不在了'; return k } const v = d.data(); k.nick = v.nick; k.at = v.t; k.st = await unpack(v.save).catch(() => null) || { g: {}, attempts: [] }; k.R = KR.make(k.st, UN); k.err = '' }
+  try { const d = await F.getDoc(F.doc(db, 'users', k.id)); if (!d.exists()) { k.err = '這個孩子的帳號已經不在了'; return k } const v = d.data(); k.nick = v.nick; k.at = v.t; k.st = await unpack(v.save).catch(() => null) || { g: {}, attempts: [] }; k.R = KR.make(k.st, UN); k.err = '';
+    try { k.all = (await F.getDocs(F.query(F.collection(db, 'links'), F.where('kid', '==', k.id)))).docs.map(d => ({ ...d.data(), id: d.id })) } catch (e) { k.all = [] } }
   catch (e) { k.err = et(e) } return k
 }
 async function load(keep) {
@@ -65,7 +66,7 @@ function render() {
   if (adding || !k) wireAdd(); else wireKid(k)
 }
 function addView() {
-  return '<div class="card"><h3 style="margin-top:0">連結孩子</h3><ol class="hint" style="padding-left:1.3em"><li>在<b>孩子的裝置</b>打開刷題冒險島，登入孩子的帳號。</li><li>首頁最下面進「家長專區」，按「產生連結碼」。</li><li>把 8 個字的碼填在這裡。</li></ol><label for="cd">連結碼</label><input id="cd" class="code" maxlength="9" autocomplete="off" autocapitalize="characters" value="' + esc(hashCode) + '"><label>孩子怎麼叫你</label><div class="who">' + ['爸爸', '媽媽', '爺爺', '奶奶', '外公', '外婆', '家長'].map((w, i) => '<button type="button" data-w="' + w + '" aria-pressed="' + (w === wsel) + '">' + w + '</button>').join('') + '</div><p class="err" id="er" role="alert"></p><button class="pri full" id="lk">連結</button>' + (KIDS.length ? '<button class="full" id="cx">取消</button>' : '') + '</div><p class="hint" style="padding:0 6px">有好幾個孩子，就一個一個連。爸爸和媽媽各自用自己的帳號連同一個孩子也可以。</p>'
+  return '<div class="card"><h3 style="margin-top:0">連結孩子</h3><ol class="hint" style="padding-left:1.3em"><li>在<b>孩子的裝置</b>打開刷題冒險島，登入孩子的帳號。</li><li>首頁最下面進「家長專區」，按「產生連結碼」。</li><li>把 8 個字的碼填在這裡。</li></ol><label for="cd">連結碼</label><input id="cd" class="code" maxlength="9" autocomplete="off" autocapitalize="characters" value="' + esc(hashCode) + '"><label>孩子怎麼叫你</label><div class="who">' + ['爸爸', '媽媽', '爺爺', '奶奶', '外公', '外婆', '家長'].map((w, i) => '<button type="button" data-w="' + w + '" aria-pressed="' + (w === wsel) + '">' + w + '</button>').join('') + '</div><p class="err" id="er" role="alert"></p><button class="pri full" id="lk">連結</button>' + (KIDS.length ? '<button class="full" id="cx">取消</button>' : '') + '</div><p class="hint" style="padding:0 6px">有好幾個孩子，就一個一個連。爸爸和媽媽可以連同一個孩子，但要各用一組碼。</p>'
 }
 let wsel = '家長';
 function wireAdd() {
@@ -75,10 +76,10 @@ function wireAdd() {
     const c = clean($('cd').value), er = $('er'); er.textContent = ''; if (c.length !== 8) { er.textContent = '連結碼是 8 個字，再看一次'; return }
     $('lk').disabled = true;
     try {
-      const d = await F.getDoc(F.doc(db, 'codes', c)); if (!d.exists()) throw { message: '找不到這組碼，看看有沒有打錯' };
+      const d = await F.getDoc(F.doc(db, 'codes', c)); if (!d.exists()) throw { message: '找不到這組碼。可能打錯了，或已經有人用過（一組碼只能用一次）' };
       const v = d.data(); if (v.exp.toMillis() < Date.now()) throw { message: '這組碼過期了，請在孩子的裝置重新產生' };
       if (v.kid === me) throw { message: '這是孩子自己的帳號。請登出，用家長自己的 email 登入' };
-      if (!KIDS.some(k => k.id === v.kid)) await F.setDoc(F.doc(db, 'links', v.kid + '_' + me), { kid: v.kid, par: me, who: wsel, code: c, t: F.serverTimestamp() });
+      if (!KIDS.some(k => k.id === v.kid)) { const b = F.writeBatch(db); b.set(F.doc(db, 'links', v.kid + '_' + me), { kid: v.kid, par: me, who: wsel, code: c, t: F.serverTimestamp() }); b.delete(F.doc(db, 'codes', c)); await b.commit() }
       cur = v.kid; hashCode = ''; history.replaceState(null, '', location.pathname); await load(); tip('已連結「' + v.nick + '」✅')
     } catch (x) { if ($('er')) { $('er').textContent = et(x); $('lk').disabled = false } }
   }
@@ -92,7 +93,7 @@ function kidView(k) {
     (V.length ? '<div' + (C.wait.length ? ' style="margin-top:16px"' : '') + '>' + V.map(v => '<div class="r"><span>💵 <b>現金券 ' + (v.amt | 0) + ' 元</b><small>' + esc(v.src || '闖關第 ' + v.lv + ' 關') + '・' + esc(v.d) + '</small></span><button data-v="' + esc(v.id) + '">已經給了</button></div>').join('') + '</div>' : '') + (C.wait.length || V.length ? '' : '<p class="hint" style="margin:0">目前沒有要處理的事 👍</p>') + '</div>' +
     '<h3>這週學得怎麼樣</h3><div class="card">' + KR.html(k.R) + (k.R.has ? '<button class="full" id="cp" style="margin-top:14px">📋 複製週報</button>' : '') + '</div>' +
     '<h3>規則</h3><div class="card"><div class="r col"><span><b>每天的目標</b><small>孩子首頁會顯示要寫幾回測驗</small></span><div class="seg">' + [1, 2, 3, 4, 5].map(n => '<button data-go="' + n + '" aria-pressed="' + (n === goal) + '">' + n + ' 回</button>').join('') + '</div></div><div class="r"><span><b>先寫題目，再闖關</b><small>每天寫完 ' + goal + ' 回，才能打 BOSS</small></span><button class="sw" role="switch" id="lkb" aria-checked="' + lock + '" aria-label="先寫題目，再闖關"></button></div></div>' +
-    '<h3>其他</h3><div class="card"><div class="r"><span><b>重設家長密碼</b><small>忘記孩子裝置上的 4 位數密碼時用</small></span><button id="pin">重設</button></div><div class="r"><span><b>解除連結</b><small>你是這個孩子的「' + esc(k.who) + '」</small></span><button id="unl">解除</button></div></div>'
+    '<h3>誰看得到「' + esc(k.nick) + '」</h3><div class="card">' + (k.all || []).map(l => '<div class="r"><span>🔗 <b>' + esc(l.who) + '</b>' + (l.par === me ? '（你）' : '') + '<small>' + fmt(l.t) + ' 連結</small></span></div>').join('') + '<p class="hint" style="margin-bottom:0">有不認識的人，到孩子裝置的「家長專區」按「解除」。</p></div><h3>其他</h3><div class="card"><div class="r"><span><b>重設家長密碼</b><small>忘記孩子裝置上的 4 位數密碼時用</small></span><button id="pin">重設</button></div><div class="r"><span><b>解除連結</b><small>你是這個孩子的「' + esc(k.who) + '」</small></span><button id="unl">解除</button></div></div>'
 }
 function wireKid(k) {
   const un = $('unl'); if (un) un.onclick = async () => { if (!confirm('要解除和「' + (k.nick || '孩子') + '」的連結嗎？之後要重新輸入連結碼才能再看。')) return; try { await F.deleteDoc(F.doc(db, 'links', k.link)); cur = null; await load(); tip('已解除連結') } catch (e) { tip(et(e)) } };

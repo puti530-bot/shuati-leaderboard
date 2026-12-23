@@ -128,7 +128,7 @@ async function loadCloud(user) {
   { const st = $('status'); if (st) st.textContent = '已登入：' + myNick + '・進度會自動存到雲端' }
   const s = $('svwarn'); if (s) s.hidden = true;
   await upload(true);
-  listenCmds();
+  listenCmds(); watchLinks();
   refreshBonus(true)
 }
 async function upload(force) {
@@ -221,8 +221,23 @@ function showAcct() {
   }
 }
 /* ---------- 連結家長（多對多） ---------- */
-let cmdOff = null;
-function stopCmds() { if (cmdOff) { cmdOff(); cmdOff = null } }
+let cmdOff = null, lkOff = null, lkIv = null;
+function stopCmds() { if (cmdOff) { cmdOff(); cmdOff = null } if (lkOff) { lkOff(); lkOff = null } clearInterval(lkIv) }
+/* 有新的家長連上時，在孩子的裝置跳出通知（每個連結一次） */
+function watchLinks() {
+  const { F, db } = fb, who = me;
+  lkOff = F.onSnapshot(F.query(F.collection(db, 'links'), F.where('kid', '==', who)), qs => {
+    if (!ready || me !== who) return;
+    if (curCode && qs.docs.some(d => d.data().code === curCode.c)) curCode = null;
+    if ($('par-link') && !$('v-parent').hidden) window.__lbLinks();
+    const seen = L.state.g.lks || [], key = d => d.id + '|' + d.data().code, N = qs.docs.filter(d => !seen.includes(key(d))); clearInterval(lkIv); if (!N.length) return;
+    lkIv = setInterval(() => {
+      if (!ready || me !== who) { clearInterval(lkIv); return } if (!$('modal').hidden || $('gate') || document.body.classList.contains('focus') || !L.state.g.grade) return; clearInterval(lkIv);
+      L.state.g.lks = (L.state.g.lks || []).concat(N.map(key)).slice(-30); L.save();
+      modal('<h3>🔗 有新的家長連結</h3><p><b>' + N.map(d => esc(d.data().who)).join('、') + '</b> 連到你的帳號了，可以看學習報告、確認家事。</p><p class="hint">如果不是你家的大人，請馬上告訴爸爸媽媽，到「家長專區」按「解除」。</p>')
+    }, 600)
+  }, () => { })
+}
 function listenCmds() {
   stopCmds(); const { F, db } = fb, who = me, done = new Set();
   cmdOff = F.onSnapshot(F.query(F.collection(db, 'cmds'), F.where('kid', '==', who)), async qs => {
@@ -238,8 +253,8 @@ window.__lbLinks = async () => {
   const el = $('par-link'); if (!el || !ready) return; const { F, db } = fb;
   let P; try { P = (await F.getDocs(F.query(F.collection(db, 'links'), F.where('kid', '==', me)))).docs } catch (e) { el.innerHTML = '<p class="hint" style="margin:0">連結家長的功能還沒開通，或現在沒有網路，晚點再試。</p>'; return }
   const live = curCode && curCode.me === me && curCode.exp > Date.now();
-  el.innerHTML = (P.length ? P.map(d => '<div class="pt"><span class="pi">🔗</span><span><b>' + esc(d.data().who) + '</b><small>已連結</small></span><button type="button" data-un="' + esc(d.id) + '">解除</button></div>').join('') : '') +
-    (live ? '<div class="lkc"><span>連結碼（24 小時內有效）</span><b>' + curCode.c.slice(0, 4) + ' ' + curCode.c.slice(4) + '</b><p class="hint">請家長用自己的手機打開家長頁，輸入這組碼。爸爸和媽媽可以用同一組。</p><button type="button" class="pri" id="lk-sh">📤 傳給家長</button></div>'
+  el.innerHTML = (P.length ? P.map(d => '<div class="pt"><span class="pi">🔗</span><span><b>' + esc(d.data().who) + '</b><small>' + (d.data().t ? (x => (x.getMonth() + 1) + '/' + x.getDate() + ' ')(d.data().t.toDate()) : '') + '連結・看得到學習報告</small></span><button type="button" data-un="' + esc(d.id) + '">解除</button></div>').join('') : '') +
+    (live ? '<div class="lkc"><span>連結碼（24 小時內有效）</span><b>' + curCode.c.slice(0, 4) + ' ' + curCode.c.slice(4) + '</b><p class="hint">請家長用自己的手機打開家長頁，輸入這組碼。<b>一組只能用一次</b>，爸爸和媽媽要各產生一組。</p><button type="button" class="pri" id="lk-sh">📤 傳給家長</button></div>'
       : '<p class="hint">家長用自己的手機，就能看報告、確認家事、改目標。一個孩子可以連好幾位家長，一位家長也能連好幾個孩子。</p><button type="button" class="pri" id="lk-new">產生連結碼</button>');
   el.querySelectorAll('[data-un]').forEach(b => b.onclick = async () => { if (!b.dataset.s) { b.dataset.s = 1; b.textContent = '確定解除？'; return } b.disabled = true; try { await F.deleteDoc(F.doc(db, 'links', b.dataset.un)) } catch (e) { } window.__lbLinks() });
   if ($('lk-new')) $('lk-new').onclick = async () => {
