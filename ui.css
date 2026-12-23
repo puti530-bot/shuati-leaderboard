@@ -447,3 +447,10 @@ nav a .ni svg{fill:none;stroke:none;width:34px;height:34px;margin:0 auto}
 
 /* 題目裡的比較清單：下面已經有選項，不重複顯示；錯題紀錄才顯示 */
 .qtext .lst,.pq .lst{display:none}
+/* 選項字多時自動縮小；再放不下就一列一個 */
+.opts button{text-wrap:balance}
+.opts[style*="--of"] button{font-size:var(--of)}
+.opts.one{grid-template-columns:1fr;gap:8px}
+.opts.one button{text-align:left;min-height:52px;padding:10px 14px;text-wrap:pretty}
+.opts.meas button{white-space:nowrap}
+@media(max-width:350px){.bfbar{gap:5px}.bfbar button{padding-left:7px;padding-right:7px;font-size:14px}#bf-go{font-size:15px;white-space:nowrap}}
