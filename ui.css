@@ -444,3 +444,6 @@ nav a .ni svg{fill:none;stroke:none;width:34px;height:34px;margin:0 auto}
 @media(max-width:360px){.qres .row{flex-direction:column;align-items:stretch}.qres .pri{flex:none}#partner{grid-template-columns:64px minmax(0,1fr);gap:8px}#td3 .td3r{gap:8px}#td3 .td3r button{padding:8px 8px;font-size:14px}}
 #partner .chips{flex-wrap:wrap}
 .qrow button:has(.zc){display:block;line-height:1.5}.qrow button:has(.zc) b{display:block;line-height:1.1}
+
+/* 題目裡的比較清單：下面已經有選項，不重複顯示；錯題紀錄才顯示 */
+.qtext .lst,.pq .lst{display:none}
