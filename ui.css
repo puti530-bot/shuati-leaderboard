@@ -326,3 +326,10 @@ nav a .ni svg{fill:none;stroke:none;width:34px;height:34px;margin:0 auto}
 @media (min-width:641px){nav a .ni{display:block;margin-right:6px}nav a .ni svg{width:28px;height:28px}nav a{padding:8px 16px 8px 12px}nav a[aria-current=page]{background:var(--nb);color:var(--n);font-weight:700}}
 @media (prefers-reduced-motion:reduce){nav a .ni{animation:none!important;transition:none}}
 @media (max-width:640px){#q-setup>.row.gobar,#b-tm .gobar{bottom:calc(66px + env(safe-area-inset-bottom));padding-bottom:20px}}
+
+/* ---------- 我方寵物攻擊時往前撲 ---------- */
+.cb-zone.me .art.leap{animation:leap .55s ease-out;position:relative;z-index:3}
+@keyframes leap{0%{transform:none}18%{transform:translateY(5px) scale(1.06,.92)}50%{transform:translateY(-34px) scale(1.18)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.cb-zone.me .art.leap{animation:none}}
+.mfx.onboss{width:170px}.mfx.onboss .fxl{font-size:14px;white-space:nowrap}
+.turnb.me{top:64px}
