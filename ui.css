@@ -393,3 +393,21 @@ nav a .ni svg{fill:none;stroke:none;width:34px;height:34px;margin:0 auto}
 .fvs{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0}.fvs span{background:#eef4f6;border-radius:14px;padding:8px 18px}.fvs .nx{background:#dff5e4;color:#1d6b40}.fvs small{display:block;font-size:12px}.fvs b{font-size:22px}.fvs em{font-style:normal;font-size:20px}
 .frt{font-weight:700;color:#23794a}.frt.rk{color:#b3400f}
 @media (max-width:359px){.shr{flex-wrap:wrap}.shb{width:100%}.shb button{flex:1}}
+
+/* ---------- 戰鬥演出 ---------- */
+.fnum{position:fixed;z-index:85;pointer-events:none;font-weight:900;font-size:21px;color:#fff;-webkit-text-stroke:4px #b3261e;paint-order:stroke fill;transform:translate(-50%,-50%);white-space:nowrap;animation:fnum .85s ease-out forwards}
+.fnum.cr{font-size:29px;-webkit-text-stroke-color:#c65a00;color:#ffe45c}.fnum.ul{font-size:40px;color:#ffe45c;-webkit-text-stroke:6px #7a1fa2}.fnum.me{-webkit-text-stroke-color:#5b2a86}.fnum.bl{font-size:16px;-webkit-text-stroke-color:#1a6fb8}.fnum.hl{-webkit-text-stroke-color:#1d7a43}.fnum.ko{font-size:30px;-webkit-text-stroke:0}
+@keyframes fnum{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}14%{opacity:1;transform:translate(-50%,-70%) scale(1.3)}28%{transform:translate(-50%,-70%) scale(1)}70%{opacity:1;transform:translate(-50%,-105%)}100%{opacity:0;transform:translate(-50%,-150%)}}
+.fboom{position:fixed;z-index:70;pointer-events:none;aspect-ratio:1;transform:translate(-50%,-50%);animation:fboom .36s ease-out forwards}.fboom img{width:100%;height:100%;object-fit:contain;display:block}
+@keyframes fboom{0%{opacity:.6;transform:translate(-50%,-50%) rotate(var(--r)) scale(.35)}30%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1.08)}60%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(1.18)}}
+.ccard.fhit .art{filter:brightness(2.4) saturate(.3)}
+.cb-zone{transition:box-shadow .15s}.cb-zone.act{position:relative;z-index:5;box-shadow:0 0 0 2px #ffcf4d}
+.hpb,.cb-zone .gp{position:relative}.hpb i,.cb-zone .gp i{position:relative;z-index:1}.gh{position:absolute;left:0;top:0;bottom:0;background:#ffd98a;border-radius:inherit;transition:width .35s ease-out}
+.ucut{position:fixed;inset:0;z-index:82;pointer-events:none;display:flex;align-items:center;background:rgba(12,30,44,.55);animation:ucut .9s forwards}
+.ucut .ub{width:100%;height:190px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,transparent,var(--gc) 18%,var(--gc) 82%,transparent);animation:ucub .9s cubic-bezier(.2,.8,.3,1) forwards}
+.ucut .up{width:180px;height:180px}.ucut .up svg{width:100%;height:100%}.ucut .ut{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}.ucut .ut small{display:block;font-size:17px;font-weight:700}.ucut .ut b{font-size:clamp(24px,7.5vw,40px);line-height:1.2}
+@keyframes ucut{0%{opacity:0}12%,85%{opacity:1}100%{opacity:0}}
+@keyframes ucub{0%{transform:translateX(-60%) skewY(-4deg)}22%{transform:translateX(0) skewY(-4deg)}80%{transform:translateX(2%) skewY(-4deg)}100%{transform:translateX(50%) skewY(-4deg)}}
+.bfbar #bf-spd{flex:0 0 auto;min-width:46px;padding-left:8px;padding-right:8px;font-weight:700}.bfbar #bf-spd[aria-pressed=true]{background:var(--skybg);border-color:var(--sky)}
+@media (max-width:400px){.bfbar{gap:6px}.bfbar button{padding-left:10px;padding-right:10px;font-size:15px}}
+.bfbar{flex-wrap:nowrap}.bfbar #bf-go{flex:1 1 auto;min-width:0;white-space:nowrap}.bfbar #bf-auto,.bfbar #bf-quit{flex:0 0 auto;white-space:nowrap}
