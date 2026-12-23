@@ -487,3 +487,13 @@ nav a .ni svg{fill:none;stroke:none;width:34px;height:34px;margin:0 auto}
 #ch-ok,#cf-go,#ce-ok{position:sticky;bottom:56px;z-index:2;box-shadow:0 -4px 12px 6px #fff}
 @media(min-width:700px){.parh h2{color:var(--ink)}.parh>div>span{color:var(--mute)}}
 #v-parent>.card:nth-of-type(2){margin-top:14px}
+/* 星等、升星卡 */
+.stars{display:flex;justify-content:center;align-items:center;text-decoration:none;font-size:13px;line-height:1.15;min-height:16px}
+.stars b{font-weight:400;color:#cfd6dc}.stars b.on{color:#f5a300;text-shadow:0 0 1px #a86400}.stars .dia{font-size:1em;margin-left:1px}.stars .dia.off{filter:grayscale(1);opacity:.4}.stars .dia:only-child{font-size:1.35em;filter:drop-shadow(0 0 4px #58c8ff)}
+.pmini .stars{font-size:10.5px;min-height:14px}#p-detail .stars{justify-content:flex-start;font-size:24px;margin-top:8px}.stbig .stars{font-size:32px}
+.upbox{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#fff8e3;border:1.5px solid #f3d48a;border-radius:14px;padding:10px 14px;margin:10px 0;font-size:15px}.upbox>b{flex:1 1 100%}.upbox .ok{color:#1c7a45;font-weight:700}.upbox .pri{margin-left:auto}.upbox .lnk{padding:4px 0;min-height:36px}.upbox.full{background:#eaf7ff;border-color:#a9dcf5}
+.pcds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pcd{border-radius:14px;padding:10px 6px 8px;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}.pcd strong{font-size:28px;line-height:1.1}.pcd b{font-size:15px}.pcd small{font-size:12px;min-height:40px;display:flex;align-items:center}.pcd button{width:100%;min-height:40px;padding:4px 2px;font-size:12.5px;background:#fff;color:#234;border:0;border-radius:10px;box-shadow:none}.pcd button:disabled{background:rgba(255,255,255,.35);color:#fff;opacity:1}
+.cdtag{display:inline-block;background:#fff1c9;color:#7a4b00;font-weight:700;border-radius:99px;padding:2px 8px}
+@media(min-width:700px){.pcds{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:640px){#p-detail .pdet>div:last-child>.upbox{order:-1}}
+.pcd.rN{background:#68738a}.pcd.rG{background:#1f8653}
