@@ -20,9 +20,58 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // 每個帳號的進度：只有本人能讀、能寫
+    // 這個人是不是孩子 kid 已連結的家長
+    function isParentOf(kid) {
+      return request.auth != null && exists(/databases/$(database)/documents/links/$(kid + '_' + request.auth.uid));
+    }
+
+    // 連結碼：孩子帳號產生，24 小時內有效；要知道完整的碼才查得到，不能列出全部
+    match /codes/{code} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null
+        && code.matches('[A-HJ-NP-Z2-9]{8}')
+        && request.resource.data.keys().hasOnly(['kid', 'nick', 'exp'])
+        && request.resource.data.kid == request.auth.uid
+        && request.resource.data.nick == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.nick
+        && request.resource.data.exp is timestamp
+        && request.resource.data.exp > request.time
+        && request.resource.data.exp < request.time + duration.value(25, 'h');
+      allow delete: if request.auth != null && resource.data.kid == request.auth.uid;
+    }
+
+    // 家長和孩子的連結：可以多對多。要有孩子的有效連結碼才能建立；兩邊都能看、都能解除，不能改
+    match /links/{id} {
+      allow get, list: if request.auth != null && (resource.data.par == request.auth.uid || resource.data.kid == request.auth.uid);
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['kid', 'par', 'who', 'code', 't'])
+        && request.resource.data.par == request.auth.uid
+        && request.resource.data.kid is string
+        && request.resource.data.kid != request.auth.uid
+        && id == request.resource.data.kid + '_' + request.auth.uid
+        && request.resource.data.who is string && request.resource.data.who.size() >= 1 && request.resource.data.who.size() <= 8
+        && request.resource.data.t == request.time
+        && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.kid == request.resource.data.kid
+        && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.exp > request.time;
+      allow delete: if request.auth != null && (resource.data.par == request.auth.uid || resource.data.kid == request.auth.uid);
+    }
+
+    // 家長從自己手機送出的確認和設定：孩子的裝置收到、套用後就刪掉
+    match /cmds/{id} {
+      allow get, list: if request.auth != null && (resource.data.par == request.auth.uid || resource.data.kid == request.auth.uid);
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['kid', 'par', 'k', 'v', 't'])
+        && request.resource.data.par == request.auth.uid
+        && request.resource.data.kid is string
+        && isParentOf(request.resource.data.kid)
+        && request.resource.data.k in ['chore', 'pay', 'goal', 'lock', 'pin']
+        && request.resource.data.v is string && request.resource.data.v.size() <= 2000
+        && request.resource.data.t == request.time;
+      allow delete: if request.auth != null && (resource.data.par == request.auth.uid || resource.data.kid == request.auth.uid);
+    }
+
+    // 每個帳號的進度：本人能讀寫；已連結的家長只能看
     match /users/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
+      allow read: if request.auth != null && (request.auth.uid == uid || isParentOf(uid));
       allow create, update: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['nick', 'save', 'saved', 't'])
         && request.resource.data.nick is string

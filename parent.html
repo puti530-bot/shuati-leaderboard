@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0e6f86">
+<title>家長頁｜刷題冒險島</title>
+<script src="report.js"></script>
+<style>
+:root{--ink:#17323a;--mute:#4d6168;--line:#d7e4e8;--sky:#0e7a93;--deep:#0e6f86}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;font-size:17px;line-height:1.5;color:var(--ink);background:linear-gradient(#0e6f86 0,#2191a6 150px,#f1f8f9 151px) no-repeat #f1f8f9}
+main{max-width:620px;margin:0 auto;padding:16px 14px 50px}
+header{display:flex;justify-content:space-between;align-items:center;color:#fff;margin:2px 2px 14px}h1{font-size:21px;margin:0}
+h3{font-size:18px;margin:20px 2px 8px}
+.card{background:#fff;border-radius:20px;box-shadow:0 2px 12px rgba(20,60,75,.1);padding:16px;margin:0 0 10px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 15px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.pri{background:var(--sky);border-color:var(--sky);color:#fff;font-weight:700}button:disabled{opacity:.5}
+button.link{border:0;background:none;color:var(--deep);text-decoration:underline;padding:8px}header button{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4);font-size:15px}
+input{font:inherit;width:100%;padding:11px 13px;border-radius:13px;border:1px solid #b9c8cd;margin:5px 0 10px;background:#fff;color:var(--ink)}
+label{font-size:15px;font-weight:600}.hint{color:var(--mute);font-size:15px;margin:6px 0}.err{color:#b8402f;font-size:15px;min-height:1.4em;margin:4px 0}
+.kids{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px}.kids button{flex:0 0 auto;border-radius:99px;font-weight:700;border-color:transparent;position:relative}.kids button[aria-pressed=true]{background:#fff4d2;border-color:#f0b429;color:#6b4300}.kids .dot::after{content:"";position:absolute;top:0;right:4px;width:12px;height:12px;border-radius:50%;background:#ef5b4c;border:2px solid #fff}
+.kids .add{background:rgba(255,255,255,.2);color:#fff;border:1px dashed rgba(255,255,255,.7)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.top b{font-size:22px}
+.r{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.r:first-child{border-top:0;padding-top:0}.r:last-child{padding-bottom:0}.r>span{flex:1;min-width:0}.r small{display:block;color:var(--mute);font-size:14px}.r>button{flex:0 0 auto}
+.r.col{flex-direction:column;align-items:stretch}.r.col>span{flex:none}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.seg button{padding:8px 0}.seg button[aria-pressed=true],.who button[aria-pressed=true]{background:#e2f3f6;border:2px solid var(--sky);color:var(--deep);font-weight:700}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.sw{width:58px;min-height:34px!important;height:34px;border-radius:99px;background:#b9c8cd;border:0;padding:0;position:relative}.sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .15s}.sw[aria-checked=true]{background:var(--sky)}.sw[aria-checked=true]::after{left:28px}
+.ck{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:6px 0}.ck i{font-style:normal;flex:0 0 28px;height:28px;border-radius:50%;border:2px solid #b9c8cd;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}.ck[aria-pressed=true]{background:#eaf7f0;border-color:#9bd3b5}.ck[aria-pressed=true] i{background:#2f9e6e;border-color:#2f9e6e}.ck span{flex:1}.ck small{display:block;color:var(--mute);font-size:14px}
+.full{width:100%;margin-top:8px}.code{font-size:24px;letter-spacing:.12em;text-align:center;text-transform:uppercase}
+#tip{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:#123f4b;color:#fff;padding:12px 18px;border-radius:16px;transition:transform .25s;max-width:92vw;width:max-content;font-size:16px;z-index:9}#tip.on{transform:translate(-50%,0)}
+button:focus-visible,input:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+</style></head><body><main>
+<header><h1>👨‍👩‍👧 家長頁</h1><button id="out" hidden>登出</button></header>
+<div id="root"><div class="card">連線中…</div></div></main><div id="tip" role="status"></div>
+<script src="lb-config.js"></script><script type="module" src="parent.js"></script></body></html>

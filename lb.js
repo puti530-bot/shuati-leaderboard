@@ -25,6 +25,7 @@ const BAD = ['幹', '靠北', '白癡', '白痴', '智障', '去死', '婊', '�
 function normNick(s) { return (s || '').normalize('NFKC').trim() }
 function nickOK(s) { if (s.length < 2 || s.length > 12) return '暱稱要 2～12 個字'; const l = s.toLowerCase(); if (BAD.some(b => l.includes(b))) return '這個暱稱不太適合，換一個吧'; if (/[<>@\/\s.]/.test(s)) return '暱稱不能有空白和 < > @ / .'; return '' }
 const ERR = {
+  'is-parent': '這是家長帳號，不能用來玩。請開家長頁：puti530-bot.github.io/shuati-leaderboard/parent.html',
   'nick-taken': '這個暱稱已經有人用了，換一個吧',
   'auth/email-already-in-use': '這個 email 已經註冊過了，請直接登入',
   'auth/invalid-email': 'email 格式不對', 'auth/missing-email': '請先輸入 email',
@@ -58,7 +59,7 @@ function gate(mode, msg) {
     '<input id="g-pw" type="password" placeholder="密碼（至少 6 個字）" autocomplete="' + (reg ? 'new-password' : 'current-password') + '"><label style="display:block;text-align:left;font-size:14px;color:#555"><input type="checkbox" id="g-show" style="width:auto;margin:0 6px 0 2px">顯示密碼</label>' +
     '<p class="gerr" id="g-err">' + esc(msg || '') + '</p><button type="button" class="go" id="g-go">' + (reg ? '註冊並開始' : '登入') + '</button>' +
     (reg ? '' : '<button type="button" class="glink" id="g-fg">忘記密碼？</button>') +
-    '<button type="button" class="glink" id="g-x">先逛逛，晚點再登入</button><p class="ghint">' + (reg ? '只要 3 樣：email、密碼、暱稱。<br>排行榜上只顯示暱稱，不會顯示 email。' : '換手機、換電腦，用同一組 email 和密碼登入，進度都在。') + '</p></div>');
+    '<button type="button" class="glink" id="g-x">先逛逛，晚點再登入</button><a class="glink" style="display:block" href="parent.html">我是家長，看孩子的學習報告</a><p class="ghint">' + (reg ? '只要 3 樣：email、密碼、暱稱。<br>排行榜上只顯示暱稱，不會顯示 email。' : '換手機、換電腦，用同一組 email 和密碼登入，進度都在。') + '</p></div>');
   if (mode === 'wait') return;
   $('g-li').onclick = () => gate('in'); $('g-rg').onclick = () => gate('reg'); $('g-x').onclick = ungate;
   const em = () => $('g-em').value.trim();
@@ -103,6 +104,7 @@ async function loadCloud(user) {
   const { F, db } = fb; let snap;
   for (let i = 0; i < 3; i++) { snap = await F.getDoc(F.doc(db, 'users', user.uid)); if (snap.exists()) break; await new Promise(r => setTimeout(r, 800)) }
   const d = snap.exists() ? snap.data() : {};
+  if (!d.nick && !pendNick) throw { code: 'is-parent' };
   myNick = d.nick || pendNick; me = user.uid;
   const loc = L.state, locMine = loc.g && loc.g.uid === me, locFree = !(loc.g && loc.g.uid);
   if (d.save) {
@@ -126,6 +128,7 @@ async function loadCloud(user) {
   { const st = $('status'); if (st) st.textContent = '已登入：' + myNick + '・進度會自動存到雲端' }
   const s = $('svwarn'); if (s) s.hidden = true;
   await upload(true);
+  listenCmds();
   refreshBonus(true)
 }
 async function upload(force) {
@@ -209,16 +212,47 @@ function showMove() {
   $('mv-go').onclick = showBackup
 }
 function showAcct() {
-  modal('<h3>👤 我的帳號</h3><p>暱稱：<b>' + esc(myNick) + '</b></p><p class="hint">進度會自動存到雲端。換手機、換電腦，用同一組暱稱和密碼登入就能接著玩。</p><div class="row" style="justify-content:center"><button type="button" id="ac-out">登出</button></div>');
+  modal('<h3>👤 我的帳號</h3><p>暱稱：<b>' + esc(myNick) + '</b></p><p class="hint">進度會自動存到雲端。換手機、換電腦，用同一組 email 和密碼登入就能接著玩。</p><div class="row" style="justify-content:center"><button type="button" id="ac-out">登出</button></div>');
   $('ac-out').onclick = async () => {
     try { await upload(true) } catch (e) { }
-    ready = false; window.__lbCloud = 0;
+    ready = false; window.__lbCloud = 0; stopCmds();
     L.setState({ saved: 0, attempts: [] });
     await fb.U.signOut(fb.auth)
   }
 }
+/* ---------- 連結家長（多對多） ---------- */
+let cmdOff = null;
+function stopCmds() { if (cmdOff) { cmdOff(); cmdOff = null } }
+function listenCmds() {
+  stopCmds(); const { F, db } = fb, who = me, done = new Set();
+  cmdOff = F.onSnapshot(F.query(F.collection(db, 'cmds'), F.where('kid', '==', who)), async qs => {
+    if (!ready || me !== who) return;
+    const N = qs.docs.filter(d => !done.has(d.id)).sort((a, b) => ((a.data().t && a.data().t.toMillis()) || 0) - ((b.data().t && b.data().t.toMillis()) || 0)); if (!N.length) return;
+    N.forEach(d => { done.add(d.id); const c = d.data(); try { L.applyCmd(c.k, c.v) } catch (e) { console.warn('cmd', e) } });
+    try { await upload(true); for (const d of N) await F.deleteDoc(d.ref) } catch (e) { }
+  }, () => { })
+}
+const PURL = new URL('parent.html', location.href).href.split(/[?#]/)[0], CS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+let curCode = null;
+window.__lbLinks = async () => {
+  const el = $('par-link'); if (!el || !ready) return; const { F, db } = fb;
+  let P; try { P = (await F.getDocs(F.query(F.collection(db, 'links'), F.where('kid', '==', me)))).docs } catch (e) { el.innerHTML = '<p class="hint" style="margin:0">連結家長的功能還沒開通，或現在沒有網路，晚點再試。</p>'; return }
+  const live = curCode && curCode.me === me && curCode.exp > Date.now();
+  el.innerHTML = (P.length ? P.map(d => '<div class="pt"><span class="pi">🔗</span><span><b>' + esc(d.data().who) + '</b><small>已連結</small></span><button type="button" data-un="' + esc(d.id) + '">解除</button></div>').join('') : '') +
+    (live ? '<div class="lkc"><span>連結碼（24 小時內有效）</span><b>' + curCode.c.slice(0, 4) + ' ' + curCode.c.slice(4) + '</b><p class="hint">請家長用自己的手機打開家長頁，輸入這組碼。爸爸和媽媽可以用同一組。</p><button type="button" class="pri" id="lk-sh">📤 傳給家長</button></div>'
+      : '<p class="hint">家長用自己的手機，就能看報告、確認家事、改目標。一個孩子可以連好幾位家長，一位家長也能連好幾個孩子。</p><button type="button" class="pri" id="lk-new">產生連結碼</button>');
+  el.querySelectorAll('[data-un]').forEach(b => b.onclick = async () => { if (!b.dataset.s) { b.dataset.s = 1; b.textContent = '確定解除？'; return } b.disabled = true; try { await F.deleteDoc(F.doc(db, 'links', b.dataset.un)) } catch (e) { } window.__lbLinks() });
+  if ($('lk-new')) $('lk-new').onclick = async () => {
+    const b = $('lk-new'); b.disabled = true; const r = crypto.getRandomValues(new Uint8Array(8)), c = [...r].map(x => CS[x % 32]).join(''), exp = Date.now() + 864e5;
+    try { await F.setDoc(F.doc(db, 'codes', c), { kid: me, nick: myNick, exp: F.Timestamp.fromMillis(exp) }); curCode = { c, exp, me }; window.__lbLinks() } catch (e) { b.disabled = false; b.textContent = '沒有成功，再試一次' }
+  };
+  if ($('lk-sh')) $('lk-sh').onclick = async () => {
+    const u = PURL + '#' + curCode.c, t = '刷題冒險島：連結「' + myNick + '」的家長頁（連結碼 ' + curCode.c + '，24 小時內有效）';
+    if (navigator.share) { try { await navigator.share({ text: t, url: u }); return } catch (e) { if (e && e.name === 'AbortError') return } }
+    try { await navigator.clipboard.writeText(t + '\n' + u); $('lk-sh').textContent = '✅ 已複製，貼到 LINE' } catch (e) { modal('<h3>傳給家長</h3><p style="word-break:break-all">' + esc(t) + '<br>' + esc(u) + '</p>') }
+  }
+};
 window.showRank = showRank; window.showMove = showMove;
-{ const hm = $('home-more'); if (hm) hm.querySelector('summary').addEventListener('click', async e => { if (hm.open) return; e.preventDefault(); if (await L.parentOK('開啟家長區')) hm.open = true }) }
 $('lb-open').onclick = showRank; { const nr = $('nav-rank'); if (nr) nr.onclick = e => { e.preventDefault(); showRank(); }; } $('mv-open').onclick = showMove; $('acct-open').onclick = showAcct;
 
 /* ---------- start ---------- */
@@ -238,7 +272,7 @@ if (window.LB_CFG && window.LB_CFG.apiKey) {
   init().then(({ U, auth }) => {
     U.onAuthStateChanged(auth, async user => {
       authKnown = true;
-      if (!user) { ready = false; window.__lbCloud = 0; $('acct-open').hidden = true; updTop(); if (!$('g-go')) ungate(); return }
+      if (!user) { ready = false; window.__lbCloud = 0; stopCmds(); $('acct-open').hidden = true; updTop(); if (!$('g-go')) ungate(); return }
       gate('wait', '讀取你的進度…');
       if (regP) { try { await regP } catch (e) { return } }
       try { await loadCloud(user); $('acct-open').hidden = false; $('acct-open').textContent = '👤 ' + myNick; updTop(); ungate(); setTimeout(() => pushLb().catch(() => { }), 3000) }

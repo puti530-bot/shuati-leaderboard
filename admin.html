@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>家長管理頁｜刷題冒險島</title>
+<title>網站管理頁｜刷題冒險島</title>
 <style>
 body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#f5f3ee;color:#222}
 main{max-width:860px;margin:0 auto;padding:16px}
@@ -15,9 +15,10 @@ th{color:#777;font-weight:500}.muted{color:#888;font-size:13px}.err{color:#c0392
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button.on{background:#3a8dde;color:#fff;border-color:#3a8dde}
 .ban{background:#fdecea;color:#c0392b;border-radius:6px;padding:1px 6px;font-size:12px}
 code{background:#f0f0f0;padding:3px 6px;border-radius:6px;user-select:all;word-break:break-all}
-.wrap{overflow-x:auto}
+.wrap{overflow-x:auto}button{min-height:40px}
+@media(max-width:640px){.acc,.acc tbody{display:block}.acc tr{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:12px 0;border-bottom:1px solid #e3e3e3}.acc tr:first-child{display:none}.acc td{border:0;padding:2px 0}.acc td:first-child{font-size:17px}.acc td[data-l]::before{content:attr(data-l) ' ';color:#777}.acc td:last-child{flex-basis:100%}}
 </style></head><body><main>
-<h1>👨‍👩‍👧 家長管理頁</h1><p class="muted">只有管理員帳號能看到資料。這一頁不會出現在孩子的畫面上。</p>
+<h1>🛠️ 網站管理頁</h1><p class="muted">管所有帳號和排行榜，只有管理員能看。要看自己孩子的報告、確認家事，請到 <a href="parent.html"><b>家長頁</b></a>。</p>
 <div id="root" class="card">連線中…</div>
 </main>
 <script src="lb-config.js"></script>
@@ -49,6 +50,7 @@ function notAdminView(u){
   root.innerHTML='<h2 style="margin-top:0">還不是管理員</h2><p>已登入，但這個帳號還沒有管理權限。請把下面這串<b>管理員代碼</b>複製給 Claude，Claude 會幫你開權限：</p><p><code id="uid">'+esc(u.uid)+'</code> <button id="cp">複製</button></p><p class="muted">（這串代碼只是帳號編號，不是密碼，給別人看也沒關係。）</p><button id="out">登出</button>';
   $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(u.uid);$('cp').textContent='✅ 已複製'}catch(e){}};$('out').onclick=()=>U.signOut(auth)}
 
+let RULES='';fetch('firestore.rules?x='+Date.now()).then(r=>r.ok?r.text():'').then(t=>RULES=t).catch(()=>{});
 let USERS=[],LB={},BANS=new Set(),gsel=0;
 async function load(){
   root.innerHTML='讀取中…';
@@ -68,14 +70,15 @@ function render(){
   h+='<h2>🏆 本週排行榜（週一 '+wk.slice(4,6)+'/'+wk.slice(6)+' 起）</h2><div class="tabs">'+[1,2,3,4,5,6].map(g=>'<button data-g="'+g+'" class="'+(g===gsel?'on':'')+'">'+GRN[g]+'（'+LB[g].length+'）</button>').join('')+'</div>';
   const rows=LB[gsel]||[];
   h+=rows.length?'<div class="wrap"><table><tr><th>名次</th><th>暱稱</th><th>本週答對</th><th>更新</th><th></th></tr>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.nick)+(BANS.has(r.uid)?' <span class="ban">停權</span>':'')+'</td><td>'+(r.n|0)+'</td><td class="muted">'+fmt(r.t)+'</td><td><button class="red" data-del="'+esc(r.uid)+'">從榜上移除</button></td></tr>').join('')+'</table></div>':'<p class="muted">這個年級本週還沒有人上榜。</p>';
-  h+='<h2>👥 所有帳號（'+USERS.length+'）</h2><div class="wrap"><table><tr><th>暱稱</th><th>年級</th><th>做過測驗</th><th>答對總題數</th><th>金幣</th><th>寵物</th><th>最後練習</th><th></th></tr>'+
-    USERS.map(x=>'<tr><td><b>'+esc(x.nick)+'</b>'+(BANS.has(x.uid)?' <span class="ban">停權</span>':'')+'</td><td>'+(GRN[x.grade]||'—')+'</td><td>'+x.n+' 次</td><td>'+x.right+'</td><td>'+x.coin+'</td><td>'+x.pets+'</td><td class="muted">'+fmt(x.last)+'</td><td style="white-space:nowrap"><button data-rn="'+esc(x.uid)+'">改暱稱</button>'+(BANS.has(x.uid)?'<button data-unban="'+esc(x.uid)+'">解除停權</button>':'<button class="red" data-ban="'+esc(x.uid)+'">停權</button>')+'</td></tr>').join('')+'</table></div>';
-  h+='<p class="muted" style="margin-top:14px">・停權：這個帳號不能再上排行榜，本週的排名也會移除；孩子還是可以登入練習。<br>・改暱稱：遇到不當暱稱時用。孩子重新整理網頁後就會看到新暱稱。<br>・孩子忘記密碼：請孩子在登入畫面按「忘記密碼？」，會寄重設信到他註冊的 email。<br>・你的管理員代碼：<code>'+esc(u.uid)+'</code></p><p id="msg"></p>';
+  h+='<h2>👥 所有帳號（'+USERS.length+'）</h2><div class="wrap"><table class="acc"><tr><th>暱稱</th><th>年級</th><th>做過測驗</th><th>答對總題數</th><th>金幣</th><th>寵物</th><th>最後練習</th><th></th></tr>'+
+    USERS.map(x=>'<tr><td><b>'+esc(x.nick)+'</b>'+(BANS.has(x.uid)?' <span class="ban">停權</span>':'')+'</td><td>'+(GRN[x.grade]||'—')+'</td><td data-l="測驗">'+x.n+' 次</td><td data-l="答對">'+x.right+'</td><td data-l="金幣">'+x.coin+'</td><td data-l="寵物">'+x.pets+'</td><td class="muted" data-l="最後練習">'+fmt(x.last)+'</td><td style="white-space:nowrap"><button data-rn="'+esc(x.uid)+'">改暱稱</button>'+(BANS.has(x.uid)?'<button data-unban="'+esc(x.uid)+'">解除停權</button>':'<button class="red" data-ban="'+esc(x.uid)+'">停權</button>')+'</td></tr>').join('')+'</table></div>';
+  h+='<p class="muted" style="margin-top:14px">・停權：這個帳號不能再上排行榜，本週的排名也會移除；孩子還是可以登入練習。<br>・改暱稱：遇到不當暱稱時用。孩子重新整理網頁後就會看到新暱稱。<br>・孩子忘記密碼：請孩子在登入畫面按「忘記密碼？」，會寄重設信到註冊時的 email。<br>・你的管理員代碼：<code>'+esc(u.uid)+'</code></p><h2>🔧 資料庫規則</h2><p class="muted">Claude 說規則有更新時才需要做：① 按「複製規則」② 按「打開 Firebase」③ 把裡面的文字全選刪掉、貼上 ④ 按「發布」。</p><button id="rcp">📋 複製規則</button> <a href="https://console.firebase.google.com/project/shuati-leaderboard/firestore/rules" target="_blank" rel="noopener"><button type="button">打開 Firebase</button></a><p id="msg"></p>';
   root.innerHTML=h;
+  $('rcp').onclick=async()=>{const b=$('rcp');if(!RULES){b.textContent='讀取失敗，重新整理再試';return}try{await navigator.clipboard.writeText(RULES);b.textContent='✅ 已複製'}catch(e){b.textContent='不能自動複製，請換電腦試'}};
   $('rf').onclick=load;$('out').onclick=()=>U.signOut(auth);
   root.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gsel=+b.dataset.g;render()});
   root.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>act(async()=>{await F.deleteDoc(F.doc(db,'lb_'+wk+'_'+gsel,b.dataset.del))},'已從榜上移除'));
-  root.querySelectorAll('[data-ban]').forEach(b=>b.onclick=()=>{const x=USERS.find(y=>y.uid===b.dataset.ban);if(!confirm('確定要停權「'+x.nick+'」嗎？他不能再上排行榜。'))return;act(async()=>{await F.setDoc(F.doc(db,'bans',x.uid),{t:F.serverTimestamp()});await Promise.all([1,2,3,4,5,6].map(g=>F.deleteDoc(F.doc(db,'lb_'+wk+'_'+g,x.uid))))},'已停權')});
+  root.querySelectorAll('[data-ban]').forEach(b=>b.onclick=()=>{const x=USERS.find(y=>y.uid===b.dataset.ban);if(!confirm('確定要停權「'+x.nick+'」嗎？這個帳號不能再上排行榜。'))return;act(async()=>{await F.setDoc(F.doc(db,'bans',x.uid),{t:F.serverTimestamp()});await Promise.all([1,2,3,4,5,6].map(g=>F.deleteDoc(F.doc(db,'lb_'+wk+'_'+g,x.uid))))},'已停權')});
   root.querySelectorAll('[data-unban]').forEach(b=>b.onclick=()=>act(async()=>{await F.deleteDoc(F.doc(db,'bans',b.dataset.unban))},'已解除停權'));
   root.querySelectorAll('[data-rn]').forEach(b=>b.onclick=()=>{const x=USERS.find(y=>y.uid===b.dataset.rn);let nn=prompt('把「'+x.nick+'」改成什麼暱稱？（2～12 個字）',x.nick);if(nn==null)return;nn=nn.normalize('NFKC').trim();
     if(nn.length<2||nn.length>12||/[<>@\/\s.]/.test(nn)){alert('暱稱要 2～12 個字，不能有空白和 < > @ / .');return}
