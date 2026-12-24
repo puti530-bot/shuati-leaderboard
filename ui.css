@@ -573,3 +573,9 @@ button .zv,.ckdot .zv,.tag .zv,[aria-selected=true] .zv{color:inherit;opacity:.8
 .qrow button .ckdot{display:block;margin:2px auto 0;width:max-content}
 #mbox .ckrow{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;justify-items:center}#mbox .ckrow .ckd{width:100%;max-width:36px;height:auto;aspect-ratio:1}
 .ftier button:not([aria-pressed=true]){color:color-mix(in srgb,var(--gc) 62%,#000)}
+
+/* ---------- 奧數挑戰 ---------- */
+#drill{flex-wrap:wrap}.drb{flex:1 1 calc(50% - 10px)}.drb.ol{flex-basis:100%;min-height:62px;background:#fff0c2;box-shadow:0 4px 0 #e6c978;color:#4f3a06}.drb.ol.dn{background:#f6f1e1;box-shadow:0 4px 0 #dcd3b8}
+.olv{max-width:100%;height:auto;display:block;margin:10px 0 4px}.opts .olv{margin:0 auto}
+.qhp{display:flex}.qhp p{flex:1;margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#fff7e0;border:2px dashed #ecc862;font-size:16px}.qhp p[hidden],#q-hint[hidden]{display:none}#q-hint{margin-top:12px;min-height:44px;background:#fff7e0;border:2px solid #ecc862;color:#5a4306;font-weight:700}
+.olpop{width:150px;height:150px;margin:6px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 30%,color-mix(in srgb,var(--gc) 45%,#fff));box-shadow:0 0 26px var(--gc)}.olpop img,.olpop svg{max-width:96px;max-height:96px}.oltag{color:#fff;border-radius:10px;padding:3px 10px;font-weight:700}#ol-box{margin-top:12px;min-height:50px;width:100%}
