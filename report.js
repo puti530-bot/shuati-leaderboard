@@ -26,6 +26,7 @@ function make(st,names){
     else say.push('這週還沒開始練習。');
     if(wk.n>=20&&pv.n>=20){const d=wk.p-pv.p;say.push(d>=5?'答對率比上週進步 '+d+' 分，可以好好稱讚。':d<=-5?'答對率比上週低 '+(-d)+' 分，可能是題目變難或太急，可以陪孩子看一下錯題。':'答對率和上週差不多。')}
     if(qw.length)say.push('這週有 '+qw.length+' 回沒做完就放棄（共做 '+qw.reduce((s,x)=>s+(x.n||0),0)+' 題、錯 '+qw.reduce((s,x)=>s+(x.n||0)-(x.r||0),0)+' 題），沒有算進上面的答對率。可以問問是太難還是太累。');
+    {const gs=A.filter(x=>x.t&&ymd(new Date(x.t))>=ymd(mon)).reduce((s,x)=>s+(x.gs||0),0);if(gs)say.push('這週有 '+gs+' 題答對了，但孩子自己說不太確定，隔天會再考。願意說不確定是好習慣，可以稱讚。')}
     const lo=subj.filter(x=>x.n>=20).sort((a,b)=>a.p-b.p)[0];if(lo&&lo.p<80)say.push(lo.name+'最需要加強（近 30 天答對 '+lo.p+'%）。');
     {const fl=(g.foglog||[]).filter(x=>x.d>=ymd(mon));if(fl.length)say.push('這週真的練會了'+fl.slice(-3).map(x=>'「'+x.tag.replace(/^競賽：/,'')+'」').join('、')+'。可以問問：「你是怎麼想通的？」稱讚方法，比稱讚聰明更有用。')}
     if(weak[0])say.push('先練「'+weak[0].tag+'」：做 '+weak[0].n+' 題錯 '+weak[0].w+' 題。')}
