@@ -1333,7 +1333,6 @@ const LIANG='本:書|隻:貓|朵:花|條:魚|輛:車|張:紙|棵:樹|顆:星星|
 const BUSHOU='河:氵（水）:水|林:木:樹木|跑:足:腳的動作|說:言:說話|打:扌（手）:手的動作|媽:女:女性|情:忄（心）:心情|燈:火:火、光|鐵:金:金屬|花:艸（艹）:植物|雲:雨:天氣|晴:日:太陽|吃:口:嘴巴|看:目:眼睛|聽:耳:耳朵|病:疒:生病|貨:貝:錢財|送:辵（辶）:走路、行動|刻:刀（刂）:刀|狗:犬（犭）:動物|鳴:鳥:鳥|粒:米:米、糧食|紙:糸:絲線|被:衣（衤）:衣服|研:石:石頭|稻:禾:穀物|筆:竹:竹子|盤:皿:器皿|頭:頁:頭部|冰:冫:寒冷';
 const CUO='環境:環竟|比賽:比塞|操場:燥場|再見:在見|辦法:辨法|一致:一至|迫不及待:迫不急待|再接再厲:再接再勵|健康:建康|鼓勵:鼓厲|乾燥:乾躁|安靜:安淨|準備:準被|已經:己經|幫忙:幫亡|煩惱:煩腦|頭腦:頭惱|浪費:浪廢|消息:消習|恍然大悟:晃然大悟|獲得:穫得|收穫:收獲|歷史:曆史|冒險:帽險|練習:鍊習';
 const SP=(s,sep)=>s.split('|').map(x=>x.split(sep||':'));
-function mkGenC(it){const lv=it[0],tag=it[1],app=it[2],q=it[3],o=it[4],ex=it[5];const exp=/想法/.test(ex)?ex:'<b>想法：</b>'+ex;return{lv,tag,app:app?1:0,f(){if(typeof o==='string'){const acc=o.split('|');return{q,t:'txt',acc,ans:acc[0],exp}}const op=shuf(o);return{q,t:'choice',opts:op,ans:op.indexOf(o[0]),exp}}}}
 const others=(arr,not,n)=>shuf([...new Set(arr)].filter(x=>x!==not)).slice(0,n||3);
 function cyItems(list,lvA,lvB){const C=SP(list),names=C.map(c=>c[0]),means=C.map(c=>c[1]);const out=[];
  C.forEach(([c,m])=>{out.push([lvA,'成語意思',0,'「'+c+'」是什麼意思？',[m,...others(means,m)],'<b>想法：</b>把成語拆開看字面，再想它比喻的意思。「'+c+'」的意思是：'+m+'。']);
@@ -6091,7 +6090,6 @@ function PR(q,units,ans,exp){return{q:q,t:'pair',units:units,ans:ans,exp:exp}}
 function nm(){return pick(NM)}
 function two(){var a=pick(NM),b=pick(NM.filter(function(x){return x!==a}));return[a,b]}
 function f2(v){return ds(v/100).replace(/\.0$/,'')}
-function SF(n,d){var g=gcd(n,d);return F(n/g,d/g)}
 
 /* ---------- 因數與倍數 g5fac ---------- */
 A('g5fac',1,'是不是因數',function(){var a=R(12,60),b=R(2,12);var y=a%b===0;return CH(b+' 是不是 '+a+' 的因數？',y?'是':'不是',[y?'不是':'是'],W(a+'÷'+b+(y?' 整除':' 不整除')+'。'))});
@@ -9654,6 +9652,35 @@ function renderSetup(){
   if($('s-sum'))$('s-sum').textContent=SUBJ[selS]+'・'+(UN[selU]||'')+'・'+LN[selL];
   if(zyOn())zyEl($('q-setup'));
 }
+/* ===== 每週維護 2026-12-25：小二國文補題（20 題） ===== */
+addItems('chi2j',[
+[1,'句型',0,'下面哪一句是把字句？',['妹妹把書包掛好了。','書包被妹妹掛好了。','妹妹的書包在哪裡？','好重的書包啊！'],'把字句用「把」帶出要處理的東西：妹妹「把」書包掛好了。'],
+[1,'句型',0,'「＿＿明天出太陽，我們就去操場玩。」空格填哪一個最通順？',['如果','雖然','但是','而且'],'後面有「就」，前面是假設的情況，用「如果……就……」。'],
+[2,'句型',1,'把「大風吹歪了小樹。」改成「被」字句，哪一句正確？',['小樹被大風吹歪了。','大風被小樹吹歪了。','小樹把大風吹歪了。','被小樹大風吹歪了。'],'歪掉的是小樹，寫在最前面；「被」後面接做動作的大風。'],
+[2,'擴寫句子',1,'「花開了。」哪一句加上詞語以後，寫出了花的顏色和開花的地方？',['紅色的花在花園裡開了。','花慢慢地開了。','好多花都開了。','花開了嗎？'],'要同時找到顏色（紅色的）和地方（在花園裡）。'],
+[3,'競賽：情境句型',1,'阿明看到妹妹幫忙收拾桌子，想用「不但……也……」稱讚她。下面哪一句最通順？',['妹妹不但擦了桌子，也把碗收好了。','妹妹不但擦了桌子，也沒有擦桌子。','不但妹妹也桌子收好了。','妹妹不但很累，也天氣很熱。'],'「不但……也……」前後要是有關係的兩件事，而且後面再多做一件。擦桌子、收碗都是在幫忙。']
+]);
+addItems('chi2x',[
+[1,'修辭',0,'「彎彎的月亮像一艘小船。」這句話說月亮像什麼？',['小船','大樹','雨傘','皮球'],'句子裡有「像」，後面接的「小船」就是拿來比月亮的東西。'],
+[1,'修辭',0,'「花兒在風中向我＿＿。」填哪一個，能把花寫得像人一樣？',['點頭','變黃','掉落','枯萎'],'「點頭」是人會做的動作，讓花兒來做，就像把花當成人。'],
+[1,'修辭',0,'下面哪一個詞是疊字詞？',['圓滾滾','圓圈','皮球','很圓'],'疊字詞裡有相同的字連在一起：圓「滾滾」。'],
+[2,'修辭',1,'下面哪一句用了疊字詞？',['蘋果紅紅的。','蘋果很好吃。','我想吃蘋果。','蘋果掉下來了。'],'「紅紅」是兩個相同的字連在一起，就是疊字詞。'],
+[3,'競賽：修辭判斷',1,'下面哪一句<b>沒有</b>把東西寫得像人一樣？',['樹上的葉子是黃色的。','雨滴在屋頂上跳舞。','小花向蝴蝶招手。','月亮害羞地躲進雲裡。'],'跳舞、招手、害羞都是人的動作或心情；「葉子是黃色的」只是說出顏色。']
+]);
+addItems('chi2p',[
+[1,'標點',0,'「這本故事書真好看＿」哪一個標點最能表達稱讚的心情？',['！','？','、','：'],'稱讚、驚喜這類強烈的心情，句尾用驚嘆號。'],
+[1,'標點',0,'「你昨天幾點睡覺＿」句子最後應該加哪一個標點？',['？','。','、','：'],'「幾點」是在問別人，問句用問號。'],
+[2,'標點',1,'下面哪一句的頓號放對了位置？',['爸爸買了西瓜、鳳梨和香蕉。','爸爸、買了西瓜鳳梨和香蕉。','爸爸買了、西瓜鳳梨和香蕉。','爸爸買了西瓜鳳梨、和香蕉。'],'頓號放在並排的東西中間：西瓜、鳳梨；最後用「和」連起香蕉。'],
+[2,'標點',1,'「老師笑著說＿『大家做得很好！』」空格要填哪一個標點？',['：','、','？','。'],'「說」的後面要接說的話，先用冒號，再用引號把話括起來。'],
+[3,'競賽：標點判斷',1,'小安看到弟弟跌倒，趕快問他有沒有受傷。下面哪一句的標點最恰當？',['小安問：「你有沒有受傷？」','小安問，「你有沒有受傷。」','小安問。「你有沒有受傷！」','小安問、「你有沒有受傷，」'],'「問」後面用冒號和引號；問別人的話，引號裡用問號。']
+]);
+addItems('chi2d',[
+[1,'多音字',0,'「漂亮」的「漂」念什麼？',['ㄆㄧㄠˋ','ㄆㄧㄠ','ㄆㄧㄠˇ','ㄅㄧㄠ'],'「漂亮」念 ㄆㄧㄠˋ；東西浮在水上的「漂流」念 ㄆㄧㄠ。'],
+[1,'多音字',0,'「切菜」的「切」念什麼？',['ㄑㄧㄝ','ㄑㄧㄝˋ','ㄑㄧ','ㄑㄩㄝˋ'],'用刀子「切」開東西念 ㄑㄧㄝ；「一切」的切念 ㄑㄧㄝˋ。'],
+[2,'多音字辨別',0,'下面哪一個詞的「相」念 ㄒㄧㄤˋ？',['照相','互相','相信','相同'],'「照相」念 ㄒㄧㄤˋ；互相、相信、相同都念 ㄒㄧㄤ。'],
+[2,'多音字辨別',0,'下面哪一個詞的「看」念 ㄎㄢ？',['看家','看書','看見','好看'],'「看家」是守著家，念 ㄎㄢ；用眼睛看的看書、看見、好看念 ㄎㄢˋ。'],
+[3,'競賽：多音字',1,'句子：「我一邊聽歌『曲』，一邊看彎『曲』的小河。」兩個「曲」依序念什麼？',['ㄑㄩˇ、ㄑㄩ','ㄑㄩ、ㄑㄩˇ','都念ㄑㄩ','都念ㄑㄩˇ'],'「歌曲」念 ㄑㄩˇ，是唱的歌；「彎曲」念 ㄑㄩ，是不直的樣子。']
+]);
 const GW={};Object.keys(G).forEach(k=>G[k].forEach(g=>{g.u=k;GW[k+g.tag]=g}));
 /* ---------- 選擇題至少 4 個選項 ---------- */
 (()=>{
@@ -10808,7 +10835,6 @@ function bossAtk(S,frac,heavy){const al=S.php.map((h,i)=>h>0?i:-1).filter(i=>i>=
   const d=Math.max(1,Math.round(S.bp*frac*(0.9+Math.random()*0.2)));S.php[ti]=Math.max(0,S.php[ti]-d);return{ti,d,ko:S.php[ti]===0}}
 function healTeam(S,frac){const tm=S.pmax.reduce((a,b)=>a+b,0);let amt=Math.round(tm*frac),got=0;
   while(amt>0){const al=S.php.map((h,i)=>i).filter(i=>S.php[i]>0&&S.php[i]<S.pmax[i]);if(!al.length)break;al.sort((x,y)=>S.php[x]/S.pmax[x]-S.php[y]/S.pmax[y]);const k=al[0],add=Math.min(amt,S.pmax[k]-S.php[k]);S.php[k]+=add;amt-=add;got+=add}return got}
-const aliveN=S=>S.php.filter(h=>h>0).length;
 let bt=null;
 const BMIX=[[100,0,0],[80,20,0],[60,30,10],[40,40,20],[30,40,30],[20,40,40],[10,40,50],[0,40,60],[0,30,70]];
 function bossMix(L){return BMIX[Math.min(L,BMIX.length)-1]}
@@ -10865,7 +10891,6 @@ function cardsOf(){const g=state.g;if(!g.cards||typeof g.cards!=='object')g.card
 function deckSkills(){const c=cardsOf(),o=[];['bolt','mirror','sweep','guard','pow','heal'].forEach(k=>{for(let i=0;i<Math.min(CB.copy,c[k]||0);i++)o.push(k)});return o.slice(0,CB.deckMax)}
 const GEARH=[1,1,1.12,1.4,1.7,2,2.3,2.7,2.9,3.4,4];function gearH(L){return GEARH[Math.min(L,GEARH.length-1)]}
 function sumTurns(L){return L===1?[2,6]:[1,4,7,10]}
-function shufA(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function cbNew(t,L){const ts=teamStats(t),bp=Math.round(bossPower(L)*(1-ts.weaken/100)),bsp=bossSpecies(L);
   const pets=t.map(p=>({k:'pet',uid:p.uid}));
   let deck=[];const hand=[];
@@ -10974,7 +10999,6 @@ function startBattle(Lr){
   turnBanner('me','⚔️ 全隊上場！');const S0=bt;setTimeout(()=>{if(!fAlive(S0))return;document.querySelectorAll('#bf-top .fld').forEach(c=>{if(S0.ts.atk)fNum(fMid(c),'💪 攻擊 +'+S0.ts.atk+'%','bl')});if(S0.ts.weaken)fNum(fMid(fBossC()),'🌀 變弱 '+S0.ts.weaken+'%','bl')},500);spdBtn();
 }
 function bar(v,m){return '<div class="gp" style="height:16px"><i style="width:'+Math.max(0,Math.round(v/m*100))+'%;background:linear-gradient(90deg,#f6a6a0,#e5534b)"></i></div>'}
-function topBar(){cbBoard()}
 function showBQ(){/* 回合開始：一般回合直接出牌攻擊；BOSS 蓄力回合先答競賽題 */
   const S=bt;S.ok=false;S.wait=0;S.played=0;S.playTxt='';S.ultTxt='';S.choice=null;S.drew=null;S.cur=null;
   if(S.i>0)S.drew=cbDraw(S);
