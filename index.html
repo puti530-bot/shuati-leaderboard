@@ -1333,7 +1333,6 @@ const LIANG='本:書|隻:貓|朵:花|條:魚|輛:車|張:紙|棵:樹|顆:星星|
 const BUSHOU='河:氵（水）:水|林:木:樹木|跑:足:腳的動作|說:言:說話|打:扌（手）:手的動作|媽:女:女性|情:忄（心）:心情|燈:火:火、光|鐵:金:金屬|花:艸（艹）:植物|雲:雨:天氣|晴:日:太陽|吃:口:嘴巴|看:目:眼睛|聽:耳:耳朵|病:疒:生病|貨:貝:錢財|送:辵（辶）:走路、行動|刻:刀（刂）:刀|狗:犬（犭）:動物|鳴:鳥:鳥|粒:米:米、糧食|紙:糸:絲線|被:衣（衤）:衣服|研:石:石頭|稻:禾:穀物|筆:竹:竹子|盤:皿:器皿|頭:頁:頭部|冰:冫:寒冷';
 const CUO='環境:環竟|比賽:比塞|操場:燥場|再見:在見|辦法:辨法|一致:一至|迫不及待:迫不急待|再接再厲:再接再勵|健康:建康|鼓勵:鼓厲|乾燥:乾躁|安靜:安淨|準備:準被|已經:己經|幫忙:幫亡|煩惱:煩腦|頭腦:頭惱|浪費:浪廢|消息:消習|恍然大悟:晃然大悟|獲得:穫得|收穫:收獲|歷史:曆史|冒險:帽險|練習:鍊習';
 const SP=(s,sep)=>s.split('|').map(x=>x.split(sep||':'));
-function mkGenC(it){const lv=it[0],tag=it[1],app=it[2],q=it[3],o=it[4],ex=it[5];const exp=/想法/.test(ex)?ex:'<b>想法：</b>'+ex;return{lv,tag,app:app?1:0,f(){if(typeof o==='string'){const acc=o.split('|');return{q,t:'txt',acc,ans:acc[0],exp}}const op=shuf(o);return{q,t:'choice',opts:op,ans:op.indexOf(o[0]),exp}}}}
 const others=(arr,not,n)=>shuf([...new Set(arr)].filter(x=>x!==not)).slice(0,n||3);
 function cyItems(list,lvA,lvB){const C=SP(list),names=C.map(c=>c[0]),means=C.map(c=>c[1]);const out=[];
  C.forEach(([c,m])=>{out.push([lvA,'成語意思',0,'「'+c+'」是什麼意思？',[m,...others(means,m)],'<b>想法：</b>把成語拆開看字面，再想它比喻的意思。「'+c+'」的意思是：'+m+'。']);
@@ -6091,7 +6090,6 @@ function PR(q,units,ans,exp){return{q:q,t:'pair',units:units,ans:ans,exp:exp}}
 function nm(){return pick(NM)}
 function two(){var a=pick(NM),b=pick(NM.filter(function(x){return x!==a}));return[a,b]}
 function f2(v){return ds(v/100).replace(/\.0$/,'')}
-function SF(n,d){var g=gcd(n,d);return F(n/g,d/g)}
 
 /* ---------- 因數與倍數 g5fac ---------- */
 A('g5fac',1,'是不是因數',function(){var a=R(12,60),b=R(2,12);var y=a%b===0;return CH(b+' 是不是 '+a+' 的因數？',y?'是':'不是',[y?'不是':'是'],W(a+'÷'+b+(y?' 整除':' 不整除')+'。'))});
@@ -10808,7 +10806,6 @@ function bossAtk(S,frac,heavy){const al=S.php.map((h,i)=>h>0?i:-1).filter(i=>i>=
   const d=Math.max(1,Math.round(S.bp*frac*(0.9+Math.random()*0.2)));S.php[ti]=Math.max(0,S.php[ti]-d);return{ti,d,ko:S.php[ti]===0}}
 function healTeam(S,frac){const tm=S.pmax.reduce((a,b)=>a+b,0);let amt=Math.round(tm*frac),got=0;
   while(amt>0){const al=S.php.map((h,i)=>i).filter(i=>S.php[i]>0&&S.php[i]<S.pmax[i]);if(!al.length)break;al.sort((x,y)=>S.php[x]/S.pmax[x]-S.php[y]/S.pmax[y]);const k=al[0],add=Math.min(amt,S.pmax[k]-S.php[k]);S.php[k]+=add;amt-=add;got+=add}return got}
-const aliveN=S=>S.php.filter(h=>h>0).length;
 let bt=null;
 const BMIX=[[100,0,0],[80,20,0],[60,30,10],[40,40,20],[30,40,30],[20,40,40],[10,40,50],[0,40,60],[0,30,70]];
 function bossMix(L){return BMIX[Math.min(L,BMIX.length)-1]}
@@ -10865,7 +10862,6 @@ function cardsOf(){const g=state.g;if(!g.cards||typeof g.cards!=='object')g.card
 function deckSkills(){const c=cardsOf(),o=[];['bolt','mirror','sweep','guard','pow','heal'].forEach(k=>{for(let i=0;i<Math.min(CB.copy,c[k]||0);i++)o.push(k)});return o.slice(0,CB.deckMax)}
 const GEARH=[1,1,1.12,1.4,1.7,2,2.3,2.7,2.9,3.4,4];function gearH(L){return GEARH[Math.min(L,GEARH.length-1)]}
 function sumTurns(L){return L===1?[2,6]:[1,4,7,10]}
-function shufA(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function cbNew(t,L){const ts=teamStats(t),bp=Math.round(bossPower(L)*(1-ts.weaken/100)),bsp=bossSpecies(L);
   const pets=t.map(p=>({k:'pet',uid:p.uid}));
   let deck=[];const hand=[];
@@ -10974,7 +10970,6 @@ function startBattle(Lr){
   turnBanner('me','⚔️ 全隊上場！');const S0=bt;setTimeout(()=>{if(!fAlive(S0))return;document.querySelectorAll('#bf-top .fld').forEach(c=>{if(S0.ts.atk)fNum(fMid(c),'💪 攻擊 +'+S0.ts.atk+'%','bl')});if(S0.ts.weaken)fNum(fMid(fBossC()),'🌀 變弱 '+S0.ts.weaken+'%','bl')},500);spdBtn();
 }
 function bar(v,m){return '<div class="gp" style="height:16px"><i style="width:'+Math.max(0,Math.round(v/m*100))+'%;background:linear-gradient(90deg,#f6a6a0,#e5534b)"></i></div>'}
-function topBar(){cbBoard()}
 function showBQ(){/* 回合開始：一般回合直接出牌攻擊；BOSS 蓄力回合先答競賽題 */
   const S=bt;S.ok=false;S.wait=0;S.played=0;S.playTxt='';S.ultTxt='';S.choice=null;S.drew=null;S.cur=null;
   if(S.i>0)S.drew=cbDraw(S);
