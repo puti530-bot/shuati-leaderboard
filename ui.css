@@ -534,3 +534,12 @@ nav a .ni svg{fill:none;stroke:none;width:34px;height:34px;margin:0 auto}
 .fur{display:flex;align-items:center;gap:8px;border:1.5px solid color-mix(in srgb,var(--gc) 45%,#fff);border-radius:16px;padding:8px 10px;background:#fff}.fut{flex:1;min-width:0;line-height:1.35}.fut small{display:block;font-size:12.5px;color:var(--mute)}.fut .fuv{color:inherit;font-size:13.5px}.fut .frt{color:#23794a}.fut .frt.rk{color:#b3400f}
 .fur>button{flex:none;min-height:48px;padding:4px 10px;font-weight:700;font-size:14.5px}
 .fch .eqr,.fut .eqr{white-space:nowrap}.bwb{width:100%;margin:0 0 10px;font-weight:700;border-color:#e0a33a;background:#fff6df}
+
+/* ---------- BOSS 護盾 ---------- */
+.ccard.boss.shd{position:relative}.ccard.boss.shd:before{content:"";position:absolute;inset:-5px;border-radius:22px;border:3px solid #5cc3f2;background:radial-gradient(circle,#8fdcff22 40%,#5cc3f255);box-shadow:0 0 16px #5cc3f2aa,inset 0 0 14px #bdeaff;z-index:3;pointer-events:none;animation:shd 1.8s ease-in-out infinite}
+@keyframes shd{50%{opacity:.6}}.bsh{color:#136a99;white-space:nowrap}.chg.brk{background:#e6f6ff;border-color:#5cc3f2;color:#0f4f73}
+.bbad{text-align:left;margin:12px 0 8px}.bbad summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}.bbad .wl{max-height:40vh;overflow:auto}.bbx{width:100%;min-height:50px;margin:4px 0}
+@media (prefers-reduced-motion:reduce){.ccard.boss.shd:before{animation:none}}
+/* 寵物分頁排成兩排，不用往右滑 */
+@media (max-width:760px){.ptabs{flex-wrap:wrap;overflow:visible}.ptabs button{flex:1 0 22%;padding:4px 6px;font-size:14px;min-height:42px}}
+.qask .cb-zone.me,.qask .cb-zone.en .min,.qask .cb-zone.en .cb-lab{display:none}.qask .cb-zone.en .cb-row{justify-content:center}
