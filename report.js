@@ -9,7 +9,8 @@ function make(st,names){
   st=st||{};const g=st.g||{},A=(st.attempts||[]).filter(a=>a&&a.t),now=new Date(),td=d0(now),mon=add(td,-((td.getDay()+6)%7)),pm=add(mon,-7),m30=add(td,-29);
   const sum=(a,b)=>{const L=A.filter(x=>{const t=new Date(x.t);return t>=a&&t<b}),n=L.reduce((s,x)=>s+(x.n||0),0),r=L.reduce((s,x)=>s+(x.r||0),0);return{k:L.length,n,r,p:pct(r,n)}};
   const days=WD.map((w,i)=>({w,d:ymd(add(mon,i)),fut:add(mon,i)>td,today:+add(mon,i)===+td,...sum(add(mon,i),add(mon,i+1))}));
-  const S={},K={};A.filter(a=>new Date(a.t)>=m30).forEach(a=>{
+  const Q=(g.quits||[]).filter(a=>a&&a.t),qw=Q.filter(x=>{const t=new Date(x.t);return t>=mon&&t<add(mon,7)});
+  const S={},K={};A.concat(Q).filter(a=>new Date(a.t)>=m30).forEach(a=>{
     if(a.au){a.au.forEach(k=>{const u=k.slice(0,k.indexOf('|')),s=sjOf(u);if(!s)return;(S[s]=S[s]||{n:0,w:0}).n++;(K[k]=K[k]||{n:0,w:0}).n++});(a.wu||[]).forEach(k=>{const s=sjOf(k.slice(0,k.indexOf('|')));if(!s)return;S[s]&&S[s].w++;if(K[k])K[k].w++})}
     else{const s=sjOf(a.u);if(s){S[s]=S[s]||{n:0,w:0};S[s].n+=a.n||0;S[s].w+=(a.n||0)-(a.r||0)}}});
   const subj=Object.keys(SJ).filter(s=>S[s]&&S[s].n).map(s=>({s,name:SJ[s],n:S[s].n,p:pct(S[s].n-S[s].w,S[s].n)}));
@@ -24,6 +25,7 @@ function make(st,names){
     else if(act)say.push('這週練了 '+act+' 天、'+wk.n+' 題'+(ago===0?'，今天也有練。':'。'));
     else say.push('這週還沒開始練習。');
     if(wk.n>=20&&pv.n>=20){const d=wk.p-pv.p;say.push(d>=5?'答對率比上週進步 '+d+' 分，可以好好稱讚。':d<=-5?'答對率比上週低 '+(-d)+' 分，可能是題目變難或太急，可以陪孩子看一下錯題。':'答對率和上週差不多。')}
+    if(qw.length)say.push('這週有 '+qw.length+' 回沒做完就放棄（共做 '+qw.reduce((s,x)=>s+(x.n||0),0)+' 題、錯 '+qw.reduce((s,x)=>s+(x.n||0)-(x.r||0),0)+' 題），沒有算進上面的答對率。可以問問是太難還是太累。');
     const lo=subj.filter(x=>x.n>=20).sort((a,b)=>a.p-b.p)[0];if(lo&&lo.p<80)say.push(lo.name+'最需要加強（近 30 天答對 '+lo.p+'%）。');
     if(weak[0])say.push('先練「'+weak[0].tag+'」：做 '+weak[0].n+' 題錯 '+weak[0].w+' 題。')}
   return{days,wk,pv,act,subj,weak,last,ago,say,un:un.length,unAmt:un.reduce((a,v)=>a+(v.amt||0),0),pend,ch,has:A.length>0}}
