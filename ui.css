@@ -563,3 +563,13 @@ nav a .ni svg{fill:none;stroke:none;width:34px;height:34px;margin:0 auto}
 .tcs{display:block;margin:10px 0;padding:10px 14px;border-radius:16px;background:#f3f8ee;border:2px dashed #a9d6b8;font-size:.92em;line-height:1.9}.tcs>b{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:#2f8f5b;color:#fff;font-size:.8em;margin-right:4px}
 #q-us{display:block;margin:12px 0 0 auto;min-height:40px;padding:6px 14px;font-size:14px;border-radius:20px;background:#fff;color:#5a4a1c;border:2px dashed #dcc27a}#q-us[hidden]{display:none}#q-us[aria-pressed=true]{background:#ffeeb8;border-style:solid;border-color:#d9a520;font-weight:700}#q-us+.row{margin-top:8px!important}
 .gsn{font-weight:700;margin-bottom:6px}
+
+/* ---------- 整站檢查 ---------- */
+#s-subj,#s-subj-l{flex-wrap:wrap;overflow:visible;gap:6px}
+@media(max-width:640px){#s-subj button,#s-subj-l button{flex:1 1 auto;min-width:17%;padding-left:4px;padding-right:4px;white-space:nowrap}}
+button .zv,.ckdot .zv,.tag .zv,[aria-selected=true] .zv{color:inherit;opacity:.85}
+.tm-s .x{min-height:36px;min-width:72px}.pskl summary,.stbox summary,.odds summary,#b-skills summary,#b-rules summary,#v-boss summary{min-height:44px}
+#mbox .ckd{flex:none}
+.qrow button .ckdot{display:block;margin:2px auto 0;width:max-content}
+#mbox .ckrow{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;justify-items:center}#mbox .ckrow .ckd{width:100%;max-width:36px;height:auto;aspect-ratio:1}
+.ftier button:not([aria-pressed=true]){color:color-mix(in srgb,var(--gc) 62%,#000)}
