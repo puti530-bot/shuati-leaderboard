@@ -174,7 +174,7 @@ td.n{font-family:"Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
 @keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.shake,.pop{animation:none}}
 .rw{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.rw span{background:var(--sunbg);border:1px solid #f6dfae;border-radius:10px;padding:8px 12px;font-weight:700}
+.rw>span{background:var(--sunbg);border:1px solid #f6dfae;border-radius:10px;padding:8px 12px;font-weight:700}
 .partner{display:flex;align-items:center;gap:12px}
 .partner svg{width:72px;height:72px;flex:none}
 [hidden]{display:none!important}
@@ -247,7 +247,7 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
  body.printing .keysheet{break-before:page;page-break-before:always}
  body.printing .sheet{width:auto;min-height:0;margin:0;box-shadow:none;padding:0;zoom:var(--pz,1)!important}
 }
-</style><script src="report.js?v=1798117308"></script><meta name="theme-color" content="#0e6f86"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="ui.css?v=1798117308"></head><body><template id="tpl">
+</style><script src="report.js?v=1798117618"></script><meta name="theme-color" content="#0e6f86"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="ui.css?v=1798117618"></head><body><template id="tpl">
 <div class="wrap">
 <header><h1 id="h-title">刷題冒險島<small>每天刷題，把每一科、每個單元學懂、做對、會思考。</small></h1>
 <div id="svwarn" hidden></div><nav aria-label="頁面"><a href="#learn" data-v="learn"><span class="ni"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#4a3440" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"><path d="M33 9h5v9l-5-4z" fill="#ffb84d"/><path d="M10 21h28v17a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="#fff3d9"/><path d="M5.500 23.500 22 8.300a3 3 0 0 1 4 0L42.500 23.500a2.200 2.200 0 0 1-1.600 3.800H7.100a2.200 2.200 0 0 1-1.600-3.800z" fill="#ff7b6b"/><circle cx="19.8" cy="33" r="1.7" fill="#4a3440"/><circle cx="28.2" cy="33" r="1.7" fill="#4a3440"/><path d="M22 35.4q2 2.2 4 0" fill="none" stroke-width="1.7"/><g fill="#ff8fa3" stroke="none" opacity=".75"><ellipse cx="16.8" cy="36" rx="1.9" ry="1.2"/><ellipse cx="31.2" cy="36" rx="1.9" ry="1.2"/></g></g></svg></span>學習</a><a href="#quiz" data-v="quiz"><span class="ni"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#4a3440" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(38 24 24)"><path d="M16 11h16v23l-8 10-8-10z" fill="#ffd34d"/><path d="M16 34h16l-8 10z" fill="#ffe9c9"/><path d="m21.300 40.600 2.700 3.400 2.700-3.400z" fill="#4a3440"/><path d="M16 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v3H16z" fill="#ff8fb3"/><path d="M16 11h16v3.500H16z" fill="#8fd3f0"/><circle cx="20.4" cy="23" r="1.7" fill="#4a3440"/><circle cx="27.6" cy="23" r="1.7" fill="#4a3440"/><path d="M22 25.4q2 2.2 4 0" fill="none" stroke-width="1.7"/><g fill="#ff8fa3" stroke="none" opacity=".75"><ellipse cx="17.4" cy="26" rx="1.9" ry="1.2"/><ellipse cx="30.6" cy="26" rx="1.9" ry="1.2"/></g></g></g></svg></span>測驗</a><a href="#pet" data-v="pet"><span class="ni"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#4a3440" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"><path d="M9 25c0 10 7 18 15 18s15-8 15-18z" fill="#c9b2ff"/><path d="M9 25c0-9 7-15 15-15s15 6 15 15l-5 4-5-4-5 4-5-4-5 4z" fill="#ffd34d"/><path d="M22 10c-1-4 1-6 4-6-1 2 0 4-1 6" fill="#ffb84d"/><path d="m24 21.500-2.400 1.900 2.400 2 2.400-2z" fill="#ff8a3d" stroke-width="1.500"/><circle cx="18" cy="19.500" r="1.800" fill="#4a3440"/><circle cx="30" cy="19.500" r="1.800" fill="#4a3440"/><g stroke="none"><circle cx="18" cy="35" r="2.400" fill="#fff"/><circle cx="28" cy="37" r="2" fill="#fff"/><circle cx="33" cy="31.500" r="1.700" fill="#fff"/></g></g></svg></span>寵物</a><a href="#boss" data-v="boss"><span class="ni"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#4a3440" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"><g><path d="m8 7 5 1 24 27-3.500 3.500L7.500 12z" fill="#dff1fb"/><path d="m40 7-5 1L11 35l3.500 3.500L40.500 12z" fill="#dff1fb"/><path d="m8 32 8 8M40 32l-8 8" stroke-width="5"/><path d="m8 32 8 8M40 32l-8 8" stroke="#ffb84d" stroke-width="2.200"/></g><path d="M24 12c4 3 8 4 12 4 0 12-4 20-12 25-8-5-12-13-12-25 4 0 8-1 12-4z" fill="#5cb8ff"/><circle cx="20" cy="25" r="1.7" fill="#4a3440"/><circle cx="28" cy="25" r="1.7" fill="#4a3440"/><path d="M22 27.4q2 2.2 4 0" fill="none" stroke-width="1.7"/><g fill="#ff8fa3" stroke="none" opacity=".75"><ellipse cx="17" cy="28" rx="1.9" ry="1.2"/><ellipse cx="31" cy="28" rx="1.9" ry="1.2"/></g></g></svg></span>闖關</a><a href="javascript:void(0)" id="nav-rank" role="button"><span class="ni"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#4a3440" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"><path d="M13 12H6c0 8 3 12 9 12M35 12h7c0 8-3 12-9 12" fill="none"/><path d="M12 7h24v11c0 9-5 14-12 14S12 27 12 18z" fill="#ffd34d"/><path d="M21.500 32h5v5h-5z" fill="#ffb84d"/><path d="M15 37h18a2 2 0 0 1 2 2v4H13v-4a2 2 0 0 1 2-2z" fill="#ff8f6b"/><circle cx="19.6" cy="17" r="1.7" fill="#4a3440"/><circle cx="28.4" cy="17" r="1.7" fill="#4a3440"/><path d="M22 19.4q2 2.2 4 0" fill="none" stroke-width="1.7"/><g fill="#ff8fa3" stroke="none" opacity=".75"><ellipse cx="16.6" cy="20" rx="1.9" ry="1.2"/><ellipse cx="31.4" cy="20" rx="1.9" ry="1.2"/></g></g></svg></span>排行榜</a><a href="#record" data-v="record"><span class="ni"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#4a3440" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"><path d="M24 28V15" stroke-width="3" stroke="#2f8a53"/><path d="M24 19C15 19 10 14 10 6c9 0 14 5 14 13z" fill="#7fdb8a"/><path d="M24 15c0-7 4-11 13-11 0 7-5 11-13 11z" fill="#a9ea9c"/><path d="M10 25h28v5H10z" fill="#ff9f68"/><path d="M12.500 30h23l-2.500 12a2.500 2.500 0 0 1-2.500 2h-13a2.500 2.500 0 0 1-2.500-2z" fill="#ffb98a"/><circle cx="20" cy="35" r="1.7" fill="#4a3440"/><circle cx="28" cy="35" r="1.7" fill="#4a3440"/><path d="M22 37.4q2 2.2 4 0" fill="none" stroke-width="1.7"/><g fill="#ff8fa3" stroke="none" opacity=".75"><ellipse cx="17" cy="38" rx="1.9" ry="1.2"/><ellipse cx="31" cy="38" rx="1.9" ry="1.2"/></g></g></svg></span>成長</a></nav></header>
@@ -255,6 +255,7 @@ button.pri .zv,.pri .zv{color:inherit;opacity:.9}
 <section id="v-learn">
 <div class="card partner" id="partner" hidden></div>
 <div id="cont"></div>
+<div id="fog"></div>
 <div class="hero"><div class="card td3" id="td3"></div></div>
 <div class="qrow"><button type="button" id="ck-open"><b>📅</b>每日簽到</button><button type="button" id="ch-open"><b>🧹</b>做家事</button><button type="button" id="earn-open" onclick="showEarn()"><b>💰</b>怎麼賺</button><button type="button" id="lb-open"><b>🏆</b>排行榜</button></div>
 <h2 id="h-units">五個單元</h2>
@@ -9807,7 +9808,7 @@ function qSee(){setTimeout(()=>{const e=$('q-fb'),b=$('q-go').closest('.row');if
 /* 小一：一回 10 題，獎勵照 25 題的比例 */
 let paperMk=0;const isG1=()=>curGr()===1&&!paperMk;
 /* 注音：學習和測驗以外的頁面也加上 */
-const ZYA='#partner,#cont,#td3,.qrow,#h-units,#s-subj-l,.ptabs,#starter,#p-egg,#p-detail,#p-ex,.pp[data-pp=mine]>h2,.pp[data-pp=draw],.pp[data-pp=fuse],.shint,#shop,#b-head,#b-rep,#b-tm,#b-main>h2,#b-main>.hint,#b-sort,#b-skills,#b-rules,#b-cash,#bf-q,#bf-fb,#v-record>h2,#v-record>.hint,.prof,#r-weak,#m-badges,#mbox';
+const ZYA='#partner,#cont,#fog,#td3,.qrow,#h-units,#s-subj-l,.ptabs,#starter,#p-egg,#p-detail,#p-ex,.pp[data-pp=mine]>h2,.pp[data-pp=draw],.pp[data-pp=fuse],.shint,#shop,#b-head,#b-rep,#b-tm,#b-main>h2,#b-main>.hint,#b-sort,#b-skills,#b-rules,#b-cash,#bf-q,#bf-fb,#v-record>h2,#v-record>.hint,.prof,#r-weak,#m-badges,#mbox';
 function zyAll(){if(!zyOn())return;const f=!$('b-fight').hidden;document.querySelectorAll(f?'#bf-q,#bf-fb,#mbox':ZYA).forEach(e=>{if(e.id==='bf-q'&&bt&&bt.phase==='q'&&bt.cur&&!zyUse(bt.cur))return;if(e.id==='bf-fb'&&bt&&bt.cur&&!zyUse(bt.cur))return;if(e.offsetParent||e.id==='mbox')zyEl(e)})}
 function zyOff(){document.querySelectorAll('#app .zc').forEach(e=>e.replaceWith(e.firstChild.nodeValue))}
 function zyPages(){let p=0;const els=['v-learn','v-pet','v-boss','v-record','modal'].map($),on=()=>els.forEach(e=>mo.observe(e,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']}));const mo=new MutationObserver(()=>{if(p||!zyOn())return;p=1;requestAnimationFrame(()=>{p=0;mo.disconnect();try{zyAll()}finally{on()}})});on();zyAll()}
@@ -9888,19 +9889,20 @@ function finish(){qzClear();padOff('q-pad');
   state.g.xp+=rw.xp;state.g.tk=Math.round((state.g.tk+rw.tk)*100)/100;state.g.coin=(state.g.coin||0)+rw.coin;
   const pg=partnerXP(rw.pxp);
   const day=ymd(new Date());if(!state.g.days.includes(day))state.g.days=state.g.days.concat(day).slice(-400);
-  const newB=checkBadges();
+  const fgx=quiz.label===FOGL?fogDone(quiz):null;const newB=checkBadges();
   const after=levelOf(state.g.xp).lv;const exr=exAdd(quiz.right+(quiz.fixed||0));
   save();
   $('q-run').hidden=true;const d=$('q-done');d.hidden=false;
   const msg=s===100?'全對！可以挑戰更難的程度。':s>=80?'很好！把錯的看懂，再練一次就會了。':s>=60?'有進步空間。先回「學習」看重點，再做一次。':'先別急，回「學習」把例題看懂，再從「基礎」開始。';
   d.innerHTML='<div class="qhead"><span>'+(quiz.label||UN[quiz.u]+'・'+LN[quiz.lv])+'</span></div><div class="score">'+s+'<span> 分</span></div><p>'+quiz.right+' / '+n+' 題答對。'+(quiz.fixed?'另外有 <b>'+quiz.fixed+'</b> 題第一次答錯、自己再想就想通了，很棒！':'')+msg+'</p><div class="rw">'+(rw.tk?'<span>🎟️ 抽獎券 +'+tkTxt(rw.tk)+'</span>':'')+(rw.coin?'<span>🪙 金幣 +'+rw.coin+(rw.fx?'（含自己想通 +'+rw.fx+'）':'')+'</span>':'')+'<span>⭐ 經驗 +'+rw.xp+'</span>'+(pg?'<span>🐾 '+esc(pg.name)+' 經驗 +'+pg.add+(pg.lv1>pg.lv0?'，升到 Lv.'+pg.lv1+'！':'')+(pg.st1>pg.st0?(pg.st0===0?' 🐣 孵化了！':' ✨ 進化了！'):'')+'</span>':'')+(rw.half?'<span>今天第 3 回起經驗、抽獎券減半（金幣照常全額）</span>':'')+(after>before?'<span>🎉 升到 Lv.'+after+'「'+levelOf(state.g.xp).title+'」</span>':'')+(exr&&exr.a?'<span>🚩 探險隊前進 '+exr.a+' 步</span>':'')+newB.map(b=>'<span>'+b.i+' 新徽章：'+b.n+'</span>').join('')+'</div>'+(exr&&(exr.done||exr.full)?'<button type="button" class="exdone" data-trip>🎁 探險隊到終點了！去打開寶物 ▶</button>':!exr&&state.g.pets.some(p=>stageOf(p)>0)?'<button type="button" class="exdone" data-trip>🚩 派寵物去探險，下次答題就會前進 ▶</button>':'')+(lvKey!=='3'&&lvKey!=='retry'&&s<60?'<p class="hint">先看懂錯的題目，60 分起就有金幣，越高分越多！</p>':lvKey!=='3'&&lvKey!=='retry'&&s<100?'<p class="hint">90 分拿一半金幣，考到 100 分就是全額！</p>':'')+(rw.dec<1?'<p class="hint">這個單元的這個難度今天做過了，獎勵剩 '+Math.round(rw.dec*100)+'%。換個單元或挑戰更難的，賺比較多！</p>':'')+(lvKey==='retry'?'<p class="hint">錯題再練：每答對 1 題<b>今天沒看過的</b>，金幣 +2。</p>':'')+(lvKey!=='3'?'<p class="hint">想拿抽獎券，要做「競賽」：100 分 1 張、90 分半張。</p>':'')+(rw.tk?'<div class="row"><button class="pri" id="gopet">去抽寵物</button></div>':'')+(quiz.wrong.length?'<h3 style="margin-top:18px">錯題解析</h3><div class="wl">'+quiz.wrong.map(q=>'<div'+(zyUse(q)?' class="zy"':'')+'><span class="tag">'+esc(q.tag)+'</span><div style="margin:6px 0">'+zyQ(q,q.q)+'</div><div><b>'+zyQ(q,'答案：'+ansText(q))+'</b></div><div class="hint" style="color:inherit">'+zyQ(q,q.exp)+'</div></div>').join('')+'</div>':'')+'<div class="row" style="margin-top:18px">'+(quiz.wrong.length?'<button class="pri" id="retry">錯題再練（加新題目）</button>':'')+'<button id="again">再做一次</button><button id="back">換單元</button></div>';
+  if(fgx)setTimeout(()=>fogEnd(d,fgx),0);
   if(quiz.label===BTR){const x=document.createElement('button');x.className='pri';x.textContent='⚔️ 回去挑戰 BOSS';x.onclick=()=>{location.hash='#boss';scrollTo(0,0)};$('again').before(x)}
   const rq=quiz;if($('retry'))$('retry').onclick=()=>startQuiz(retryGens(rq),'錯題再練');
   d.querySelectorAll('[data-trip]').forEach(b=>b.onclick=()=>{location.hash='#pet';setTimeout(()=>document.querySelector('[data-pt=trip]').click(),60)});
   $('again').onclick=()=>startQuiz();
   if($('gopet'))$('gopet').onclick=()=>{location.hash='#pet'};
   $('back').onclick=()=>{d.hidden=true;$('q-setup').hidden=false};
-  if(canCk()){d.insertAdjacentHTML('beforeend','<div class="ckcall">📅 今天的測驗完成了，可以簽到囉！<button type="button" class="pri" id="ck-go">簽到 +'+CK_COIN+' 🪙</button></div>');$('ck-go').onclick=()=>{doCheckin();const x=d.querySelector('.ckcall');if(x)x.remove()}}
+  if(canCk()){d.insertAdjacentHTML('beforeend','<div class="ckcall"><span>📅 今天的測驗完成了，可以簽到囉！</span><button type="button" class="pri" id="ck-go">簽到 +'+CK_COIN+' 🪙</button></div>');$('ck-go').onclick=()=>{doCheckin();const x=d.querySelector('.ckcall');if(x)x.remove()}}
   ckLabel();renderRecord();
 }
 $('start').onclick=async()=>{if(await qzOver())startQuiz()};
@@ -10624,8 +10626,8 @@ async function parentOK(why,strict){const g=state.g;if(parOn&&!strict)return tru
 
 
 /* ---------- 今天要做的 3 件事 / 怎麼賺 ---------- */
-function td3Rows(){const g=state.g,rd=roundsToday(),D=choreDay();
-  const R=[[rd>=goalN(),'📝','寫 '+goalN()+' 回測驗',rd>=goalN()?'今天做了 '+rd+' 回，完成！':'今天做了 '+rd+' / '+goalN()+' 回'+(state.g.lockB?'，寫完才能打 BOSS':''),'去測驗',()=>{location.hash='#quiz'}]];
+function td3Rows(){const g=state.g,rd=workToday(),D=choreDay();
+  const R=[[rd>=goalN(),'📝','寫 '+goalN()+' 回測驗',rd>=goalN()?'今天做了 '+rd+' 回，完成！':'今天做了 '+rd+' / '+goalN()+' 回'+(state.g.fog&&state.g.fog.sk?'，散 3 團霧也算 1 回（'+fogDay().n%3+' / 3）':'')+(state.g.lockB?'，寫完才能打 BOSS':''),'去測驗',()=>{location.hash='#quiz'}]];
   const ck1=ckDone();R.push([ck1&&D.coin>=CHORE_CAP,'📅','簽到＋做家事',(ck1?'已簽到 ✔':quizToday()?'可以簽到了 +'+CK_COIN+' 🪙':'寫完 1 回測驗就能簽到')+'・家事 '+D.coin+' / '+CHORE_CAP+' 🪙',!ck1&&quizToday()?'簽到':'做家事',()=>{if(!ck1&&quizToday()){doCheckin();return}showChores()}]);
   const pets=g.pets||[],can=pets.filter(p=>feedLeft(p)>0&&p.gp<Math.ceil(lvGp(PMAX))),evo=pets.filter(p=>{const st=stageOf(p);return canUp(p)});
   if(!pets.length)R.push([false,'🥚','領一顆寵物蛋','先到寵物頁選新手蛋','去寵物',()=>{location.hash='#pet'}]);
@@ -10633,13 +10635,13 @@ function td3Rows(){const g=state.g,rd=roundsToday(),D=choreDay();
   else if(g.food>0&&can.length)R.push([false,'🍎','餵寵物','有 '+g.food+' 個飼料，'+can.length+' 隻還能吃','去餵',()=>{location.hash='#pet'}]);
   else R.push([false,'⚔️','挑戰 BOSS','寵物吃飽了，去打第 '+bossLv()+' 關或重打刷材料','去打',()=>{location.hash='#boss'}]);
   return R}
-function renderTd3(){const el=$('td3');if(!el||!state.g)return;const R=td3Rows(),n=R.filter(r=>r[0]).length;
+function renderTd3(){const el=$('td3');if(!el||!state.g)return;try{renderFog()}catch(e){console.warn(e)}const R=td3Rows(),n=R.filter(r=>r[0]).length;
   el.innerHTML='<h3 style="margin:0 0 8px">⭐ 今天要做的 3 件事 <span class="hint" style="font-weight:400">（完成 '+n+' / 3）</span></h3>'+R.map((r,i)=>'<div class="td3r'+(r[0]?' ok':'')+'"><span class="tdk">'+(r[0]?'✅':r[1])+'</span><div style="flex:1"><b>'+r[2]+'</b><div class="hint" style="margin:2px 0 0">'+r[3]+'</div></div>'+(r[0]?'':'<button type="button" class="pri" data-td3="'+i+'">'+r[4]+'</button>')+'</div>').join('');
   el.querySelectorAll('[data-td3]').forEach(b=>b.onclick=()=>R[+b.dataset.td3][5]())}
 function showEarn(){const g1=curGr()===1,RE=g1?{'1':16,'2':22,mix:24,retry:10}:RB;const row=(a,b,c)=>'<div class="td3r"><div style="flex:1"><b>'+a+'</b>　<span class="tag">'+b+'</span><div class="hint" style="margin:2px 0 0">'+c+'</div></div></div>';
   modal('<h3>💰 怎麼賺？</h3><div style="text-align:left">'+
   row('📝 基礎測驗',RE['1']+' 🪙','60 分起有，越高分越多，100 分全額')+row('📝 進階測驗',RE['2']+' 🪙','60 分起有，越高分越多，100 分全額')+row('📝 混合測驗',RE.mix+' 🪙','60 分起有，越高分越多，100 分全額')+row('🔁 錯題再練','最多 '+RE.retry+' 🪙','每答對 1 題今天沒看過的 +2')+
-  row('🧠 競賽題','🎟️ 每 10 題 1 張','100 分全拿、90 分起一半')+row('📅 每日簽到',CK_COIN+' 🪙','寫完 1 回測驗才能簽；滿 '+CK_N+' 次送 🎁 寶箱')+row('🧹 做家事','每天最多 '+CHORE_CAP+' 🪙','家長確認後才入帳')+
+  row('🌫️ 迷霧島','散 1 團霧 10 🪙','每次 5 題，進步也有 +5；6 團全散就救出一隻寵物')+row('🧠 競賽題','🎟️ 每 10 題 1 張','100 分全拿、90 分起一半')+row('📅 每日簽到',CK_COIN+' 🪙','寫完 1 回測驗才能簽；滿 '+CK_N+' 次送 🎁 寶箱')+row('🧹 做家事','每天最多 '+CHORE_CAP+' 🪙','家長確認後才入帳')+
   row('⚔️ BOSS 第一次過關','💵 現金券','還會掉材料；現金券請家長兌換')+row('⛏️ 重打 BOSS','材料＋強化石','每天 '+RPMAX+' 次')+
   '</div>'+(g1?'<p class="hint">小一一回是 10 題，獎勵照題數的比例給。</p>':'')+'<p class="hint">💪 第一次答錯、自己再想就想通：每題 +1 🪙（40 分以上，每回最多 5）。<br>⚠️ 同一天重複做同一單元、同一難度：第 2 回獎勵剩 '+(g1?70:50)+'%，第 3 回起剩 '+(g1?40:20)+'%。<br>⚠️ 每天第 3 回測驗起，經驗和抽獎券減半（錯題再練不算）。每隻寵物每天最多吃 '+FEEDCAP+' 個飼料。</p>')}
 
@@ -10702,7 +10704,7 @@ function paperDownload(){const shs=[...document.querySelectorAll('#paperwrap .sh
   window.claude.use('downloads').then(d=>{if(!d){fail();return}return d.save({filename:fn,data:new Blob([html],{type:'text/html'})}).then(()=>toast('考卷已下載 ✅')).catch(()=>{})}).catch(fail)}
 window.addEventListener('resize',()=>{if($('paperwrap'))paperFit()});
 /* ---------- today tasks popup ---------- */
-function todayTasks(){const g=state.g,rows=[];const rd=roundsToday();
+function todayTasks(){const g=state.g,rows=[];const rd=workToday();
   rows.push([rd>=goalN(),'📝 今天的測驗',rd>=goalN()?'已經做了 '+rd+' 回，太棒了！':'已經做了 '+rd+' 回，目標每天 '+goalN()+' 回']);
   const D=choreDay(),L=choreList(),ok=L.filter(n=>D.st[n]==='ok').length,pe=L.filter(n=>D.st[n]==='p').length;
   rows.push([D.coin>=CHORE_CAP,'🧹 今天的家事',D.coin>=CHORE_CAP?'家事金幣 30 / 30 拿滿了！':'完成 '+ok+' 件、家事金幣 '+D.coin+' / '+CHORE_CAP+'，還能再拿 '+(CHORE_CAP-D.coin)+' 金幣'+(pe?'（有 '+pe+' 件等家長確認）':'')]);
@@ -10814,7 +10816,7 @@ function renderBoss(){
   $('b-tm').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>teamToggle(b.dataset.rm));
   $('tm-auto').onclick=()=>{const a=autoTeam();if(!a.length){uiAlert('還沒有孵化的寵物。');return}setTeam(a)};
   $('tm-clr').onclick=()=>setTeam([]);
-  if($('b-go'))$('b-go').onclick=()=>{if(state.g.lockB&&roundsToday()<goalN()){modal('<h3>📝 先寫題目，再闖關</h3><p>今天寫了 '+roundsToday()+' / '+goalN()+' 回測驗，寫完就能打 BOSS 了！</p>',()=>{location.hash='#quiz'});$('mclose').textContent='去寫測驗';return}startBattle(rpl?L:0)};$('b-rep').hidden=true;
+  if($('b-go'))$('b-go').onclick=()=>{if(state.g.lockB&&workToday()<goalN()){modal('<h3>📝 先寫題目，再闖關</h3><p>今天寫了 '+workToday()+' / '+goalN()+' 回測驗，寫完就能打 BOSS 了！（迷霧島散 3 團霧也算 1 回）</p>',()=>{location.hash='#quiz'});$('mclose').textContent='去寫測驗';return}startBattle(rpl?L:0)};$('b-rep').hidden=true;
   $('b-sort').innerHTML=hatched.length?'<span class="hint" style="margin:0">排序：</span>'+[['pw','戰鬥力高→低'],['ty','克制 BOSS 優先'],['lv','等級高→低']].map(([k,n])=>'<button type="button" data-so="'+k+'" aria-pressed="'+(bSort===k)+'">'+n+'</button>').join(''):'';
   $('b-sort').querySelectorAll('[data-so]').forEach(b=>b.onclick=()=>{bSort=b.dataset.so;renderBoss()});
   const MAXL=60;
@@ -11299,6 +11301,47 @@ async function weakReview(items,label){if(!await qzOver())return;const per=items
   if(!gens.length)return;
   location.hash='#quiz';setTimeout(()=>{quiz=makeQuiz(items[0].u,'1',gens);quiz.label=label;$('q-setup').hidden=true;$('q-done').hidden=true;$('q-run').hidden=false;showQ()},60)}
 
+/* ---------- 迷霧島：6 團霧＝6 個要練的題型，每團每天練 5 題，全部散開就救出寵物 ---------- */
+const FOGL='迷霧島',FOGN=4,FOGI={math:'🔢',chi:'📖',eng:'🔤',sci:'🔬',soc:'🗺️',life:'🌱'};
+const fogNm=t=>esc(String(t).replace(/^競賽：/,''));
+function curSem(){const m=new Date().getMonth()+1;return m>=2&&m<=7?2:1}
+function fogDay(){const g=state.g,d=ymd(new Date());if(!g.fgd||g.fgd.d!==d)g.fgd={d,n:0};return g.fgd}
+/* 每日目標：3 團霧（15 題）可以抵 1 回測驗 */
+function workToday(){return roundsToday()+Math.floor(fogDay().n/3)}
+function fogPet(n){const own=new Set(state.g.pets.map(p=>p.sp)),r=n%3===2?'SR':'R',A=SP.filter(s=>s.r===r),im=A.filter(s=>s.img&&!own.has(s.id)),un=A.filter(s=>!own.has(s.id));return pick(im.length?im:un.length?un:A).id}
+function fogSkills(){const gr=curGr(),sem=curSem(),{list,subj}=weakList(),used=new Set(),out=[];
+  /* 最近沒碰的科目也算進來，不會因為沒做就躲過 */
+  const sc=sj=>{const x=subj[sj];return !x||x.d<10?.28:x.w/x.d},S=subjsOf(gr).slice().sort((a,b)=>sc(b)-sc(a)||Math.random()-.5);
+  const put=(sj,n)=>{const add=(u,tag,r0)=>{const k=u+'|'+tag;if(used.has(k))return false;used.add(k);out.push({u,tag,sj,p:0,d:'',best:-1,last:-1,r0,ok:0});return true};
+    for(const w of list){if(n<1)break;if(w.sj===sj&&w.r>=.2&&add(w.u,w.tag,Math.round((1-w.r)*100)))n--}
+    const us=shuf(unitsOf(sj,gr).filter(x=>G[x.id]&&semOf(x.id)<=sem));for(let t=0;t<40&&n>0&&us.length;t++){const u=us[t%us.length].id,c={};G[u].forEach(g=>{if(g.lv<3&&!/^競賽/.test(g.tag))c[g.tag]=(c[g.tag]||0)+1});const T=Object.keys(c).filter(k=>c[k]>=2||sj==='math');if(T.length&&add(u,pick(T),null))n--}};
+  put(S[0],3);put(S[1],2);put(S[S.length-1],1);return out.slice(0,6)}
+function fogS(){const g=state.g;if(!g.starter||!g.grade||!state.attempts.length)return null;let F=g.fog;const bad=!F||!F.sk||F.gr!==curGr()&&!F.done||F.sk.some(x=>!G[x.u]);
+  if(bad){const sk=fogSkills();if(sk.length<3)return null;const n=F&&F.n||0;F=g.fog={n,gr:curGr(),sp:F&&F.sp&&SPM[F.sp]?F.sp:fogPet(n),sk,cur:0,done:0};save()}return F}
+function fogLeft(F){return F.sk.filter(x=>!x.ok).length}
+function fogPetImg(F){const c=F.sk.length-fogLeft(F);return '<span class="fgp" style="--c:'+(c/F.sk.length)+'">'+petSVG(SPM[F.sp],1,0)+'</span>'}
+function renderFog(){const el=$('fog');if(!el)return;const F=fogS();if(!F){el.innerHTML='';return}const L=fogLeft(F),td=ymd(new Date()),can=F.sk.some(x=>!x.ok&&x.d!==td);
+  el.innerHTML='<button type="button" class="fgc'+(F.done?' dn':'')+'">'+fogPetImg(F)+'<span class="fgt"><small>🌫️ 迷霧島</small><b>'+(F.done?'霧全散了！快帶牠回家':'有隻寵物被困在霧裡')+'</b><em>'+(F.done?'點一下，看看牠是誰':can?'還有 '+L+' 團霧・每次 5 題':'今天的霧都練過了，明天再來')+'</em></span><i>▶</i></button>';el.firstChild.onclick=fogMap}
+function fogMap(){const F=fogS();if(!F)return;if(F.done)return fogRescue();const td=ymd(new Date());
+  modal('<h3>🌫️ 迷霧島</h3><div class="fgm">'+fogPetImg(F)+'<p>選一團霧，答 5 題就能吹散一些。<b>全部散開，就能帶牠回家！</b></p></div><div class="fgg">'+F.sk.map((x,i)=>{const t=!x.ok&&x.d===td;return '<button type="button" data-fg="'+i+'" class="'+(x.ok?'ok':t?'td':'')+'" style="--f:'+(x.ok?0:1-x.p/FOGN*.75)+'"'+(x.ok||t?' disabled':'')+'><span>'+(x.ok?'☀️':FOGI[x.sj])+' '+SUBJ[x.sj]+'</span><b>'+fogNm(x.tag)+'</b><small>'+(x.ok?'練會了！':t?'明天再來':'<i>'+'●'.repeat(x.p)+'○'.repeat(FOGN-x.p)+'</i>')+'</small></button>'}).join('')+'</div><p class="hint">每團霧一天練一次，隔天再練記得更牢。散 3 團霧可以抵 1 回測驗。</p>');$('mclose').textContent='先不要';$('mclose').className='';
+  $('mbox').querySelectorAll('[data-fg]').forEach(b=>b.onclick=()=>fogGo(+b.dataset.fg))}
+async function fogGo(i){if(window.__needLogin&&window.__needLogin('去迷霧島'))return;if(!await qzOver())return;const F=fogS(),x=F&&F.sk[i];if(!x||x.ok)return;qzClear();
+  const L=G[x.u],ks=new Set(),seen=new Set(state.seen.slice(-120)),get=(P,n,fg)=>{const o=[];if(!P.length)return o;const try1=lim=>{for(let r=0;r<4&&o.length<n;r++)for(const g of P){if(o.length>=n)break;const q=makeQuiz(x.u,'1',[g]).qs[0];if(!q||ks.has(q.k)||lim&&seen.has(q.k))continue;ks.add(q.k);if(fg)q.fg=1;o.push(q)}};try1(true);try1(false);return o};
+  const mine=L.filter(g=>g.tag===x.tag),lo=shuf(mine.filter(g=>g.lv<3)),hi=shuf(mine.filter(g=>g.lv===3)),near=v=>shuf(L.filter(g=>g.tag!==x.tag&&g.lv===v)),ml=mine.length?Math.min(...mine.map(g=>g.lv)):1;
+  const mid=get(lo.concat(hi),2,1);if(mid.length<2)mid.push(...get(near(Math.min(2,ml)),2-mid.length,1));
+  let top=get(hi.concat(lo.filter(g=>g.lv===2)),1,1);if(!top.length)top=get(near(2).concat(near(1)),1,1);const warm=get(near(1).concat(near(2)),2,0),qs=warm.concat(mid,top);if(qs.length<4)return;
+  F.cur=i;save();if(!$('modal').hidden)$('modal').hidden=true;location.hash='#quiz';setTimeout(()=>{quiz=makeQuiz(x.u,'1',[L[0]]);Object.assign(quiz,{qs,i:0,right:0,wrong:[],label:FOGL,full:0});$('q-setup').hidden=true;$('q-done').hidden=true;$('q-run').hidden=false;showQ()},80)}
+function fogDone(Q){const F=state.g.fog,x=F&&F.sk&&F.sk[F.cur];if(!x)return null;const A=Q.qs.filter(q=>q.fg),r=A.filter(q=>!Q.wrong.includes(q)).length,n=A.length,last=x.last,g=state.g;let c=0,h;
+  const p0=x.p;x.p=Math.min(FOGN,x.p+r);x.d=ymd(new Date());x.last=r;fogDay().n++;if(x.best>=0&&r>x.best)c+=5;x.best=Math.max(x.best,r);
+  if(x.p>=FOGN&&!x.ok){x.ok=1;c+=10;g.foglog=(g.foglog||[]).concat({d:x.d,tag:x.tag,sj:x.sj,u:x.u}).slice(-30);h='☀️ 這團霧散了！「'+fogNm(x.tag)+'」練會了！'}
+  else h=r>p0*0&&r>0?'🌤️ 霧變淡了！「'+fogNm(x.tag)+'」還差 '+(FOGN-x.p)+' 步':'🌫️ 這團霧比較濃，沒關係。看懂下面的解析，明天再吹一次！';
+  const up=last>=0&&r>last?'📈 上次對 '+last+' 題，這次對 '+r+' 題，你進步了！':x.ok&&x.r0!=null?'📈 一開始這種題目只答對 '+x.r0+'%，現在你會了！':'';
+  if(!fogLeft(F))F.done=1;g.coin=(g.coin||0)+c;return{h,up,c,r,n,all:F.done}}
+function fogEnd(d,X){d.querySelector('.score').outerHTML='<div class="fgr"><b>'+X.h+'</b>'+(X.up?'<p>'+X.up+'</p>':'')+(X.c?'<p>🪙 迷霧島獎勵 +'+X.c+'</p>':'')+'</div>';const a=$('again');a.textContent=X.all?'🎁 帶寵物回家':'🌫️ 回迷霧島';a.className='pri';a.onclick=()=>{location.hash='#learn';scrollTo(0,0);setTimeout(fogMap,120)}}
+function fogRescue(){const g=state.g,F=g.fog;if(!F||!F.done)return;const sp=SPM[F.sp],ex=g.pets.find(p=>p.sp===sp.id);let r;
+  if(ex){ex.gp+=60;pcd()[sp.r]++;r={sp,dup:true,p:ex,evo:false}}else{const p={uid:Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),sp:sp.id,gp:0,nick:'',at:ymd(new Date())};p.gp=Math.max(Math.ceil(lvGp(10)),thr(p)[0]);g.pets=g.pets.concat(p);r={sp,dup:false,p}}
+  g.fog={n:(F.n||0)+1};const nb=checkBadges();save();renderPets();$('modal').hidden=true;gachaShow([r],nb);renderFog()}
+
 /* ---------- routing ---------- */
 function route(){
   const v=(location.hash||'#learn').slice(1);const views=['learn','quiz','pet','boss','record','parent'];const cur=views.includes(v)&&(v!=='parent'||parOn)?v:'learn';if(cur!=='parent')parOn=0;
@@ -11324,7 +11367,8 @@ function saveWarn(){const el=$('svwarn');if(!el)return;if(window.__lbCloud){el.h
   else if(!own&&has){const d=Math.floor((Date.now()-(g.bkAt||g.bk0||Date.now()))/864e5);if(d>=7){c='yel';h='💾 '+(g.bkAt?'已經 '+d+' 天沒備份了':'你還沒備份過進度')+'。複製備份碼傳給家長保管，換手機也不怕進度不見。'}}
   el.hidden=!h;el.className=c;el.innerHTML=h?'<span style="flex:1;min-width:200px">'+h+'</span><button type="button" id="svw-go">💾 備份</button>':'';
   if(h)$('svw-go').onclick=showBackup}
-const NEWS_V=18,NEWS=[
+const NEWS_V=19,NEWS=[
+ ['🌫️','迷霧島開放了','① 有隻寵物被困在霧裡！每次只要答 5 題，就能吹散一團霧。② 6 團霧都散開，就能帶牠回家。③ 跟自己比：這次比上次多對，就有獎勵。④ 散 3 團霧可以抵 1 回測驗。'],
  ['🛡️','BOSS 有護盾了','① BOSS 有 2 到 3 層護盾，寵物再強也打不動，要答對題目才能打破。② 題目會優先出你最近常錯的題型，學會了就更好打。③ 打完可以看答錯的題目，先練再挑戰。'],
  ['⚒️','鐵匠鋪一次看四種裝備','① 劍、手環、盾牌、翅膀排在一起，選等級就能一起比較，直接打造。② 強化改成清單，每件裝備旁邊都有強化按鈕。③ 我的寵物多了「一鍵穿上最好的裝備」。'],
  ['🧠','認真想的人賺更多','① 60 分起就有金幣，越高分越多；越難的測驗給越多。② 第一次答錯，自己再想就想通，也有金幣。③ 同一天一直做同一個單元，獎勵會變少，換個單元更划算。④ 多了「哪一個說明寫錯了」的題目，每個選項都要想一想。'],
@@ -11361,4 +11405,4 @@ if(window.claude&&window.claude.use){const tm=setTimeout(()=>{if(!resolveWho.don
 else resolveWho('vis');
 window.__LB={applyCmd,get state(){return state},curGr,save,modal,esc,GRN,showBackup,parentOK,el:$,packState,unpackState,setState:o=>{state=o;normState();try{localStorage.setItem(LKV,JSON.stringify(state))}catch(e){}$('modal').hidden=true;quiz=null;$('q-run').hidden=true;if($('q-setup'))$('q-setup').hidden=false;boot()}};
 }
-</script><script src="ui.js?v=1798117308"></script><script src="lb-config.js?v=1798117308"></script><script type="module" src="lb.js?v=1798117308"></script></body></html>
+</script><script src="ui.js?v=1798117618"></script><script src="lb-config.js?v=1798117618"></script><script type="module" src="lb.js?v=1798117618"></script></body></html>
