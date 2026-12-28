@@ -4535,7 +4535,6 @@ var NM=['小明','小美','阿傑','小安','小芸','阿哲','小涵','阿凱']
 var NUMC='①②③④⑤⑥⑦⑧';
 function ST(idea,steps){return W(idea)+steps.map(function(s,i){return '<br>'+NUMC[i]+' '+s}).join('')}
 function C(u,tag,f){if(!G[u]){console.warn('G4C no unit',u);return}G[u].push({lv:3,tag:'競賽：'+tag,app:1,ctx:1,u:u,f:function(){for(var i=0;i<500;i++){var r=f();if(r&&r.ans===r.ans&&r.ans!=null)return r}throw new Error('G4C gen fail '+tag)}})}
-var CN=['零','一','二','三','四','五','六','七','八','九'];
 
 /* 分數 */
 C('frac','班上的男生',function(){var d=pick([3,4,5,6]),a=R(1,d-1),k=R(4,8);if((a*k)%2)return null;var n=pick(NM);return{q:'四年甲班一共有 '+d*k+' 位同學，'+n+'數了一下，發現男生占全班的 '+a+'/'+d+'。老師又說：「男生裡面，剛好有一半的人戴眼鏡。」請問班上戴眼鏡的男生有幾人？',t:'int',ans:a*k/2,exp:ST('先算男生人數，再算男生的一半。',['把全班 '+d*k+' 人平分成 '+d+' 份，每份 '+d*k+'÷'+d+'＝'+k+' 人。','男生占 '+a+' 份：'+k+'×'+a+'＝'+a*k+' 人。','戴眼鏡的是男生的一半：'+a*k+'÷2＝'+a*k/2+' 人。'])}});
@@ -10663,7 +10662,6 @@ function renderParent(){if(!parOn||!$('par-rep'))return;const g=state.g,R=KidRep
   $('ch-set').onclick=editChores;if(window.__lbLinks)window.__lbLinks();
   $('par-pin').onclick=async()=>{const a=await uiPrompt('輸入新的 4 位數家長密碼（孩子不要看）','',1);if(!a)return;if(!/^\d{4}$/.test(a)){await uiAlert('請輸入 4 位數字');return}if(await uiPrompt('再輸入一次新密碼','',1)!==a){await uiAlert('兩次密碼不一樣，沒有更改');return}g.pin=pinHash(a);save();tip9('家長密碼已更改 ✅')};
 }
-async function openParentLink(){await openParent();if(parOn)setTimeout(()=>$('par-link').scrollIntoView({block:'center'}),100)}
 async function parentOK(why,strict){const g=state.g;if(parOn&&!strict)return true;
   if(!g.pin){const a=await uiPrompt('第一次使用：請【家長本人】設定 4 位數家長密碼，不要讓孩子看到。之後確認家事、現金券、改設定都用這組。','',1);if(!a)return false;if(!/^\d{4}$/.test(a)){await uiAlert('請輸入 4 位數字');return false}const b2=await uiPrompt('再輸入一次密碼確認','',1);if(a!==b2){await uiAlert('兩次密碼不一樣');return false}g.pin=pinHash(a);save();return true}
   if(g.pinT&&Date.now()<g.pinT){await uiAlert('密碼錯太多次，請 '+Math.ceil((g.pinT-Date.now())/6e4)+' 分鐘後再試。');return false}
@@ -10805,7 +10803,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden&
 let BOSS_L1=675;const BOSS_BASE=3750,BOSS_MULT=2,CASH_STEP=50;
 const SKW={火:'火焰',水:'水流',草:'藤蔓',電:'雷電',冰:'冰霜',岩:'岩石',風:'旋風',光:'聖光',暗:'暗影',鋼:'鋼鐵',花:'花瓣',夢:'夢幻'};
 const SKK={atk:['猛攻',{N:5,G:7,R:10,SR:15,SSR:25,UR:35},v=>'全隊攻擊力 +'+v+'%'],crit:['暴擊',{N:10,G:12,R:15,SR:20,SSR:30,UR:40},v=>'答對時有 '+v+'% 機率打出 2 倍傷害'],shield:['護盾',{N:1,G:1,R:1,SR:2,SSR:3,UR:4},v=>'抵擋 BOSS 的前 '+v+' 次攻擊，寵物不扣血'],heal:['治癒',{N:4,G:4,R:3,SR:3,SSR:2,UR:2},v=>'連續答對 '+v+' 題，幫血最少的寵物回血（全隊總血量的 30%）'],combo:['連擊',{N:5,G:6,R:8,SR:12,SSR:18,UR:25},v=>'連續答對時，每多 1 題傷害再 +'+v+'%'],weaken:['削弱',{N:3,G:4,R:6,SR:10,SSR:15,UR:22},v=>'BOSS 戰鬥力 −'+v+'%']};
-function skillOf(sp){const ks=Object.keys(SKK);let h=0;for(const ch of sp.id)h=(h*31+ch.charCodeAt(0))>>>0;const k=ks[h%ks.length],d=SKK[k],v=d[1][sp.r];return{k,v,name:SKW[sp.t]+d[0],desc:d[2](v)}}
 const BASEP={N:100,G:120,R:140,SR:200,SSR:300,UR:420},STM=[0,1,1.8,3];
 function petPower(p){const sp=SPM[p.sp],st=stageOf(p);if(!st)return 0;const e=eqOf(p,'atk'),ea=e?eqVal(e)/100:0;return Math.round(BASEP[sp.r]*STM[st]*(1+(petLv(p)-1)*0.15)*(1+levelOf(state.g.xp).lv*0.02)*(1+ea))}
 const BOSS_PXF=[1.35,1.8];/* 第2關起再×1.5 *//* 答題給夥伴經驗後，BOSS 同步調強，維持原本過關天數 */
@@ -10842,7 +10839,6 @@ function healTeam(S,frac){const tm=S.pmax.reduce((a,b)=>a+b,0);let amt=Math.roun
 let bt=null;
 const BMIX=[[100,0,0],[80,20,0],[60,30,10],[40,40,20],[30,40,30],[20,40,40],[10,40,50],[0,40,60],[0,30,70]];
 function bossMix(L){return BMIX[Math.min(L,BMIX.length)-1]}
-function mixTxt(m){return ['基礎','進階','競賽'].map((n,i)=>m[i]?n+' '+m[i]+'%':'').filter(Boolean).join('、')}
 function bossLv(){return state.g.boss||1}
 let bSort='pw';
 function setTeam(cur){state.g.team=cur.slice(0,3);state.g.tmset=1;save();if(typeof renderBoss==='function')renderBoss()}
@@ -10892,7 +10888,6 @@ const SKC={
 const CB={minMax:3,hpf:1.1,start:1,turns:12,lpf:.5,minHp:.4,minAtk:.02,hit:.07,chg:.35,ctr:1.2,pow:1.6,deckMax:6,copy:2};
 function cardRefund(){const g=state.g;if(!g||g.cardRf)return 0;g.cardRf=1;let c=0;const D={pow:1,heal:1,guard:1};if(g.cards&&typeof g.cards==='object')for(const k in g.cards)if(SKC[k])c+=Math.max(0,(g.cards[k]||0)-(D[k]||0))*SKC[k].p;g.cards={};if(c){g.coin=(g.coin||0)+c;save();setTimeout(()=>modal('<h3>🃏 技能卡退款</h3><p>戰鬥改得更單純，技能卡拿掉了。你買過的技能卡已經全部退回 <b>'+c.toLocaleString()+' 金幣</b>！</p>'),800)}return c}
 function cardsOf(){const g=state.g;if(!g.cards||typeof g.cards!=='object')g.cards={pow:1,heal:1,guard:1};return g.cards}
-function deckSkills(){const c=cardsOf(),o=[];['bolt','mirror','sweep','guard','pow','heal'].forEach(k=>{for(let i=0;i<Math.min(CB.copy,c[k]||0);i++)o.push(k)});return o.slice(0,CB.deckMax)}
 const GEARH=[1,1,1.12,1.4,1.7,2,2.3,2.7,2.9,3.4,4];function gearH(L){return GEARH[Math.min(L,GEARH.length-1)]}
 function sumTurns(L){return L===1?[2,6]:[1,4,7,10]}
 function cbNew(t,L){const ts=teamStats(t),bp=Math.round(bossPower(L)*(1-ts.weaken/100)),bsp=bossSpecies(L);
@@ -11233,7 +11228,6 @@ function renderEx(){const el=$('p-ex');if(!el)return;const g=state.g,e=exS(),n=s
   on('[data-eu]',b=>{const u=b.dataset.eu,sc=el.querySelector('.strip').scrollLeft;if(exT.includes(u))exT=exT.filter(x=>x!==u);else if(exT.length<3)exT=exT.concat(u);else exT=exT.slice(1).concat(u);renderEx();el.querySelector('.strip').scrollLeft=sc});
   on('[data-sv]',b=>{const [i,k]=b.dataset.sv.split('-'),q=ISLE[i].s[k];modal('<h3>'+q[1]+'</h3><div class="pop svpop">'+q[0]+'</div><p class="svk">💡 '+q[2]+'</p><p class="hint">在「'+ISLE[i].n+'」找到，共 '+state.g.sv[i+'-'+k]+' 個</p>')});}
 /* ---------- 寵物互動 ---------- */
-const SAY=['摸摸頭～好舒服！','今天也一起加油！','你最棒了！','肚子有點餓……','我們去探險好不好？','答錯沒關係，再想一次！','嘿嘿，癢癢的！','我又長大了一點喔！'];
 function feedAll(){const g=state.g,cap=Math.ceil(lvGp(PMAX)),tm=team().map(p=>p.uid),L=g.pets.filter(p=>stageOf(p)>0&&feedLeft(p)>0&&p.gp<cap).sort((a,b)=>tm.includes(b.uid)-tm.includes(a.uid)||petPower(b)-petPower(a));
   if(!L.length){modal('<h3>🍖 大家都吃飽了！</h3><p>明天再來餵吧。</p>');return}if(g.food<1){modal('<h3>飼料不夠</h3><p>到「商店」用金幣買飼料，或派寵物去探險帶飼料回來。</p>');return}
   const R=[];for(const p of L){if(g.food<1)break;const n=Math.min(g.food,feedLeft(p),Math.ceil((cap-p.gp)/10));if(n<1)continue;const l0=petLv(p),s0=stageOf(p),f0=fullOf(p);g.food-=n;p.gp+=n*10;p.full=f0+n*10;p.fd=ymd(new Date());R.push([p,n,l0,petLv(p),s0!==stageOf(p)])}
