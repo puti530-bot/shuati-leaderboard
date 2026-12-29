@@ -593,3 +593,4 @@ button .zv,.ckdot .zv,.tag .zv,[aria-selected=true] .zv{color:inherit;opacity:.8
 .spr{min-height:48px;border-radius:16px;padding:8px 12px;font-size:17px}.spr p{margin:4px 0}.spr.g{background:#e6f7ec;color:#1d5a37}.spr.w{background:#fff5dc;color:#5a4306}.spr button{min-height:44px;margin:6px 4px 2px}
 .spw{font-size:20px;font-weight:800;color:#8a5a00}.spn5 b{font-size:30px}.spl{display:grid;gap:8px;text-align:left;margin-top:10px}.spl>div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#f4f7fa}.spl>div.g{background:#e6f7ec}.spl>div.r{background:#fff5dc}.spl span{flex:1;min-width:0;font-weight:700}.spl small{display:block;font-weight:500;color:#4b5f6b}.spl i{font-style:normal}.spl button{min-width:44px;min-height:44px;white-space:nowrap}.spc[aria-pressed=true]{background:#38a169;color:#fff}
 .spg{margin-left:8px}
+.spin:empty{display:none}.spin{margin:12px 0}.spin .drb{width:100%}
